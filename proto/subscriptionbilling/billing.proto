@@ -110,6 +110,11 @@ message ListPlansRequest {
   string customer_id = 2;
   string billing_cycle = 3;
   repeated string product_ids = 4;
+  string provider = 5;
+  string currency = 6;
+  bool capabilities_only = 7;
+  bool apple_storefront = 8;
+  string fx_preview_plan_id = 9;
 }
 message BillingSummaryRequest {}
 message BillingSummaryResponse {
@@ -125,7 +130,7 @@ message BillingSummaryResponse {
 }
 
 // Server-computed subscription aggregates. Timezone: Africa/Lagos.
-message SubscriptionStatsRequest {}
+message SubscriptionStatsRequest { string time_zone = 1; }
 message SubscriptionStatsResponse {
   int32 total_count = 1;
   int32 active_count = 2;
@@ -198,7 +203,7 @@ message OfferAcquisitionBreakdownRow {
 // Churn analysis aggregates. The registered/verified funnel steps are populated by
 // the caller from the user-stats endpoint since users live in auth-service; the fields
 // here cover the subscription-side of the funnel plus churn reasons.
-message ChurnStatsRequest {}
+message ChurnStatsRequest { string time_zone = 1; }
 message ChurnStatsResponse {
   int32 subscription_started_customer_count = 1;
   int32 currently_active_customer_count = 2;
@@ -224,7 +229,7 @@ message ChurnPlanRow {
 }
 
 // Payment workload + retry queue counters. Timezone: Africa/Lagos.
-message PaymentStatsRequest {}
+message PaymentStatsRequest { string time_zone = 1; }
 message PaymentStatsResponse {
   int32 succeeded_count = 1;
   int32 failed_count = 2;
@@ -295,8 +300,26 @@ message PlanResponse {
   string disclosure_text = 35;
   string catalog_option_id = 36;
   repeated string features = 37;
+  string provider = 38;
+  string requested_currency = 39;
+  string effective_currency = 40;
+  string pricing_source = 41;
+  string fx_quote = 42;
 }
-message ListPlansResponse { repeated PlanResponse plans = 1; }
+message ListPlansResponse {
+  repeated PlanResponse plans = 1;
+  string provider = 2;
+  repeated string chargeable_currencies = 3;
+  FxSuggestion fx_suggestion = 4;
+}
+message FxSuggestion {
+  double base_amount = 1;
+  string currency = 2;
+  double rate = 3;
+  string as_of = 4;
+  double amount = 5;
+  double minimum_charge = 6;
+}
 message PriceResponse {
   string id = 1;
   string plan_id = 2;
@@ -444,6 +467,7 @@ message CreatePriceRequest {
   int32 interval_count = 6;
   bool is_default = 7;
   RequestContext context = 8;
+  string provider = 9;
 }
 
 message CreateOfferRequest {
@@ -659,6 +683,7 @@ message ListPaymentRetryQueueRequest {
   int32 limit = 2;
   RequestContext context = 3;
   int32 offset = 4;
+  string time_zone = 5;
 }
 
 message PaymentRetryCaseResponse {
@@ -847,6 +872,10 @@ message CreateCheckoutRequest {
   string checkout_option_code = 4;
   string callback_url = 5;
   RequestContext context = 6;
+  string provider = 7;
+  string price_id = 8;
+  string fx_quote = 9;
+  string currency = 10;
 }
 
 message PaymentReferenceRequest {
