@@ -22,18 +22,19 @@ const (
 )
 
 type ListPlansRequest struct {
-	state            protoimpl.MessageState `protogen:"open.v1"`
-	PublicOnly       bool                   `protobuf:"varint,1,opt,name=public_only,json=publicOnly,proto3" json:"public_only,omitempty"`
-	CustomerId       string                 `protobuf:"bytes,2,opt,name=customer_id,json=customerId,proto3" json:"customer_id,omitempty"`
-	BillingCycle     string                 `protobuf:"bytes,3,opt,name=billing_cycle,json=billingCycle,proto3" json:"billing_cycle,omitempty"`
-	ProductIds       []string               `protobuf:"bytes,4,rep,name=product_ids,json=productIds,proto3" json:"product_ids,omitempty"`
-	Provider         string                 `protobuf:"bytes,5,opt,name=provider,proto3" json:"provider,omitempty"`
-	Currency         string                 `protobuf:"bytes,6,opt,name=currency,proto3" json:"currency,omitempty"`
-	CapabilitiesOnly bool                   `protobuf:"varint,7,opt,name=capabilities_only,json=capabilitiesOnly,proto3" json:"capabilities_only,omitempty"`
-	AppleStorefront  bool                   `protobuf:"varint,8,opt,name=apple_storefront,json=appleStorefront,proto3" json:"apple_storefront,omitempty"`
-	FxPreviewPlanId  string                 `protobuf:"bytes,9,opt,name=fx_preview_plan_id,json=fxPreviewPlanId,proto3" json:"fx_preview_plan_id,omitempty"`
-	unknownFields    protoimpl.UnknownFields
-	sizeCache        protoimpl.SizeCache
+	state                  protoimpl.MessageState `protogen:"open.v1"`
+	PublicOnly             bool                   `protobuf:"varint,1,opt,name=public_only,json=publicOnly,proto3" json:"public_only,omitempty"`
+	CustomerId             string                 `protobuf:"bytes,2,opt,name=customer_id,json=customerId,proto3" json:"customer_id,omitempty"`
+	BillingCycle           string                 `protobuf:"bytes,3,opt,name=billing_cycle,json=billingCycle,proto3" json:"billing_cycle,omitempty"`
+	ProductIds             []string               `protobuf:"bytes,4,rep,name=product_ids,json=productIds,proto3" json:"product_ids,omitempty"`
+	Provider               string                 `protobuf:"bytes,5,opt,name=provider,proto3" json:"provider,omitempty"`
+	Currency               string                 `protobuf:"bytes,6,opt,name=currency,proto3" json:"currency,omitempty"`
+	CapabilitiesOnly       bool                   `protobuf:"varint,7,opt,name=capabilities_only,json=capabilitiesOnly,proto3" json:"capabilities_only,omitempty"`
+	AppleStorefront        bool                   `protobuf:"varint,8,opt,name=apple_storefront,json=appleStorefront,proto3" json:"apple_storefront,omitempty"`
+	FxPreviewPlanId        string                 `protobuf:"bytes,9,opt,name=fx_preview_plan_id,json=fxPreviewPlanId,proto3" json:"fx_preview_plan_id,omitempty"`
+	SupportsRoutedCheckout bool                   `protobuf:"varint,10,opt,name=supports_routed_checkout,json=supportsRoutedCheckout,proto3" json:"supports_routed_checkout,omitempty"`
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
 }
 
 func (x *ListPlansRequest) Reset() {
@@ -127,6 +128,13 @@ func (x *ListPlansRequest) GetFxPreviewPlanId() string {
 		return x.FxPreviewPlanId
 	}
 	return ""
+}
+
+func (x *ListPlansRequest) GetSupportsRoutedCheckout() bool {
+	if x != nil {
+		return x.SupportsRoutedCheckout
+	}
+	return false
 }
 
 type BillingSummaryRequest struct {
@@ -2007,11 +2015,12 @@ func (x *PlanResponse) GetFxQuote() string {
 }
 
 type ListPlansResponse struct {
-	state                protoimpl.MessageState `protogen:"open.v1"`
-	Plans                []*PlanResponse        `protobuf:"bytes,1,rep,name=plans,proto3" json:"plans,omitempty"`
-	Provider             string                 `protobuf:"bytes,2,opt,name=provider,proto3" json:"provider,omitempty"`
-	ChargeableCurrencies []string               `protobuf:"bytes,3,rep,name=chargeable_currencies,json=chargeableCurrencies,proto3" json:"chargeable_currencies,omitempty"`
-	FxSuggestion         *FxSuggestion          `protobuf:"bytes,4,opt,name=fx_suggestion,json=fxSuggestion,proto3" json:"fx_suggestion,omitempty"`
+	state                protoimpl.MessageState  `protogen:"open.v1"`
+	Plans                []*PlanResponse         `protobuf:"bytes,1,rep,name=plans,proto3" json:"plans,omitempty"`
+	Provider             string                  `protobuf:"bytes,2,opt,name=provider,proto3" json:"provider,omitempty"`
+	ChargeableCurrencies []string                `protobuf:"bytes,3,rep,name=chargeable_currencies,json=chargeableCurrencies,proto3" json:"chargeable_currencies,omitempty"`
+	FxSuggestion         *FxSuggestion           `protobuf:"bytes,4,opt,name=fx_suggestion,json=fxSuggestion,proto3" json:"fx_suggestion,omitempty"`
+	GatewayRoutes        []*GatewayCurrencyRoute `protobuf:"bytes,5,rep,name=gateway_routes,json=gatewayRoutes,proto3" json:"gateway_routes,omitempty"`
 	unknownFields        protoimpl.UnknownFields
 	sizeCache            protoimpl.SizeCache
 }
@@ -2074,6 +2083,89 @@ func (x *ListPlansResponse) GetFxSuggestion() *FxSuggestion {
 	return nil
 }
 
+func (x *ListPlansResponse) GetGatewayRoutes() []*GatewayCurrencyRoute {
+	if x != nil {
+		return x.GatewayRoutes
+	}
+	return nil
+}
+
+type GatewayCurrencyRoute struct {
+	state             protoimpl.MessageState `protogen:"open.v1"`
+	Currency          string                 `protobuf:"bytes,1,opt,name=currency,proto3" json:"currency,omitempty"`
+	Provider          string                 `protobuf:"bytes,2,opt,name=provider,proto3" json:"provider,omitempty"`
+	DisplayName       string                 `protobuf:"bytes,3,opt,name=display_name,json=displayName,proto3" json:"display_name,omitempty"`
+	AutomaticRenewals bool                   `protobuf:"varint,4,opt,name=automatic_renewals,json=automaticRenewals,proto3" json:"automatic_renewals,omitempty"`
+	Assigned          bool                   `protobuf:"varint,5,opt,name=assigned,proto3" json:"assigned,omitempty"`
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
+}
+
+func (x *GatewayCurrencyRoute) Reset() {
+	*x = GatewayCurrencyRoute{}
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[22]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GatewayCurrencyRoute) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GatewayCurrencyRoute) ProtoMessage() {}
+
+func (x *GatewayCurrencyRoute) ProtoReflect() protoreflect.Message {
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[22]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GatewayCurrencyRoute.ProtoReflect.Descriptor instead.
+func (*GatewayCurrencyRoute) Descriptor() ([]byte, []int) {
+	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{22}
+}
+
+func (x *GatewayCurrencyRoute) GetCurrency() string {
+	if x != nil {
+		return x.Currency
+	}
+	return ""
+}
+
+func (x *GatewayCurrencyRoute) GetProvider() string {
+	if x != nil {
+		return x.Provider
+	}
+	return ""
+}
+
+func (x *GatewayCurrencyRoute) GetDisplayName() string {
+	if x != nil {
+		return x.DisplayName
+	}
+	return ""
+}
+
+func (x *GatewayCurrencyRoute) GetAutomaticRenewals() bool {
+	if x != nil {
+		return x.AutomaticRenewals
+	}
+	return false
+}
+
+func (x *GatewayCurrencyRoute) GetAssigned() bool {
+	if x != nil {
+		return x.Assigned
+	}
+	return false
+}
+
 type FxSuggestion struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	BaseAmount    float64                `protobuf:"fixed64,1,opt,name=base_amount,json=baseAmount,proto3" json:"base_amount,omitempty"`
@@ -2088,7 +2180,7 @@ type FxSuggestion struct {
 
 func (x *FxSuggestion) Reset() {
 	*x = FxSuggestion{}
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[22]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2100,7 +2192,7 @@ func (x *FxSuggestion) String() string {
 func (*FxSuggestion) ProtoMessage() {}
 
 func (x *FxSuggestion) ProtoReflect() protoreflect.Message {
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[22]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2113,7 +2205,7 @@ func (x *FxSuggestion) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FxSuggestion.ProtoReflect.Descriptor instead.
 func (*FxSuggestion) Descriptor() ([]byte, []int) {
-	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{22}
+	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{23}
 }
 
 func (x *FxSuggestion) GetBaseAmount() float64 {
@@ -2178,7 +2270,7 @@ type PriceResponse struct {
 
 func (x *PriceResponse) Reset() {
 	*x = PriceResponse{}
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[23]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2190,7 +2282,7 @@ func (x *PriceResponse) String() string {
 func (*PriceResponse) ProtoMessage() {}
 
 func (x *PriceResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[23]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2203,7 +2295,7 @@ func (x *PriceResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PriceResponse.ProtoReflect.Descriptor instead.
 func (*PriceResponse) Descriptor() ([]byte, []int) {
-	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{23}
+	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{24}
 }
 
 func (x *PriceResponse) GetId() string {
@@ -2299,7 +2391,7 @@ type ListPricesResponse struct {
 
 func (x *ListPricesResponse) Reset() {
 	*x = ListPricesResponse{}
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[24]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2311,7 +2403,7 @@ func (x *ListPricesResponse) String() string {
 func (*ListPricesResponse) ProtoMessage() {}
 
 func (x *ListPricesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[24]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2324,7 +2416,7 @@ func (x *ListPricesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListPricesResponse.ProtoReflect.Descriptor instead.
 func (*ListPricesResponse) Descriptor() ([]byte, []int) {
-	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{24}
+	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{25}
 }
 
 func (x *ListPricesResponse) GetPrices() []*PriceResponse {
@@ -2351,7 +2443,7 @@ type PlanEntitlementResponse struct {
 
 func (x *PlanEntitlementResponse) Reset() {
 	*x = PlanEntitlementResponse{}
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[25]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2363,7 +2455,7 @@ func (x *PlanEntitlementResponse) String() string {
 func (*PlanEntitlementResponse) ProtoMessage() {}
 
 func (x *PlanEntitlementResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[25]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2376,7 +2468,7 @@ func (x *PlanEntitlementResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PlanEntitlementResponse.ProtoReflect.Descriptor instead.
 func (*PlanEntitlementResponse) Descriptor() ([]byte, []int) {
-	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{25}
+	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{26}
 }
 
 func (x *PlanEntitlementResponse) GetId() string {
@@ -2460,7 +2552,7 @@ type CatalogPresentationResponse struct {
 
 func (x *CatalogPresentationResponse) Reset() {
 	*x = CatalogPresentationResponse{}
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[26]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2472,7 +2564,7 @@ func (x *CatalogPresentationResponse) String() string {
 func (*CatalogPresentationResponse) ProtoMessage() {}
 
 func (x *CatalogPresentationResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[26]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2485,7 +2577,7 @@ func (x *CatalogPresentationResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CatalogPresentationResponse.ProtoReflect.Descriptor instead.
 func (*CatalogPresentationResponse) Descriptor() ([]byte, []int) {
-	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{26}
+	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{27}
 }
 
 func (x *CatalogPresentationResponse) GetId() string {
@@ -2571,7 +2663,7 @@ type PlanDetailResponse struct {
 
 func (x *PlanDetailResponse) Reset() {
 	*x = PlanDetailResponse{}
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[27]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[28]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2583,7 +2675,7 @@ func (x *PlanDetailResponse) String() string {
 func (*PlanDetailResponse) ProtoMessage() {}
 
 func (x *PlanDetailResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[27]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[28]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2596,7 +2688,7 @@ func (x *PlanDetailResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PlanDetailResponse.ProtoReflect.Descriptor instead.
 func (*PlanDetailResponse) Descriptor() ([]byte, []int) {
-	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{27}
+	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{28}
 }
 
 func (x *PlanDetailResponse) GetPlan() *PlanResponse {
@@ -2644,7 +2736,7 @@ type ListOffersRequest struct {
 
 func (x *ListOffersRequest) Reset() {
 	*x = ListOffersRequest{}
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[28]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[29]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2656,7 +2748,7 @@ func (x *ListOffersRequest) String() string {
 func (*ListOffersRequest) ProtoMessage() {}
 
 func (x *ListOffersRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[28]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[29]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2669,7 +2761,7 @@ func (x *ListOffersRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListOffersRequest.ProtoReflect.Descriptor instead.
 func (*ListOffersRequest) Descriptor() ([]byte, []int) {
-	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{28}
+	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{29}
 }
 
 func (x *ListOffersRequest) GetPlanId() string {
@@ -2703,7 +2795,7 @@ type OfferPhaseResponse struct {
 
 func (x *OfferPhaseResponse) Reset() {
 	*x = OfferPhaseResponse{}
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[29]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[30]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2715,7 +2807,7 @@ func (x *OfferPhaseResponse) String() string {
 func (*OfferPhaseResponse) ProtoMessage() {}
 
 func (x *OfferPhaseResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[29]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[30]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2728,7 +2820,7 @@ func (x *OfferPhaseResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OfferPhaseResponse.ProtoReflect.Descriptor instead.
 func (*OfferPhaseResponse) Descriptor() ([]byte, []int) {
-	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{29}
+	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{30}
 }
 
 func (x *OfferPhaseResponse) GetId() string {
@@ -2806,7 +2898,7 @@ type OfferPolicyResponse struct {
 
 func (x *OfferPolicyResponse) Reset() {
 	*x = OfferPolicyResponse{}
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[30]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[31]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2818,7 +2910,7 @@ func (x *OfferPolicyResponse) String() string {
 func (*OfferPolicyResponse) ProtoMessage() {}
 
 func (x *OfferPolicyResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[30]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[31]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2831,7 +2923,7 @@ func (x *OfferPolicyResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OfferPolicyResponse.ProtoReflect.Descriptor instead.
 func (*OfferPolicyResponse) Descriptor() ([]byte, []int) {
-	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{30}
+	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{31}
 }
 
 func (x *OfferPolicyResponse) GetId() string {
@@ -2883,7 +2975,7 @@ type OfferResponse struct {
 
 func (x *OfferResponse) Reset() {
 	*x = OfferResponse{}
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[31]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[32]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2895,7 +2987,7 @@ func (x *OfferResponse) String() string {
 func (*OfferResponse) ProtoMessage() {}
 
 func (x *OfferResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[31]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[32]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2908,7 +3000,7 @@ func (x *OfferResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OfferResponse.ProtoReflect.Descriptor instead.
 func (*OfferResponse) Descriptor() ([]byte, []int) {
-	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{31}
+	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{32}
 }
 
 func (x *OfferResponse) GetId() string {
@@ -3011,7 +3103,7 @@ type ListOffersResponse struct {
 
 func (x *ListOffersResponse) Reset() {
 	*x = ListOffersResponse{}
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[32]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[33]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3023,7 +3115,7 @@ func (x *ListOffersResponse) String() string {
 func (*ListOffersResponse) ProtoMessage() {}
 
 func (x *ListOffersResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[32]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[33]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3036,7 +3128,7 @@ func (x *ListOffersResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListOffersResponse.ProtoReflect.Descriptor instead.
 func (*ListOffersResponse) Descriptor() ([]byte, []int) {
-	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{32}
+	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{33}
 }
 
 func (x *ListOffersResponse) GetOffers() []*OfferResponse {
@@ -3054,7 +3146,7 @@ type ListPoliciesRequest struct {
 
 func (x *ListPoliciesRequest) Reset() {
 	*x = ListPoliciesRequest{}
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[33]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[34]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3066,7 +3158,7 @@ func (x *ListPoliciesRequest) String() string {
 func (*ListPoliciesRequest) ProtoMessage() {}
 
 func (x *ListPoliciesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[33]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[34]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3079,7 +3171,7 @@ func (x *ListPoliciesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListPoliciesRequest.ProtoReflect.Descriptor instead.
 func (*ListPoliciesRequest) Descriptor() ([]byte, []int) {
-	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{33}
+	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{34}
 }
 
 type BillingPolicyResponse struct {
@@ -3099,7 +3191,7 @@ type BillingPolicyResponse struct {
 
 func (x *BillingPolicyResponse) Reset() {
 	*x = BillingPolicyResponse{}
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[34]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[35]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3111,7 +3203,7 @@ func (x *BillingPolicyResponse) String() string {
 func (*BillingPolicyResponse) ProtoMessage() {}
 
 func (x *BillingPolicyResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[34]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[35]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3124,7 +3216,7 @@ func (x *BillingPolicyResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BillingPolicyResponse.ProtoReflect.Descriptor instead.
 func (*BillingPolicyResponse) Descriptor() ([]byte, []int) {
-	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{34}
+	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{35}
 }
 
 func (x *BillingPolicyResponse) GetId() string {
@@ -3199,7 +3291,7 @@ type ListBillingPoliciesResponse struct {
 
 func (x *ListBillingPoliciesResponse) Reset() {
 	*x = ListBillingPoliciesResponse{}
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[35]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[36]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3211,7 +3303,7 @@ func (x *ListBillingPoliciesResponse) String() string {
 func (*ListBillingPoliciesResponse) ProtoMessage() {}
 
 func (x *ListBillingPoliciesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[35]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[36]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3224,7 +3316,7 @@ func (x *ListBillingPoliciesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListBillingPoliciesResponse.ProtoReflect.Descriptor instead.
 func (*ListBillingPoliciesResponse) Descriptor() ([]byte, []int) {
-	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{35}
+	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{36}
 }
 
 func (x *ListBillingPoliciesResponse) GetPolicies() []*BillingPolicyResponse {
@@ -3249,7 +3341,7 @@ type RequestContext struct {
 
 func (x *RequestContext) Reset() {
 	*x = RequestContext{}
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[36]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[37]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3261,7 +3353,7 @@ func (x *RequestContext) String() string {
 func (*RequestContext) ProtoMessage() {}
 
 func (x *RequestContext) ProtoReflect() protoreflect.Message {
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[36]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[37]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3274,7 +3366,7 @@ func (x *RequestContext) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RequestContext.ProtoReflect.Descriptor instead.
 func (*RequestContext) Descriptor() ([]byte, []int) {
-	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{36}
+	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{37}
 }
 
 func (x *RequestContext) GetCorrelationId() string {
@@ -3336,7 +3428,7 @@ type EntityIdRequest struct {
 
 func (x *EntityIdRequest) Reset() {
 	*x = EntityIdRequest{}
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[37]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[38]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3348,7 +3440,7 @@ func (x *EntityIdRequest) String() string {
 func (*EntityIdRequest) ProtoMessage() {}
 
 func (x *EntityIdRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[37]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[38]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3361,7 +3453,7 @@ func (x *EntityIdRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EntityIdRequest.ProtoReflect.Descriptor instead.
 func (*EntityIdRequest) Descriptor() ([]byte, []int) {
-	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{37}
+	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{38}
 }
 
 func (x *EntityIdRequest) GetId() string {
@@ -3388,7 +3480,7 @@ type CustomerRequest struct {
 
 func (x *CustomerRequest) Reset() {
 	*x = CustomerRequest{}
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[38]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[39]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3400,7 +3492,7 @@ func (x *CustomerRequest) String() string {
 func (*CustomerRequest) ProtoMessage() {}
 
 func (x *CustomerRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[38]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[39]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3413,7 +3505,7 @@ func (x *CustomerRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CustomerRequest.ProtoReflect.Descriptor instead.
 func (*CustomerRequest) Descriptor() ([]byte, []int) {
-	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{38}
+	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{39}
 }
 
 func (x *CustomerRequest) GetCustomerId() string {
@@ -3442,7 +3534,7 @@ type ListSubscriptionsRequest struct {
 
 func (x *ListSubscriptionsRequest) Reset() {
 	*x = ListSubscriptionsRequest{}
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[39]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[40]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3454,7 +3546,7 @@ func (x *ListSubscriptionsRequest) String() string {
 func (*ListSubscriptionsRequest) ProtoMessage() {}
 
 func (x *ListSubscriptionsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[39]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[40]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3467,7 +3559,7 @@ func (x *ListSubscriptionsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListSubscriptionsRequest.ProtoReflect.Descriptor instead.
 func (*ListSubscriptionsRequest) Descriptor() ([]byte, []int) {
-	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{39}
+	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{40}
 }
 
 func (x *ListSubscriptionsRequest) GetCustomerId() string {
@@ -3510,7 +3602,7 @@ type CreateProductRequest struct {
 
 func (x *CreateProductRequest) Reset() {
 	*x = CreateProductRequest{}
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[40]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[41]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3522,7 +3614,7 @@ func (x *CreateProductRequest) String() string {
 func (*CreateProductRequest) ProtoMessage() {}
 
 func (x *CreateProductRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[40]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[41]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3535,7 +3627,7 @@ func (x *CreateProductRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateProductRequest.ProtoReflect.Descriptor instead.
 func (*CreateProductRequest) Descriptor() ([]byte, []int) {
-	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{40}
+	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{41}
 }
 
 func (x *CreateProductRequest) GetCode() string {
@@ -3579,7 +3671,7 @@ type CreatePlanRequest struct {
 
 func (x *CreatePlanRequest) Reset() {
 	*x = CreatePlanRequest{}
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[41]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[42]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3591,7 +3683,7 @@ func (x *CreatePlanRequest) String() string {
 func (*CreatePlanRequest) ProtoMessage() {}
 
 func (x *CreatePlanRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[41]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[42]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3604,7 +3696,7 @@ func (x *CreatePlanRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreatePlanRequest.ProtoReflect.Descriptor instead.
 func (*CreatePlanRequest) Descriptor() ([]byte, []int) {
-	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{41}
+	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{42}
 }
 
 func (x *CreatePlanRequest) GetProductId() string {
@@ -3659,7 +3751,7 @@ type CreatePriceRequest struct {
 
 func (x *CreatePriceRequest) Reset() {
 	*x = CreatePriceRequest{}
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[42]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[43]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3671,7 +3763,7 @@ func (x *CreatePriceRequest) String() string {
 func (*CreatePriceRequest) ProtoMessage() {}
 
 func (x *CreatePriceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[42]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[43]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3684,7 +3776,7 @@ func (x *CreatePriceRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreatePriceRequest.ProtoReflect.Descriptor instead.
 func (*CreatePriceRequest) Descriptor() ([]byte, []int) {
-	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{42}
+	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{43}
 }
 
 func (x *CreatePriceRequest) GetPlanId() string {
@@ -3768,7 +3860,7 @@ type CreateOfferRequest struct {
 
 func (x *CreateOfferRequest) Reset() {
 	*x = CreateOfferRequest{}
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[43]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[44]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3780,7 +3872,7 @@ func (x *CreateOfferRequest) String() string {
 func (*CreateOfferRequest) ProtoMessage() {}
 
 func (x *CreateOfferRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[43]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[44]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3793,7 +3885,7 @@ func (x *CreateOfferRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateOfferRequest.ProtoReflect.Descriptor instead.
 func (*CreateOfferRequest) Descriptor() ([]byte, []int) {
-	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{43}
+	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{44}
 }
 
 func (x *CreateOfferRequest) GetPlanId() string {
@@ -3876,7 +3968,7 @@ type OfferPolicyConfiguration struct {
 
 func (x *OfferPolicyConfiguration) Reset() {
 	*x = OfferPolicyConfiguration{}
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[44]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[45]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3888,7 +3980,7 @@ func (x *OfferPolicyConfiguration) String() string {
 func (*OfferPolicyConfiguration) ProtoMessage() {}
 
 func (x *OfferPolicyConfiguration) ProtoReflect() protoreflect.Message {
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[44]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[45]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3901,7 +3993,7 @@ func (x *OfferPolicyConfiguration) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OfferPolicyConfiguration.ProtoReflect.Descriptor instead.
 func (*OfferPolicyConfiguration) Descriptor() ([]byte, []int) {
-	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{44}
+	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{45}
 }
 
 func (x *OfferPolicyConfiguration) GetPolicyKey() string {
@@ -3931,7 +4023,7 @@ type UpdateOfferRequest struct {
 
 func (x *UpdateOfferRequest) Reset() {
 	*x = UpdateOfferRequest{}
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[45]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[46]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3943,7 +4035,7 @@ func (x *UpdateOfferRequest) String() string {
 func (*UpdateOfferRequest) ProtoMessage() {}
 
 func (x *UpdateOfferRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[45]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[46]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3956,7 +4048,7 @@ func (x *UpdateOfferRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateOfferRequest.ProtoReflect.Descriptor instead.
 func (*UpdateOfferRequest) Descriptor() ([]byte, []int) {
-	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{45}
+	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{46}
 }
 
 func (x *UpdateOfferRequest) GetId() string {
@@ -4011,7 +4103,7 @@ type ConfigureOfferPhaseRequest struct {
 
 func (x *ConfigureOfferPhaseRequest) Reset() {
 	*x = ConfigureOfferPhaseRequest{}
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[46]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[47]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4023,7 +4115,7 @@ func (x *ConfigureOfferPhaseRequest) String() string {
 func (*ConfigureOfferPhaseRequest) ProtoMessage() {}
 
 func (x *ConfigureOfferPhaseRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[46]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[47]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4036,7 +4128,7 @@ func (x *ConfigureOfferPhaseRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ConfigureOfferPhaseRequest.ProtoReflect.Descriptor instead.
 func (*ConfigureOfferPhaseRequest) Descriptor() ([]byte, []int) {
-	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{46}
+	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{47}
 }
 
 func (x *ConfigureOfferPhaseRequest) GetOfferId() string {
@@ -4120,7 +4212,7 @@ type ConfigureCatalogPresentationRequest struct {
 
 func (x *ConfigureCatalogPresentationRequest) Reset() {
 	*x = ConfigureCatalogPresentationRequest{}
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[47]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[48]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4132,7 +4224,7 @@ func (x *ConfigureCatalogPresentationRequest) String() string {
 func (*ConfigureCatalogPresentationRequest) ProtoMessage() {}
 
 func (x *ConfigureCatalogPresentationRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[47]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[48]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4145,7 +4237,7 @@ func (x *ConfigureCatalogPresentationRequest) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use ConfigureCatalogPresentationRequest.ProtoReflect.Descriptor instead.
 func (*ConfigureCatalogPresentationRequest) Descriptor() ([]byte, []int) {
-	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{47}
+	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{48}
 }
 
 func (x *ConfigureCatalogPresentationRequest) GetPlanId() string {
@@ -4231,7 +4323,7 @@ type AttachEntitlementToPlanRequest struct {
 
 func (x *AttachEntitlementToPlanRequest) Reset() {
 	*x = AttachEntitlementToPlanRequest{}
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[48]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[49]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4243,7 +4335,7 @@ func (x *AttachEntitlementToPlanRequest) String() string {
 func (*AttachEntitlementToPlanRequest) ProtoMessage() {}
 
 func (x *AttachEntitlementToPlanRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[48]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[49]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4256,7 +4348,7 @@ func (x *AttachEntitlementToPlanRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AttachEntitlementToPlanRequest.ProtoReflect.Descriptor instead.
 func (*AttachEntitlementToPlanRequest) Descriptor() ([]byte, []int) {
-	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{48}
+	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{49}
 }
 
 func (x *AttachEntitlementToPlanRequest) GetPlanId() string {
@@ -4309,7 +4401,7 @@ type UpsertPlanEntitlementRequest struct {
 
 func (x *UpsertPlanEntitlementRequest) Reset() {
 	*x = UpsertPlanEntitlementRequest{}
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[49]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[50]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4321,7 +4413,7 @@ func (x *UpsertPlanEntitlementRequest) String() string {
 func (*UpsertPlanEntitlementRequest) ProtoMessage() {}
 
 func (x *UpsertPlanEntitlementRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[49]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[50]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4334,7 +4426,7 @@ func (x *UpsertPlanEntitlementRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpsertPlanEntitlementRequest.ProtoReflect.Descriptor instead.
 func (*UpsertPlanEntitlementRequest) Descriptor() ([]byte, []int) {
-	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{49}
+	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{50}
 }
 
 func (x *UpsertPlanEntitlementRequest) GetPlanId() string {
@@ -4398,7 +4490,7 @@ type ConfigureOfferPolicyRequest struct {
 
 func (x *ConfigureOfferPolicyRequest) Reset() {
 	*x = ConfigureOfferPolicyRequest{}
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[50]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[51]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4410,7 +4502,7 @@ func (x *ConfigureOfferPolicyRequest) String() string {
 func (*ConfigureOfferPolicyRequest) ProtoMessage() {}
 
 func (x *ConfigureOfferPolicyRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[50]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[51]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4423,7 +4515,7 @@ func (x *ConfigureOfferPolicyRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ConfigureOfferPolicyRequest.ProtoReflect.Descriptor instead.
 func (*ConfigureOfferPolicyRequest) Descriptor() ([]byte, []int) {
-	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{50}
+	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{51}
 }
 
 func (x *ConfigureOfferPolicyRequest) GetOfferId() string {
@@ -4471,7 +4563,7 @@ type ConfigureBillingPolicyRequest struct {
 
 func (x *ConfigureBillingPolicyRequest) Reset() {
 	*x = ConfigureBillingPolicyRequest{}
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[51]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[52]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4483,7 +4575,7 @@ func (x *ConfigureBillingPolicyRequest) String() string {
 func (*ConfigureBillingPolicyRequest) ProtoMessage() {}
 
 func (x *ConfigureBillingPolicyRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[51]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[52]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4496,7 +4588,7 @@ func (x *ConfigureBillingPolicyRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ConfigureBillingPolicyRequest.ProtoReflect.Descriptor instead.
 func (*ConfigureBillingPolicyRequest) Descriptor() ([]byte, []int) {
-	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{51}
+	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{52}
 }
 
 func (x *ConfigureBillingPolicyRequest) GetProductId() string {
@@ -4579,7 +4671,7 @@ type StartSubscriptionRequest struct {
 
 func (x *StartSubscriptionRequest) Reset() {
 	*x = StartSubscriptionRequest{}
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[52]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[53]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4591,7 +4683,7 @@ func (x *StartSubscriptionRequest) String() string {
 func (*StartSubscriptionRequest) ProtoMessage() {}
 
 func (x *StartSubscriptionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[52]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[53]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4604,7 +4696,7 @@ func (x *StartSubscriptionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StartSubscriptionRequest.ProtoReflect.Descriptor instead.
 func (*StartSubscriptionRequest) Descriptor() ([]byte, []int) {
-	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{52}
+	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{53}
 }
 
 func (x *StartSubscriptionRequest) GetCustomerId() string {
@@ -4686,7 +4778,7 @@ type CreateComplimentaryAccessRequest struct {
 
 func (x *CreateComplimentaryAccessRequest) Reset() {
 	*x = CreateComplimentaryAccessRequest{}
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[53]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[54]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4698,7 +4790,7 @@ func (x *CreateComplimentaryAccessRequest) String() string {
 func (*CreateComplimentaryAccessRequest) ProtoMessage() {}
 
 func (x *CreateComplimentaryAccessRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[53]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[54]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4711,7 +4803,7 @@ func (x *CreateComplimentaryAccessRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateComplimentaryAccessRequest.ProtoReflect.Descriptor instead.
 func (*CreateComplimentaryAccessRequest) Descriptor() ([]byte, []int) {
-	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{53}
+	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{54}
 }
 
 func (x *CreateComplimentaryAccessRequest) GetCustomerId() string {
@@ -4782,7 +4874,7 @@ type ListComplimentaryAccessRequest struct {
 
 func (x *ListComplimentaryAccessRequest) Reset() {
 	*x = ListComplimentaryAccessRequest{}
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[54]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[55]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4794,7 +4886,7 @@ func (x *ListComplimentaryAccessRequest) String() string {
 func (*ListComplimentaryAccessRequest) ProtoMessage() {}
 
 func (x *ListComplimentaryAccessRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[54]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[55]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4807,7 +4899,7 @@ func (x *ListComplimentaryAccessRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListComplimentaryAccessRequest.ProtoReflect.Descriptor instead.
 func (*ListComplimentaryAccessRequest) Descriptor() ([]byte, []int) {
-	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{54}
+	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{55}
 }
 
 func (x *ListComplimentaryAccessRequest) GetCustomerId() string {
@@ -4851,7 +4943,7 @@ type ExtendComplimentaryAccessRequest struct {
 
 func (x *ExtendComplimentaryAccessRequest) Reset() {
 	*x = ExtendComplimentaryAccessRequest{}
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[55]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[56]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4863,7 +4955,7 @@ func (x *ExtendComplimentaryAccessRequest) String() string {
 func (*ExtendComplimentaryAccessRequest) ProtoMessage() {}
 
 func (x *ExtendComplimentaryAccessRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[55]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[56]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4876,7 +4968,7 @@ func (x *ExtendComplimentaryAccessRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ExtendComplimentaryAccessRequest.ProtoReflect.Descriptor instead.
 func (*ExtendComplimentaryAccessRequest) Descriptor() ([]byte, []int) {
-	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{55}
+	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{56}
 }
 
 func (x *ExtendComplimentaryAccessRequest) GetId() string {
@@ -4926,7 +5018,7 @@ type RevokeComplimentaryAccessRequest struct {
 
 func (x *RevokeComplimentaryAccessRequest) Reset() {
 	*x = RevokeComplimentaryAccessRequest{}
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[56]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[57]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4938,7 +5030,7 @@ func (x *RevokeComplimentaryAccessRequest) String() string {
 func (*RevokeComplimentaryAccessRequest) ProtoMessage() {}
 
 func (x *RevokeComplimentaryAccessRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[56]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[57]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4951,7 +5043,7 @@ func (x *RevokeComplimentaryAccessRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RevokeComplimentaryAccessRequest.ProtoReflect.Descriptor instead.
 func (*RevokeComplimentaryAccessRequest) Descriptor() ([]byte, []int) {
-	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{56}
+	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{57}
 }
 
 func (x *RevokeComplimentaryAccessRequest) GetId() string {
@@ -4996,7 +5088,7 @@ type ChangePlanRequest struct {
 
 func (x *ChangePlanRequest) Reset() {
 	*x = ChangePlanRequest{}
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[57]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[58]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5008,7 +5100,7 @@ func (x *ChangePlanRequest) String() string {
 func (*ChangePlanRequest) ProtoMessage() {}
 
 func (x *ChangePlanRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[57]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[58]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5021,7 +5113,7 @@ func (x *ChangePlanRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ChangePlanRequest.ProtoReflect.Descriptor instead.
 func (*ChangePlanRequest) Descriptor() ([]byte, []int) {
-	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{57}
+	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{58}
 }
 
 func (x *ChangePlanRequest) GetSubscriptionId() string {
@@ -5076,7 +5168,7 @@ type CheckEntitlementRequest struct {
 
 func (x *CheckEntitlementRequest) Reset() {
 	*x = CheckEntitlementRequest{}
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[58]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[59]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5088,7 +5180,7 @@ func (x *CheckEntitlementRequest) String() string {
 func (*CheckEntitlementRequest) ProtoMessage() {}
 
 func (x *CheckEntitlementRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[58]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[59]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5101,7 +5193,7 @@ func (x *CheckEntitlementRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CheckEntitlementRequest.ProtoReflect.Descriptor instead.
 func (*CheckEntitlementRequest) Descriptor() ([]byte, []int) {
-	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{58}
+	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{59}
 }
 
 func (x *CheckEntitlementRequest) GetSubscriptionId() string {
@@ -5133,7 +5225,7 @@ type RecordUsageRequest struct {
 
 func (x *RecordUsageRequest) Reset() {
 	*x = RecordUsageRequest{}
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[59]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[60]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5145,7 +5237,7 @@ func (x *RecordUsageRequest) String() string {
 func (*RecordUsageRequest) ProtoMessage() {}
 
 func (x *RecordUsageRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[59]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[60]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5158,7 +5250,7 @@ func (x *RecordUsageRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RecordUsageRequest.ProtoReflect.Descriptor instead.
 func (*RecordUsageRequest) Descriptor() ([]byte, []int) {
-	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{59}
+	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{60}
 }
 
 func (x *RecordUsageRequest) GetSubscriptionId() string {
@@ -5221,7 +5313,7 @@ type CreateInvoiceRequest struct {
 
 func (x *CreateInvoiceRequest) Reset() {
 	*x = CreateInvoiceRequest{}
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[60]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[61]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5233,7 +5325,7 @@ func (x *CreateInvoiceRequest) String() string {
 func (*CreateInvoiceRequest) ProtoMessage() {}
 
 func (x *CreateInvoiceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[60]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[61]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5246,7 +5338,7 @@ func (x *CreateInvoiceRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateInvoiceRequest.ProtoReflect.Descriptor instead.
 func (*CreateInvoiceRequest) Descriptor() ([]byte, []int) {
-	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{60}
+	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{61}
 }
 
 func (x *CreateInvoiceRequest) GetSubscriptionId() string {
@@ -5281,7 +5373,7 @@ type VoidAbandonedCheckoutRequest struct {
 
 func (x *VoidAbandonedCheckoutRequest) Reset() {
 	*x = VoidAbandonedCheckoutRequest{}
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[61]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[62]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5293,7 +5385,7 @@ func (x *VoidAbandonedCheckoutRequest) String() string {
 func (*VoidAbandonedCheckoutRequest) ProtoMessage() {}
 
 func (x *VoidAbandonedCheckoutRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[61]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[62]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5306,7 +5398,7 @@ func (x *VoidAbandonedCheckoutRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use VoidAbandonedCheckoutRequest.ProtoReflect.Descriptor instead.
 func (*VoidAbandonedCheckoutRequest) Descriptor() ([]byte, []int) {
-	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{61}
+	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{62}
 }
 
 func (x *VoidAbandonedCheckoutRequest) GetInvoiceId() string {
@@ -5341,7 +5433,7 @@ type RefundPaymentRequest struct {
 
 func (x *RefundPaymentRequest) Reset() {
 	*x = RefundPaymentRequest{}
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[62]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[63]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5353,7 +5445,7 @@ func (x *RefundPaymentRequest) String() string {
 func (*RefundPaymentRequest) ProtoMessage() {}
 
 func (x *RefundPaymentRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[62]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[63]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5366,7 +5458,7 @@ func (x *RefundPaymentRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RefundPaymentRequest.ProtoReflect.Descriptor instead.
 func (*RefundPaymentRequest) Descriptor() ([]byte, []int) {
-	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{62}
+	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{63}
 }
 
 func (x *RefundPaymentRequest) GetPaymentId() string {
@@ -5401,7 +5493,7 @@ type RetryPaymentRequest struct {
 
 func (x *RetryPaymentRequest) Reset() {
 	*x = RetryPaymentRequest{}
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[63]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[64]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5413,7 +5505,7 @@ func (x *RetryPaymentRequest) String() string {
 func (*RetryPaymentRequest) ProtoMessage() {}
 
 func (x *RetryPaymentRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[63]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[64]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5426,7 +5518,7 @@ func (x *RetryPaymentRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RetryPaymentRequest.ProtoReflect.Descriptor instead.
 func (*RetryPaymentRequest) Descriptor() ([]byte, []int) {
-	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{63}
+	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{64}
 }
 
 func (x *RetryPaymentRequest) GetPaymentId() string {
@@ -5461,7 +5553,7 @@ type PayInvoiceRequest struct {
 
 func (x *PayInvoiceRequest) Reset() {
 	*x = PayInvoiceRequest{}
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[64]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[65]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5473,7 +5565,7 @@ func (x *PayInvoiceRequest) String() string {
 func (*PayInvoiceRequest) ProtoMessage() {}
 
 func (x *PayInvoiceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[64]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[65]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5486,7 +5578,7 @@ func (x *PayInvoiceRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PayInvoiceRequest.ProtoReflect.Descriptor instead.
 func (*PayInvoiceRequest) Descriptor() ([]byte, []int) {
-	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{64}
+	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{65}
 }
 
 func (x *PayInvoiceRequest) GetInvoiceId() string {
@@ -5522,7 +5614,7 @@ type CreateInvoiceCheckoutRequest struct {
 
 func (x *CreateInvoiceCheckoutRequest) Reset() {
 	*x = CreateInvoiceCheckoutRequest{}
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[65]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[66]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5534,7 +5626,7 @@ func (x *CreateInvoiceCheckoutRequest) String() string {
 func (*CreateInvoiceCheckoutRequest) ProtoMessage() {}
 
 func (x *CreateInvoiceCheckoutRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[65]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[66]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5547,7 +5639,7 @@ func (x *CreateInvoiceCheckoutRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateInvoiceCheckoutRequest.ProtoReflect.Descriptor instead.
 func (*CreateInvoiceCheckoutRequest) Descriptor() ([]byte, []int) {
-	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{65}
+	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{66}
 }
 
 func (x *CreateInvoiceCheckoutRequest) GetInvoiceId() string {
@@ -5589,7 +5681,7 @@ type CreateUpcomingCheckoutRequest struct {
 
 func (x *CreateUpcomingCheckoutRequest) Reset() {
 	*x = CreateUpcomingCheckoutRequest{}
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[66]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[67]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5601,7 +5693,7 @@ func (x *CreateUpcomingCheckoutRequest) String() string {
 func (*CreateUpcomingCheckoutRequest) ProtoMessage() {}
 
 func (x *CreateUpcomingCheckoutRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[66]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[67]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5614,7 +5706,7 @@ func (x *CreateUpcomingCheckoutRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateUpcomingCheckoutRequest.ProtoReflect.Descriptor instead.
 func (*CreateUpcomingCheckoutRequest) Descriptor() ([]byte, []int) {
-	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{66}
+	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{67}
 }
 
 func (x *CreateUpcomingCheckoutRequest) GetCustomerId() string {
@@ -5649,7 +5741,7 @@ type CreateCardVerificationCheckoutRequest struct {
 
 func (x *CreateCardVerificationCheckoutRequest) Reset() {
 	*x = CreateCardVerificationCheckoutRequest{}
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[67]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[68]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5661,7 +5753,7 @@ func (x *CreateCardVerificationCheckoutRequest) String() string {
 func (*CreateCardVerificationCheckoutRequest) ProtoMessage() {}
 
 func (x *CreateCardVerificationCheckoutRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[67]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[68]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5674,7 +5766,7 @@ func (x *CreateCardVerificationCheckoutRequest) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use CreateCardVerificationCheckoutRequest.ProtoReflect.Descriptor instead.
 func (*CreateCardVerificationCheckoutRequest) Descriptor() ([]byte, []int) {
-	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{67}
+	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{68}
 }
 
 func (x *CreateCardVerificationCheckoutRequest) GetCustomerId() string {
@@ -5711,7 +5803,7 @@ type ListPaymentRetryQueueRequest struct {
 
 func (x *ListPaymentRetryQueueRequest) Reset() {
 	*x = ListPaymentRetryQueueRequest{}
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[68]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[69]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5723,7 +5815,7 @@ func (x *ListPaymentRetryQueueRequest) String() string {
 func (*ListPaymentRetryQueueRequest) ProtoMessage() {}
 
 func (x *ListPaymentRetryQueueRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[68]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[69]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5736,7 +5828,7 @@ func (x *ListPaymentRetryQueueRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListPaymentRetryQueueRequest.ProtoReflect.Descriptor instead.
 func (*ListPaymentRetryQueueRequest) Descriptor() ([]byte, []int) {
-	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{68}
+	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{69}
 }
 
 func (x *ListPaymentRetryQueueRequest) GetStatus() string {
@@ -5801,7 +5893,7 @@ type PaymentRetryCaseResponse struct {
 
 func (x *PaymentRetryCaseResponse) Reset() {
 	*x = PaymentRetryCaseResponse{}
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[69]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[70]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5813,7 +5905,7 @@ func (x *PaymentRetryCaseResponse) String() string {
 func (*PaymentRetryCaseResponse) ProtoMessage() {}
 
 func (x *PaymentRetryCaseResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[69]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[70]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5826,7 +5918,7 @@ func (x *PaymentRetryCaseResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PaymentRetryCaseResponse.ProtoReflect.Descriptor instead.
 func (*PaymentRetryCaseResponse) Descriptor() ([]byte, []int) {
-	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{69}
+	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{70}
 }
 
 func (x *PaymentRetryCaseResponse) GetId() string {
@@ -5972,7 +6064,7 @@ type ListPaymentRetryQueueResponse struct {
 
 func (x *ListPaymentRetryQueueResponse) Reset() {
 	*x = ListPaymentRetryQueueResponse{}
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[70]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[71]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5984,7 +6076,7 @@ func (x *ListPaymentRetryQueueResponse) String() string {
 func (*ListPaymentRetryQueueResponse) ProtoMessage() {}
 
 func (x *ListPaymentRetryQueueResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[70]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[71]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5997,7 +6089,7 @@ func (x *ListPaymentRetryQueueResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListPaymentRetryQueueResponse.ProtoReflect.Descriptor instead.
 func (*ListPaymentRetryQueueResponse) Descriptor() ([]byte, []int) {
-	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{70}
+	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{71}
 }
 
 func (x *ListPaymentRetryQueueResponse) GetCases() []*PaymentRetryCaseResponse {
@@ -6029,7 +6121,7 @@ type PaymentRetryQueueSummary struct {
 
 func (x *PaymentRetryQueueSummary) Reset() {
 	*x = PaymentRetryQueueSummary{}
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[71]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[72]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6041,7 +6133,7 @@ func (x *PaymentRetryQueueSummary) String() string {
 func (*PaymentRetryQueueSummary) ProtoMessage() {}
 
 func (x *PaymentRetryQueueSummary) ProtoReflect() protoreflect.Message {
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[71]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[72]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6054,7 +6146,7 @@ func (x *PaymentRetryQueueSummary) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PaymentRetryQueueSummary.ProtoReflect.Descriptor instead.
 func (*PaymentRetryQueueSummary) Descriptor() ([]byte, []int) {
-	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{71}
+	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{72}
 }
 
 func (x *PaymentRetryQueueSummary) GetOpenCount() int32 {
@@ -6118,7 +6210,7 @@ type ProcessPaymentRetryQueueRequest struct {
 
 func (x *ProcessPaymentRetryQueueRequest) Reset() {
 	*x = ProcessPaymentRetryQueueRequest{}
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[72]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[73]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6130,7 +6222,7 @@ func (x *ProcessPaymentRetryQueueRequest) String() string {
 func (*ProcessPaymentRetryQueueRequest) ProtoMessage() {}
 
 func (x *ProcessPaymentRetryQueueRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[72]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[73]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6143,7 +6235,7 @@ func (x *ProcessPaymentRetryQueueRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProcessPaymentRetryQueueRequest.ProtoReflect.Descriptor instead.
 func (*ProcessPaymentRetryQueueRequest) Descriptor() ([]byte, []int) {
-	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{72}
+	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{73}
 }
 
 func (x *ProcessPaymentRetryQueueRequest) GetPerBatch() int32 {
@@ -6188,7 +6280,7 @@ type PaymentRetryBatchResponse struct {
 
 func (x *PaymentRetryBatchResponse) Reset() {
 	*x = PaymentRetryBatchResponse{}
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[73]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[74]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6200,7 +6292,7 @@ func (x *PaymentRetryBatchResponse) String() string {
 func (*PaymentRetryBatchResponse) ProtoMessage() {}
 
 func (x *PaymentRetryBatchResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[73]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[74]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6213,7 +6305,7 @@ func (x *PaymentRetryBatchResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PaymentRetryBatchResponse.ProtoReflect.Descriptor instead.
 func (*PaymentRetryBatchResponse) Descriptor() ([]byte, []int) {
-	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{73}
+	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{74}
 }
 
 func (x *PaymentRetryBatchResponse) GetDueCount() int32 {
@@ -6269,7 +6361,7 @@ type CancelPaymentRetryRequest struct {
 
 func (x *CancelPaymentRetryRequest) Reset() {
 	*x = CancelPaymentRetryRequest{}
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[74]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[75]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6281,7 +6373,7 @@ func (x *CancelPaymentRetryRequest) String() string {
 func (*CancelPaymentRetryRequest) ProtoMessage() {}
 
 func (x *CancelPaymentRetryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[74]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[75]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6294,7 +6386,7 @@ func (x *CancelPaymentRetryRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CancelPaymentRetryRequest.ProtoReflect.Descriptor instead.
 func (*CancelPaymentRetryRequest) Descriptor() ([]byte, []int) {
-	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{74}
+	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{75}
 }
 
 func (x *CancelPaymentRetryRequest) GetRetryCaseId() string {
@@ -6329,7 +6421,7 @@ type ListPaymentReviewCasesRequest struct {
 
 func (x *ListPaymentReviewCasesRequest) Reset() {
 	*x = ListPaymentReviewCasesRequest{}
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[75]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[76]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6341,7 +6433,7 @@ func (x *ListPaymentReviewCasesRequest) String() string {
 func (*ListPaymentReviewCasesRequest) ProtoMessage() {}
 
 func (x *ListPaymentReviewCasesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[75]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[76]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6354,7 +6446,7 @@ func (x *ListPaymentReviewCasesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListPaymentReviewCasesRequest.ProtoReflect.Descriptor instead.
 func (*ListPaymentReviewCasesRequest) Descriptor() ([]byte, []int) {
-	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{75}
+	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{76}
 }
 
 func (x *ListPaymentReviewCasesRequest) GetStatus() string {
@@ -6389,7 +6481,7 @@ type ResolvePaymentReviewCaseRequest struct {
 
 func (x *ResolvePaymentReviewCaseRequest) Reset() {
 	*x = ResolvePaymentReviewCaseRequest{}
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[76]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[77]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6401,7 +6493,7 @@ func (x *ResolvePaymentReviewCaseRequest) String() string {
 func (*ResolvePaymentReviewCaseRequest) ProtoMessage() {}
 
 func (x *ResolvePaymentReviewCaseRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[76]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[77]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6414,7 +6506,7 @@ func (x *ResolvePaymentReviewCaseRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ResolvePaymentReviewCaseRequest.ProtoReflect.Descriptor instead.
 func (*ResolvePaymentReviewCaseRequest) Descriptor() ([]byte, []int) {
-	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{76}
+	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{77}
 }
 
 func (x *ResolvePaymentReviewCaseRequest) GetReviewCaseId() string {
@@ -6450,7 +6542,7 @@ type RecordPaymentReviewRefundRequest struct {
 
 func (x *RecordPaymentReviewRefundRequest) Reset() {
 	*x = RecordPaymentReviewRefundRequest{}
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[77]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[78]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6462,7 +6554,7 @@ func (x *RecordPaymentReviewRefundRequest) String() string {
 func (*RecordPaymentReviewRefundRequest) ProtoMessage() {}
 
 func (x *RecordPaymentReviewRefundRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[77]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[78]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6475,7 +6567,7 @@ func (x *RecordPaymentReviewRefundRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RecordPaymentReviewRefundRequest.ProtoReflect.Descriptor instead.
 func (*RecordPaymentReviewRefundRequest) Descriptor() ([]byte, []int) {
-	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{77}
+	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{78}
 }
 
 func (x *RecordPaymentReviewRefundRequest) GetReviewCaseId() string {
@@ -6534,7 +6626,7 @@ type PaymentReviewCaseResponse struct {
 
 func (x *PaymentReviewCaseResponse) Reset() {
 	*x = PaymentReviewCaseResponse{}
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[78]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[79]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6546,7 +6638,7 @@ func (x *PaymentReviewCaseResponse) String() string {
 func (*PaymentReviewCaseResponse) ProtoMessage() {}
 
 func (x *PaymentReviewCaseResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[78]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[79]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6559,7 +6651,7 @@ func (x *PaymentReviewCaseResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PaymentReviewCaseResponse.ProtoReflect.Descriptor instead.
 func (*PaymentReviewCaseResponse) Descriptor() ([]byte, []int) {
-	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{78}
+	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{79}
 }
 
 func (x *PaymentReviewCaseResponse) GetId() string {
@@ -6711,7 +6803,7 @@ type ListPaymentReviewCasesResponse struct {
 
 func (x *ListPaymentReviewCasesResponse) Reset() {
 	*x = ListPaymentReviewCasesResponse{}
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[79]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[80]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6723,7 +6815,7 @@ func (x *ListPaymentReviewCasesResponse) String() string {
 func (*ListPaymentReviewCasesResponse) ProtoMessage() {}
 
 func (x *ListPaymentReviewCasesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[79]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[80]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6736,7 +6828,7 @@ func (x *ListPaymentReviewCasesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListPaymentReviewCasesResponse.ProtoReflect.Descriptor instead.
 func (*ListPaymentReviewCasesResponse) Descriptor() ([]byte, []int) {
-	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{79}
+	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{80}
 }
 
 func (x *ListPaymentReviewCasesResponse) GetCases() []*PaymentReviewCaseResponse {
@@ -6755,7 +6847,7 @@ type SubscriptionReconciliationPreviewRequest struct {
 
 func (x *SubscriptionReconciliationPreviewRequest) Reset() {
 	*x = SubscriptionReconciliationPreviewRequest{}
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[80]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[81]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6767,7 +6859,7 @@ func (x *SubscriptionReconciliationPreviewRequest) String() string {
 func (*SubscriptionReconciliationPreviewRequest) ProtoMessage() {}
 
 func (x *SubscriptionReconciliationPreviewRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[80]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[81]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6780,7 +6872,7 @@ func (x *SubscriptionReconciliationPreviewRequest) ProtoReflect() protoreflect.M
 
 // Deprecated: Use SubscriptionReconciliationPreviewRequest.ProtoReflect.Descriptor instead.
 func (*SubscriptionReconciliationPreviewRequest) Descriptor() ([]byte, []int) {
-	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{80}
+	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{81}
 }
 
 func (x *SubscriptionReconciliationPreviewRequest) GetContext() *RequestContext {
@@ -6801,7 +6893,7 @@ type ApplySubscriptionReconciliationRequest struct {
 
 func (x *ApplySubscriptionReconciliationRequest) Reset() {
 	*x = ApplySubscriptionReconciliationRequest{}
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[81]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[82]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6813,7 +6905,7 @@ func (x *ApplySubscriptionReconciliationRequest) String() string {
 func (*ApplySubscriptionReconciliationRequest) ProtoMessage() {}
 
 func (x *ApplySubscriptionReconciliationRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[81]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[82]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6826,7 +6918,7 @@ func (x *ApplySubscriptionReconciliationRequest) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use ApplySubscriptionReconciliationRequest.ProtoReflect.Descriptor instead.
 func (*ApplySubscriptionReconciliationRequest) Descriptor() ([]byte, []int) {
-	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{81}
+	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{82}
 }
 
 func (x *ApplySubscriptionReconciliationRequest) GetPreviewRunId() string {
@@ -6866,7 +6958,7 @@ type SubscriptionReconciliationItemResponse struct {
 
 func (x *SubscriptionReconciliationItemResponse) Reset() {
 	*x = SubscriptionReconciliationItemResponse{}
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[82]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[83]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6878,7 +6970,7 @@ func (x *SubscriptionReconciliationItemResponse) String() string {
 func (*SubscriptionReconciliationItemResponse) ProtoMessage() {}
 
 func (x *SubscriptionReconciliationItemResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[82]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[83]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6891,7 +6983,7 @@ func (x *SubscriptionReconciliationItemResponse) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use SubscriptionReconciliationItemResponse.ProtoReflect.Descriptor instead.
 func (*SubscriptionReconciliationItemResponse) Descriptor() ([]byte, []int) {
-	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{82}
+	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{83}
 }
 
 func (x *SubscriptionReconciliationItemResponse) GetCustomerId() string {
@@ -6968,7 +7060,7 @@ type SubscriptionReconciliationReportResponse struct {
 
 func (x *SubscriptionReconciliationReportResponse) Reset() {
 	*x = SubscriptionReconciliationReportResponse{}
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[83]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[84]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6980,7 +7072,7 @@ func (x *SubscriptionReconciliationReportResponse) String() string {
 func (*SubscriptionReconciliationReportResponse) ProtoMessage() {}
 
 func (x *SubscriptionReconciliationReportResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[83]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[84]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6993,7 +7085,7 @@ func (x *SubscriptionReconciliationReportResponse) ProtoReflect() protoreflect.M
 
 // Deprecated: Use SubscriptionReconciliationReportResponse.ProtoReflect.Descriptor instead.
 func (*SubscriptionReconciliationReportResponse) Descriptor() ([]byte, []int) {
-	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{83}
+	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{84}
 }
 
 func (x *SubscriptionReconciliationReportResponse) GetRunId() string {
@@ -7075,7 +7167,7 @@ type RenewalPaymentReconciliationPreviewRequest struct {
 
 func (x *RenewalPaymentReconciliationPreviewRequest) Reset() {
 	*x = RenewalPaymentReconciliationPreviewRequest{}
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[84]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[85]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7087,7 +7179,7 @@ func (x *RenewalPaymentReconciliationPreviewRequest) String() string {
 func (*RenewalPaymentReconciliationPreviewRequest) ProtoMessage() {}
 
 func (x *RenewalPaymentReconciliationPreviewRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[84]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[85]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7100,7 +7192,7 @@ func (x *RenewalPaymentReconciliationPreviewRequest) ProtoReflect() protoreflect
 
 // Deprecated: Use RenewalPaymentReconciliationPreviewRequest.ProtoReflect.Descriptor instead.
 func (*RenewalPaymentReconciliationPreviewRequest) Descriptor() ([]byte, []int) {
-	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{84}
+	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{85}
 }
 
 func (x *RenewalPaymentReconciliationPreviewRequest) GetContext() *RequestContext {
@@ -7121,7 +7213,7 @@ type ApplyRenewalPaymentReconciliationRequest struct {
 
 func (x *ApplyRenewalPaymentReconciliationRequest) Reset() {
 	*x = ApplyRenewalPaymentReconciliationRequest{}
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[85]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[86]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7133,7 +7225,7 @@ func (x *ApplyRenewalPaymentReconciliationRequest) String() string {
 func (*ApplyRenewalPaymentReconciliationRequest) ProtoMessage() {}
 
 func (x *ApplyRenewalPaymentReconciliationRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[85]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[86]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7146,7 +7238,7 @@ func (x *ApplyRenewalPaymentReconciliationRequest) ProtoReflect() protoreflect.M
 
 // Deprecated: Use ApplyRenewalPaymentReconciliationRequest.ProtoReflect.Descriptor instead.
 func (*ApplyRenewalPaymentReconciliationRequest) Descriptor() ([]byte, []int) {
-	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{85}
+	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{86}
 }
 
 func (x *ApplyRenewalPaymentReconciliationRequest) GetPreviewRunId() string {
@@ -7192,7 +7284,7 @@ type RenewalPaymentReconciliationItemResponse struct {
 
 func (x *RenewalPaymentReconciliationItemResponse) Reset() {
 	*x = RenewalPaymentReconciliationItemResponse{}
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[86]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[87]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7204,7 +7296,7 @@ func (x *RenewalPaymentReconciliationItemResponse) String() string {
 func (*RenewalPaymentReconciliationItemResponse) ProtoMessage() {}
 
 func (x *RenewalPaymentReconciliationItemResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[86]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[87]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7217,7 +7309,7 @@ func (x *RenewalPaymentReconciliationItemResponse) ProtoReflect() protoreflect.M
 
 // Deprecated: Use RenewalPaymentReconciliationItemResponse.ProtoReflect.Descriptor instead.
 func (*RenewalPaymentReconciliationItemResponse) Descriptor() ([]byte, []int) {
-	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{86}
+	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{87}
 }
 
 func (x *RenewalPaymentReconciliationItemResponse) GetCustomerId() string {
@@ -7336,7 +7428,7 @@ type RenewalPaymentReconciliationReportResponse struct {
 
 func (x *RenewalPaymentReconciliationReportResponse) Reset() {
 	*x = RenewalPaymentReconciliationReportResponse{}
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[87]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[88]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7348,7 +7440,7 @@ func (x *RenewalPaymentReconciliationReportResponse) String() string {
 func (*RenewalPaymentReconciliationReportResponse) ProtoMessage() {}
 
 func (x *RenewalPaymentReconciliationReportResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[87]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[88]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7361,7 +7453,7 @@ func (x *RenewalPaymentReconciliationReportResponse) ProtoReflect() protoreflect
 
 // Deprecated: Use RenewalPaymentReconciliationReportResponse.ProtoReflect.Descriptor instead.
 func (*RenewalPaymentReconciliationReportResponse) Descriptor() ([]byte, []int) {
-	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{87}
+	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{88}
 }
 
 func (x *RenewalPaymentReconciliationReportResponse) GetRunId() string {
@@ -7435,24 +7527,25 @@ func (x *RenewalPaymentReconciliationReportResponse) GetItems() []*RenewalPaymen
 }
 
 type CreateCheckoutRequest struct {
-	state              protoimpl.MessageState `protogen:"open.v1"`
-	CustomerId         string                 `protobuf:"bytes,1,opt,name=customer_id,json=customerId,proto3" json:"customer_id,omitempty"`
-	PlanCode           string                 `protobuf:"bytes,2,opt,name=plan_code,json=planCode,proto3" json:"plan_code,omitempty"`
-	BillingCycle       string                 `protobuf:"bytes,3,opt,name=billing_cycle,json=billingCycle,proto3" json:"billing_cycle,omitempty"`
-	CheckoutOptionCode string                 `protobuf:"bytes,4,opt,name=checkout_option_code,json=checkoutOptionCode,proto3" json:"checkout_option_code,omitempty"`
-	CallbackUrl        string                 `protobuf:"bytes,5,opt,name=callback_url,json=callbackUrl,proto3" json:"callback_url,omitempty"`
-	Context            *RequestContext        `protobuf:"bytes,6,opt,name=context,proto3" json:"context,omitempty"`
-	Provider           string                 `protobuf:"bytes,7,opt,name=provider,proto3" json:"provider,omitempty"`
-	PriceId            string                 `protobuf:"bytes,8,opt,name=price_id,json=priceId,proto3" json:"price_id,omitempty"`
-	FxQuote            string                 `protobuf:"bytes,9,opt,name=fx_quote,json=fxQuote,proto3" json:"fx_quote,omitempty"`
-	Currency           string                 `protobuf:"bytes,10,opt,name=currency,proto3" json:"currency,omitempty"`
-	unknownFields      protoimpl.UnknownFields
-	sizeCache          protoimpl.SizeCache
+	state                  protoimpl.MessageState `protogen:"open.v1"`
+	CustomerId             string                 `protobuf:"bytes,1,opt,name=customer_id,json=customerId,proto3" json:"customer_id,omitempty"`
+	PlanCode               string                 `protobuf:"bytes,2,opt,name=plan_code,json=planCode,proto3" json:"plan_code,omitempty"`
+	BillingCycle           string                 `protobuf:"bytes,3,opt,name=billing_cycle,json=billingCycle,proto3" json:"billing_cycle,omitempty"`
+	CheckoutOptionCode     string                 `protobuf:"bytes,4,opt,name=checkout_option_code,json=checkoutOptionCode,proto3" json:"checkout_option_code,omitempty"`
+	CallbackUrl            string                 `protobuf:"bytes,5,opt,name=callback_url,json=callbackUrl,proto3" json:"callback_url,omitempty"`
+	Context                *RequestContext        `protobuf:"bytes,6,opt,name=context,proto3" json:"context,omitempty"`
+	Provider               string                 `protobuf:"bytes,7,opt,name=provider,proto3" json:"provider,omitempty"`
+	PriceId                string                 `protobuf:"bytes,8,opt,name=price_id,json=priceId,proto3" json:"price_id,omitempty"`
+	FxQuote                string                 `protobuf:"bytes,9,opt,name=fx_quote,json=fxQuote,proto3" json:"fx_quote,omitempty"`
+	Currency               string                 `protobuf:"bytes,10,opt,name=currency,proto3" json:"currency,omitempty"`
+	SupportsRoutedCheckout bool                   `protobuf:"varint,11,opt,name=supports_routed_checkout,json=supportsRoutedCheckout,proto3" json:"supports_routed_checkout,omitempty"`
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
 }
 
 func (x *CreateCheckoutRequest) Reset() {
 	*x = CreateCheckoutRequest{}
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[88]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[89]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7464,7 +7557,7 @@ func (x *CreateCheckoutRequest) String() string {
 func (*CreateCheckoutRequest) ProtoMessage() {}
 
 func (x *CreateCheckoutRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[88]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[89]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7477,7 +7570,7 @@ func (x *CreateCheckoutRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateCheckoutRequest.ProtoReflect.Descriptor instead.
 func (*CreateCheckoutRequest) Descriptor() ([]byte, []int) {
-	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{88}
+	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{89}
 }
 
 func (x *CreateCheckoutRequest) GetCustomerId() string {
@@ -7550,6 +7643,13 @@ func (x *CreateCheckoutRequest) GetCurrency() string {
 	return ""
 }
 
+func (x *CreateCheckoutRequest) GetSupportsRoutedCheckout() bool {
+	if x != nil {
+		return x.SupportsRoutedCheckout
+	}
+	return false
+}
+
 type PaymentReferenceRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Reference     string                 `protobuf:"bytes,1,opt,name=reference,proto3" json:"reference,omitempty"`
@@ -7560,7 +7660,7 @@ type PaymentReferenceRequest struct {
 
 func (x *PaymentReferenceRequest) Reset() {
 	*x = PaymentReferenceRequest{}
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[89]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[90]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7572,7 +7672,7 @@ func (x *PaymentReferenceRequest) String() string {
 func (*PaymentReferenceRequest) ProtoMessage() {}
 
 func (x *PaymentReferenceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[89]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[90]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7585,7 +7685,7 @@ func (x *PaymentReferenceRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PaymentReferenceRequest.ProtoReflect.Descriptor instead.
 func (*PaymentReferenceRequest) Descriptor() ([]byte, []int) {
-	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{89}
+	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{90}
 }
 
 func (x *PaymentReferenceRequest) GetReference() string {
@@ -7612,7 +7712,7 @@ type ReceivePaystackWebhookRequest struct {
 
 func (x *ReceivePaystackWebhookRequest) Reset() {
 	*x = ReceivePaystackWebhookRequest{}
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[90]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[91]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7624,7 +7724,7 @@ func (x *ReceivePaystackWebhookRequest) String() string {
 func (*ReceivePaystackWebhookRequest) ProtoMessage() {}
 
 func (x *ReceivePaystackWebhookRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[90]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[91]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7637,7 +7737,7 @@ func (x *ReceivePaystackWebhookRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReceivePaystackWebhookRequest.ProtoReflect.Descriptor instead.
 func (*ReceivePaystackWebhookRequest) Descriptor() ([]byte, []int) {
-	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{90}
+	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{91}
 }
 
 func (x *ReceivePaystackWebhookRequest) GetPayload() string {
@@ -7654,6 +7754,58 @@ func (x *ReceivePaystackWebhookRequest) GetContext() *RequestContext {
 	return nil
 }
 
+type ReceiveFlutterwaveWebhookRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Payload       string                 `protobuf:"bytes,1,opt,name=payload,proto3" json:"payload,omitempty"`
+	Context       *RequestContext        `protobuf:"bytes,2,opt,name=context,proto3" json:"context,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ReceiveFlutterwaveWebhookRequest) Reset() {
+	*x = ReceiveFlutterwaveWebhookRequest{}
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[92]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReceiveFlutterwaveWebhookRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReceiveFlutterwaveWebhookRequest) ProtoMessage() {}
+
+func (x *ReceiveFlutterwaveWebhookRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[92]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReceiveFlutterwaveWebhookRequest.ProtoReflect.Descriptor instead.
+func (*ReceiveFlutterwaveWebhookRequest) Descriptor() ([]byte, []int) {
+	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{92}
+}
+
+func (x *ReceiveFlutterwaveWebhookRequest) GetPayload() string {
+	if x != nil {
+		return x.Payload
+	}
+	return ""
+}
+
+func (x *ReceiveFlutterwaveWebhookRequest) GetContext() *RequestContext {
+	if x != nil {
+		return x.Context
+	}
+	return nil
+}
+
 type EntityResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
@@ -7664,7 +7816,7 @@ type EntityResponse struct {
 
 func (x *EntityResponse) Reset() {
 	*x = EntityResponse{}
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[91]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[93]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7676,7 +7828,7 @@ func (x *EntityResponse) String() string {
 func (*EntityResponse) ProtoMessage() {}
 
 func (x *EntityResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[91]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[93]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7689,7 +7841,7 @@ func (x *EntityResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EntityResponse.ProtoReflect.Descriptor instead.
 func (*EntityResponse) Descriptor() ([]byte, []int) {
-	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{91}
+	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{93}
 }
 
 func (x *EntityResponse) GetId() string {
@@ -7716,7 +7868,7 @@ type StatusResponse struct {
 
 func (x *StatusResponse) Reset() {
 	*x = StatusResponse{}
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[92]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[94]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7728,7 +7880,7 @@ func (x *StatusResponse) String() string {
 func (*StatusResponse) ProtoMessage() {}
 
 func (x *StatusResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[92]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[94]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7741,7 +7893,7 @@ func (x *StatusResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StatusResponse.ProtoReflect.Descriptor instead.
 func (*StatusResponse) Descriptor() ([]byte, []int) {
-	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{92}
+	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{94}
 }
 
 func (x *StatusResponse) GetSuccess() bool {
@@ -7769,7 +7921,7 @@ type SubscriptionStatusResponse struct {
 
 func (x *SubscriptionStatusResponse) Reset() {
 	*x = SubscriptionStatusResponse{}
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[93]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[95]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7781,7 +7933,7 @@ func (x *SubscriptionStatusResponse) String() string {
 func (*SubscriptionStatusResponse) ProtoMessage() {}
 
 func (x *SubscriptionStatusResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[93]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[95]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7794,7 +7946,7 @@ func (x *SubscriptionStatusResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SubscriptionStatusResponse.ProtoReflect.Descriptor instead.
 func (*SubscriptionStatusResponse) Descriptor() ([]byte, []int) {
-	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{93}
+	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{95}
 }
 
 func (x *SubscriptionStatusResponse) GetSubscriptionId() string {
@@ -7845,7 +7997,7 @@ type SubscriptionResponse struct {
 
 func (x *SubscriptionResponse) Reset() {
 	*x = SubscriptionResponse{}
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[94]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[96]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7857,7 +8009,7 @@ func (x *SubscriptionResponse) String() string {
 func (*SubscriptionResponse) ProtoMessage() {}
 
 func (x *SubscriptionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[94]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[96]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7870,7 +8022,7 @@ func (x *SubscriptionResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SubscriptionResponse.ProtoReflect.Descriptor instead.
 func (*SubscriptionResponse) Descriptor() ([]byte, []int) {
-	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{94}
+	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{96}
 }
 
 func (x *SubscriptionResponse) GetId() string {
@@ -8001,7 +8153,7 @@ type ComplimentaryAccessResponse struct {
 
 func (x *ComplimentaryAccessResponse) Reset() {
 	*x = ComplimentaryAccessResponse{}
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[95]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[97]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8013,7 +8165,7 @@ func (x *ComplimentaryAccessResponse) String() string {
 func (*ComplimentaryAccessResponse) ProtoMessage() {}
 
 func (x *ComplimentaryAccessResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[95]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[97]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8026,7 +8178,7 @@ func (x *ComplimentaryAccessResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ComplimentaryAccessResponse.ProtoReflect.Descriptor instead.
 func (*ComplimentaryAccessResponse) Descriptor() ([]byte, []int) {
-	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{95}
+	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{97}
 }
 
 func (x *ComplimentaryAccessResponse) GetId() string {
@@ -8143,7 +8295,7 @@ type ListComplimentaryAccessResponse struct {
 
 func (x *ListComplimentaryAccessResponse) Reset() {
 	*x = ListComplimentaryAccessResponse{}
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[96]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[98]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8155,7 +8307,7 @@ func (x *ListComplimentaryAccessResponse) String() string {
 func (*ListComplimentaryAccessResponse) ProtoMessage() {}
 
 func (x *ListComplimentaryAccessResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[96]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[98]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8168,7 +8320,7 @@ func (x *ListComplimentaryAccessResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListComplimentaryAccessResponse.ProtoReflect.Descriptor instead.
 func (*ListComplimentaryAccessResponse) Descriptor() ([]byte, []int) {
-	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{96}
+	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{98}
 }
 
 func (x *ListComplimentaryAccessResponse) GetGrants() []*ComplimentaryAccessResponse {
@@ -8204,7 +8356,7 @@ type PlanChangeResponse struct {
 
 func (x *PlanChangeResponse) Reset() {
 	*x = PlanChangeResponse{}
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[97]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[99]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8216,7 +8368,7 @@ func (x *PlanChangeResponse) String() string {
 func (*PlanChangeResponse) ProtoMessage() {}
 
 func (x *PlanChangeResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[97]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[99]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8229,7 +8381,7 @@ func (x *PlanChangeResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PlanChangeResponse.ProtoReflect.Descriptor instead.
 func (*PlanChangeResponse) Descriptor() ([]byte, []int) {
-	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{97}
+	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{99}
 }
 
 func (x *PlanChangeResponse) GetId() string {
@@ -8367,7 +8519,7 @@ type ListSubscriptionsResponse struct {
 
 func (x *ListSubscriptionsResponse) Reset() {
 	*x = ListSubscriptionsResponse{}
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[98]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[100]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8379,7 +8531,7 @@ func (x *ListSubscriptionsResponse) String() string {
 func (*ListSubscriptionsResponse) ProtoMessage() {}
 
 func (x *ListSubscriptionsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[98]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[100]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8392,7 +8544,7 @@ func (x *ListSubscriptionsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListSubscriptionsResponse.ProtoReflect.Descriptor instead.
 func (*ListSubscriptionsResponse) Descriptor() ([]byte, []int) {
-	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{98}
+	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{100}
 }
 
 func (x *ListSubscriptionsResponse) GetSubscriptions() []*SubscriptionResponse {
@@ -8414,7 +8566,7 @@ type CheckEntitlementResponse struct {
 
 func (x *CheckEntitlementResponse) Reset() {
 	*x = CheckEntitlementResponse{}
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[99]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[101]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8426,7 +8578,7 @@ func (x *CheckEntitlementResponse) String() string {
 func (*CheckEntitlementResponse) ProtoMessage() {}
 
 func (x *CheckEntitlementResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[99]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[101]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8439,7 +8591,7 @@ func (x *CheckEntitlementResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CheckEntitlementResponse.ProtoReflect.Descriptor instead.
 func (*CheckEntitlementResponse) Descriptor() ([]byte, []int) {
-	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{99}
+	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{101}
 }
 
 func (x *CheckEntitlementResponse) GetAllowed() bool {
@@ -8483,7 +8635,7 @@ type EntitlementSnapshotResponse struct {
 
 func (x *EntitlementSnapshotResponse) Reset() {
 	*x = EntitlementSnapshotResponse{}
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[100]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[102]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8495,7 +8647,7 @@ func (x *EntitlementSnapshotResponse) String() string {
 func (*EntitlementSnapshotResponse) ProtoMessage() {}
 
 func (x *EntitlementSnapshotResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[100]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[102]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8508,7 +8660,7 @@ func (x *EntitlementSnapshotResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EntitlementSnapshotResponse.ProtoReflect.Descriptor instead.
 func (*EntitlementSnapshotResponse) Descriptor() ([]byte, []int) {
-	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{100}
+	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{102}
 }
 
 func (x *EntitlementSnapshotResponse) GetSubscriptionId() string {
@@ -8565,7 +8717,7 @@ type InvoiceResponse struct {
 
 func (x *InvoiceResponse) Reset() {
 	*x = InvoiceResponse{}
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[101]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[103]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8577,7 +8729,7 @@ func (x *InvoiceResponse) String() string {
 func (*InvoiceResponse) ProtoMessage() {}
 
 func (x *InvoiceResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[101]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[103]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8590,7 +8742,7 @@ func (x *InvoiceResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use InvoiceResponse.ProtoReflect.Descriptor instead.
 func (*InvoiceResponse) Descriptor() ([]byte, []int) {
-	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{101}
+	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{103}
 }
 
 func (x *InvoiceResponse) GetId() string {
@@ -8679,7 +8831,7 @@ type ListInvoicesResponse struct {
 
 func (x *ListInvoicesResponse) Reset() {
 	*x = ListInvoicesResponse{}
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[102]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[104]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8691,7 +8843,7 @@ func (x *ListInvoicesResponse) String() string {
 func (*ListInvoicesResponse) ProtoMessage() {}
 
 func (x *ListInvoicesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[102]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[104]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8704,7 +8856,7 @@ func (x *ListInvoicesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListInvoicesResponse.ProtoReflect.Descriptor instead.
 func (*ListInvoicesResponse) Descriptor() ([]byte, []int) {
-	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{102}
+	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{104}
 }
 
 func (x *ListInvoicesResponse) GetInvoices() []*InvoiceResponse {
@@ -8726,7 +8878,7 @@ type ListBillingDocumentsRequest struct {
 
 func (x *ListBillingDocumentsRequest) Reset() {
 	*x = ListBillingDocumentsRequest{}
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[103]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[105]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8738,7 +8890,7 @@ func (x *ListBillingDocumentsRequest) String() string {
 func (*ListBillingDocumentsRequest) ProtoMessage() {}
 
 func (x *ListBillingDocumentsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[103]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[105]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8751,7 +8903,7 @@ func (x *ListBillingDocumentsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListBillingDocumentsRequest.ProtoReflect.Descriptor instead.
 func (*ListBillingDocumentsRequest) Descriptor() ([]byte, []int) {
-	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{103}
+	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{105}
 }
 
 func (x *ListBillingDocumentsRequest) GetCustomerId() string {
@@ -8797,7 +8949,7 @@ type PaymentIntentResponse struct {
 
 func (x *PaymentIntentResponse) Reset() {
 	*x = PaymentIntentResponse{}
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[104]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[106]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8809,7 +8961,7 @@ func (x *PaymentIntentResponse) String() string {
 func (*PaymentIntentResponse) ProtoMessage() {}
 
 func (x *PaymentIntentResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[104]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[106]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8822,7 +8974,7 @@ func (x *PaymentIntentResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PaymentIntentResponse.ProtoReflect.Descriptor instead.
 func (*PaymentIntentResponse) Descriptor() ([]byte, []int) {
-	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{104}
+	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{106}
 }
 
 func (x *PaymentIntentResponse) GetId() string {
@@ -8886,7 +9038,7 @@ type CheckoutResponse struct {
 
 func (x *CheckoutResponse) Reset() {
 	*x = CheckoutResponse{}
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[105]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[107]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8898,7 +9050,7 @@ func (x *CheckoutResponse) String() string {
 func (*CheckoutResponse) ProtoMessage() {}
 
 func (x *CheckoutResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[105]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[107]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8911,7 +9063,7 @@ func (x *CheckoutResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CheckoutResponse.ProtoReflect.Descriptor instead.
 func (*CheckoutResponse) Descriptor() ([]byte, []int) {
-	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{105}
+	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{107}
 }
 
 func (x *CheckoutResponse) GetSubscription() *SubscriptionResponse {
@@ -8963,7 +9115,7 @@ type PaymentResponse struct {
 
 func (x *PaymentResponse) Reset() {
 	*x = PaymentResponse{}
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[106]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[108]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8975,7 +9127,7 @@ func (x *PaymentResponse) String() string {
 func (*PaymentResponse) ProtoMessage() {}
 
 func (x *PaymentResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[106]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[108]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8988,7 +9140,7 @@ func (x *PaymentResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PaymentResponse.ProtoReflect.Descriptor instead.
 func (*PaymentResponse) Descriptor() ([]byte, []int) {
-	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{106}
+	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{108}
 }
 
 func (x *PaymentResponse) GetId() string {
@@ -9091,7 +9243,7 @@ type ListPaymentsResponse struct {
 
 func (x *ListPaymentsResponse) Reset() {
 	*x = ListPaymentsResponse{}
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[107]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[109]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9103,7 +9255,7 @@ func (x *ListPaymentsResponse) String() string {
 func (*ListPaymentsResponse) ProtoMessage() {}
 
 func (x *ListPaymentsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[107]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[109]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9116,7 +9268,7 @@ func (x *ListPaymentsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListPaymentsResponse.ProtoReflect.Descriptor instead.
 func (*ListPaymentsResponse) Descriptor() ([]byte, []int) {
-	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{107}
+	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{109}
 }
 
 func (x *ListPaymentsResponse) GetPayments() []*PaymentResponse {
@@ -9134,7 +9286,7 @@ type ListLedgerAccountsRequest struct {
 
 func (x *ListLedgerAccountsRequest) Reset() {
 	*x = ListLedgerAccountsRequest{}
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[108]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[110]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9146,7 +9298,7 @@ func (x *ListLedgerAccountsRequest) String() string {
 func (*ListLedgerAccountsRequest) ProtoMessage() {}
 
 func (x *ListLedgerAccountsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[108]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[110]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9159,7 +9311,7 @@ func (x *ListLedgerAccountsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListLedgerAccountsRequest.ProtoReflect.Descriptor instead.
 func (*ListLedgerAccountsRequest) Descriptor() ([]byte, []int) {
-	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{108}
+	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{110}
 }
 
 type LedgerAccountResponse struct {
@@ -9175,7 +9327,7 @@ type LedgerAccountResponse struct {
 
 func (x *LedgerAccountResponse) Reset() {
 	*x = LedgerAccountResponse{}
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[109]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[111]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9187,7 +9339,7 @@ func (x *LedgerAccountResponse) String() string {
 func (*LedgerAccountResponse) ProtoMessage() {}
 
 func (x *LedgerAccountResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[109]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[111]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9200,7 +9352,7 @@ func (x *LedgerAccountResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LedgerAccountResponse.ProtoReflect.Descriptor instead.
 func (*LedgerAccountResponse) Descriptor() ([]byte, []int) {
-	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{109}
+	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{111}
 }
 
 func (x *LedgerAccountResponse) GetId() string {
@@ -9247,7 +9399,7 @@ type ListLedgerAccountsResponse struct {
 
 func (x *ListLedgerAccountsResponse) Reset() {
 	*x = ListLedgerAccountsResponse{}
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[110]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[112]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9259,7 +9411,7 @@ func (x *ListLedgerAccountsResponse) String() string {
 func (*ListLedgerAccountsResponse) ProtoMessage() {}
 
 func (x *ListLedgerAccountsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[110]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[112]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9272,7 +9424,7 @@ func (x *ListLedgerAccountsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListLedgerAccountsResponse.ProtoReflect.Descriptor instead.
 func (*ListLedgerAccountsResponse) Descriptor() ([]byte, []int) {
-	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{110}
+	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{112}
 }
 
 func (x *ListLedgerAccountsResponse) GetAccounts() []*LedgerAccountResponse {
@@ -9292,7 +9444,7 @@ type ListLedgerTransactionsRequest struct {
 
 func (x *ListLedgerTransactionsRequest) Reset() {
 	*x = ListLedgerTransactionsRequest{}
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[111]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[113]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9304,7 +9456,7 @@ func (x *ListLedgerTransactionsRequest) String() string {
 func (*ListLedgerTransactionsRequest) ProtoMessage() {}
 
 func (x *ListLedgerTransactionsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[111]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[113]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9317,7 +9469,7 @@ func (x *ListLedgerTransactionsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListLedgerTransactionsRequest.ProtoReflect.Descriptor instead.
 func (*ListLedgerTransactionsRequest) Descriptor() ([]byte, []int) {
-	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{111}
+	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{113}
 }
 
 func (x *ListLedgerTransactionsRequest) GetReference() string {
@@ -9348,7 +9500,7 @@ type LedgerEntryResponse struct {
 
 func (x *LedgerEntryResponse) Reset() {
 	*x = LedgerEntryResponse{}
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[112]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[114]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9360,7 +9512,7 @@ func (x *LedgerEntryResponse) String() string {
 func (*LedgerEntryResponse) ProtoMessage() {}
 
 func (x *LedgerEntryResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[112]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[114]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9373,7 +9525,7 @@ func (x *LedgerEntryResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LedgerEntryResponse.ProtoReflect.Descriptor instead.
 func (*LedgerEntryResponse) Descriptor() ([]byte, []int) {
-	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{112}
+	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{114}
 }
 
 func (x *LedgerEntryResponse) GetId() string {
@@ -9431,7 +9583,7 @@ type LedgerTransactionResponse struct {
 
 func (x *LedgerTransactionResponse) Reset() {
 	*x = LedgerTransactionResponse{}
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[113]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[115]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9443,7 +9595,7 @@ func (x *LedgerTransactionResponse) String() string {
 func (*LedgerTransactionResponse) ProtoMessage() {}
 
 func (x *LedgerTransactionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[113]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[115]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9456,7 +9608,7 @@ func (x *LedgerTransactionResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LedgerTransactionResponse.ProtoReflect.Descriptor instead.
 func (*LedgerTransactionResponse) Descriptor() ([]byte, []int) {
-	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{113}
+	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{115}
 }
 
 func (x *LedgerTransactionResponse) GetId() string {
@@ -9503,7 +9655,7 @@ type ListLedgerTransactionsResponse struct {
 
 func (x *ListLedgerTransactionsResponse) Reset() {
 	*x = ListLedgerTransactionsResponse{}
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[114]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[116]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9515,7 +9667,7 @@ func (x *ListLedgerTransactionsResponse) String() string {
 func (*ListLedgerTransactionsResponse) ProtoMessage() {}
 
 func (x *ListLedgerTransactionsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[114]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[116]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9528,7 +9680,7 @@ func (x *ListLedgerTransactionsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListLedgerTransactionsResponse.ProtoReflect.Descriptor instead.
 func (*ListLedgerTransactionsResponse) Descriptor() ([]byte, []int) {
-	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{114}
+	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{116}
 }
 
 func (x *ListLedgerTransactionsResponse) GetTransactions() []*LedgerTransactionResponse {
@@ -9550,7 +9702,7 @@ type UpdateProductRequest struct {
 
 func (x *UpdateProductRequest) Reset() {
 	*x = UpdateProductRequest{}
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[115]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[117]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9562,7 +9714,7 @@ func (x *UpdateProductRequest) String() string {
 func (*UpdateProductRequest) ProtoMessage() {}
 
 func (x *UpdateProductRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[115]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[117]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9575,7 +9727,7 @@ func (x *UpdateProductRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateProductRequest.ProtoReflect.Descriptor instead.
 func (*UpdateProductRequest) Descriptor() ([]byte, []int) {
-	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{115}
+	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{117}
 }
 
 func (x *UpdateProductRequest) GetId() string {
@@ -9622,7 +9774,7 @@ type ConfigureAppleProductMappingRequest struct {
 
 func (x *ConfigureAppleProductMappingRequest) Reset() {
 	*x = ConfigureAppleProductMappingRequest{}
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[116]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[118]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9634,7 +9786,7 @@ func (x *ConfigureAppleProductMappingRequest) String() string {
 func (*ConfigureAppleProductMappingRequest) ProtoMessage() {}
 
 func (x *ConfigureAppleProductMappingRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[116]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[118]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9647,7 +9799,7 @@ func (x *ConfigureAppleProductMappingRequest) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use ConfigureAppleProductMappingRequest.ProtoReflect.Descriptor instead.
 func (*ConfigureAppleProductMappingRequest) Descriptor() ([]byte, []int) {
-	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{116}
+	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{118}
 }
 
 func (x *ConfigureAppleProductMappingRequest) GetPriceId() string {
@@ -9715,7 +9867,7 @@ type ResolveAppleTransactionOwnerRequest struct {
 
 func (x *ResolveAppleTransactionOwnerRequest) Reset() {
 	*x = ResolveAppleTransactionOwnerRequest{}
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[117]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[119]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9727,7 +9879,7 @@ func (x *ResolveAppleTransactionOwnerRequest) String() string {
 func (*ResolveAppleTransactionOwnerRequest) ProtoMessage() {}
 
 func (x *ResolveAppleTransactionOwnerRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[117]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[119]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9740,7 +9892,7 @@ func (x *ResolveAppleTransactionOwnerRequest) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use ResolveAppleTransactionOwnerRequest.ProtoReflect.Descriptor instead.
 func (*ResolveAppleTransactionOwnerRequest) Descriptor() ([]byte, []int) {
-	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{117}
+	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{119}
 }
 
 func (x *ResolveAppleTransactionOwnerRequest) GetSignedTransaction() string {
@@ -9759,7 +9911,7 @@ type ResolveAppleTransactionOwnerResponse struct {
 
 func (x *ResolveAppleTransactionOwnerResponse) Reset() {
 	*x = ResolveAppleTransactionOwnerResponse{}
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[118]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[120]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9771,7 +9923,7 @@ func (x *ResolveAppleTransactionOwnerResponse) String() string {
 func (*ResolveAppleTransactionOwnerResponse) ProtoMessage() {}
 
 func (x *ResolveAppleTransactionOwnerResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[118]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[120]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9784,7 +9936,7 @@ func (x *ResolveAppleTransactionOwnerResponse) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use ResolveAppleTransactionOwnerResponse.ProtoReflect.Descriptor instead.
 func (*ResolveAppleTransactionOwnerResponse) Descriptor() ([]byte, []int) {
-	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{118}
+	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{120}
 }
 
 func (x *ResolveAppleTransactionOwnerResponse) GetCustomerId() string {
@@ -9818,7 +9970,7 @@ type AppleProductMappingResponse struct {
 
 func (x *AppleProductMappingResponse) Reset() {
 	*x = AppleProductMappingResponse{}
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[119]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[121]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9830,7 +9982,7 @@ func (x *AppleProductMappingResponse) String() string {
 func (*AppleProductMappingResponse) ProtoMessage() {}
 
 func (x *AppleProductMappingResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[119]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[121]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9843,7 +9995,7 @@ func (x *AppleProductMappingResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AppleProductMappingResponse.ProtoReflect.Descriptor instead.
 func (*AppleProductMappingResponse) Descriptor() ([]byte, []int) {
-	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{119}
+	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{121}
 }
 
 func (x *AppleProductMappingResponse) GetId() string {
@@ -9967,7 +10119,7 @@ type ListAppleProductMappingsRequest struct {
 
 func (x *ListAppleProductMappingsRequest) Reset() {
 	*x = ListAppleProductMappingsRequest{}
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[120]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[122]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9979,7 +10131,7 @@ func (x *ListAppleProductMappingsRequest) String() string {
 func (*ListAppleProductMappingsRequest) ProtoMessage() {}
 
 func (x *ListAppleProductMappingsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[120]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[122]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9992,7 +10144,7 @@ func (x *ListAppleProductMappingsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListAppleProductMappingsRequest.ProtoReflect.Descriptor instead.
 func (*ListAppleProductMappingsRequest) Descriptor() ([]byte, []int) {
-	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{120}
+	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{122}
 }
 
 func (x *ListAppleProductMappingsRequest) GetEnabledOnly() bool {
@@ -10011,7 +10163,7 @@ type ListAppleProductMappingsResponse struct {
 
 func (x *ListAppleProductMappingsResponse) Reset() {
 	*x = ListAppleProductMappingsResponse{}
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[121]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[123]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10023,7 +10175,7 @@ func (x *ListAppleProductMappingsResponse) String() string {
 func (*ListAppleProductMappingsResponse) ProtoMessage() {}
 
 func (x *ListAppleProductMappingsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[121]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[123]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10036,7 +10188,7 @@ func (x *ListAppleProductMappingsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListAppleProductMappingsResponse.ProtoReflect.Descriptor instead.
 func (*ListAppleProductMappingsResponse) Descriptor() ([]byte, []int) {
-	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{121}
+	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{123}
 }
 
 func (x *ListAppleProductMappingsResponse) GetProducts() []*AppleProductMappingResponse {
@@ -10057,7 +10209,7 @@ type ApplePurchaseContextRequest struct {
 
 func (x *ApplePurchaseContextRequest) Reset() {
 	*x = ApplePurchaseContextRequest{}
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[122]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[124]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10069,7 +10221,7 @@ func (x *ApplePurchaseContextRequest) String() string {
 func (*ApplePurchaseContextRequest) ProtoMessage() {}
 
 func (x *ApplePurchaseContextRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[122]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[124]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10082,7 +10234,7 @@ func (x *ApplePurchaseContextRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ApplePurchaseContextRequest.ProtoReflect.Descriptor instead.
 func (*ApplePurchaseContextRequest) Descriptor() ([]byte, []int) {
-	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{122}
+	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{124}
 }
 
 func (x *ApplePurchaseContextRequest) GetCustomerId() string {
@@ -10118,7 +10270,7 @@ type ApplePurchaseContextResponse struct {
 
 func (x *ApplePurchaseContextResponse) Reset() {
 	*x = ApplePurchaseContextResponse{}
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[123]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[125]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10130,7 +10282,7 @@ func (x *ApplePurchaseContextResponse) String() string {
 func (*ApplePurchaseContextResponse) ProtoMessage() {}
 
 func (x *ApplePurchaseContextResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[123]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[125]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10143,7 +10295,7 @@ func (x *ApplePurchaseContextResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ApplePurchaseContextResponse.ProtoReflect.Descriptor instead.
 func (*ApplePurchaseContextResponse) Descriptor() ([]byte, []int) {
-	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{123}
+	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{125}
 }
 
 func (x *ApplePurchaseContextResponse) GetAppAccountToken() string {
@@ -10185,7 +10337,7 @@ type CreateApplePurchaseReservationRequest struct {
 
 func (x *CreateApplePurchaseReservationRequest) Reset() {
 	*x = CreateApplePurchaseReservationRequest{}
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[124]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[126]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10197,7 +10349,7 @@ func (x *CreateApplePurchaseReservationRequest) String() string {
 func (*CreateApplePurchaseReservationRequest) ProtoMessage() {}
 
 func (x *CreateApplePurchaseReservationRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[124]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[126]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10210,7 +10362,7 @@ func (x *CreateApplePurchaseReservationRequest) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use CreateApplePurchaseReservationRequest.ProtoReflect.Descriptor instead.
 func (*CreateApplePurchaseReservationRequest) Descriptor() ([]byte, []int) {
-	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{124}
+	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{126}
 }
 
 func (x *CreateApplePurchaseReservationRequest) GetCustomerId() string {
@@ -10247,7 +10399,7 @@ type ApplePurchaseReservationResponse struct {
 
 func (x *ApplePurchaseReservationResponse) Reset() {
 	*x = ApplePurchaseReservationResponse{}
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[125]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[127]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10259,7 +10411,7 @@ func (x *ApplePurchaseReservationResponse) String() string {
 func (*ApplePurchaseReservationResponse) ProtoMessage() {}
 
 func (x *ApplePurchaseReservationResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[125]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[127]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10272,7 +10424,7 @@ func (x *ApplePurchaseReservationResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ApplePurchaseReservationResponse.ProtoReflect.Descriptor instead.
 func (*ApplePurchaseReservationResponse) Descriptor() ([]byte, []int) {
-	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{125}
+	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{127}
 }
 
 func (x *ApplePurchaseReservationResponse) GetId() string {
@@ -10322,7 +10474,7 @@ type SynchronizeAppleTransactionRequest struct {
 
 func (x *SynchronizeAppleTransactionRequest) Reset() {
 	*x = SynchronizeAppleTransactionRequest{}
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[126]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[128]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10334,7 +10486,7 @@ func (x *SynchronizeAppleTransactionRequest) String() string {
 func (*SynchronizeAppleTransactionRequest) ProtoMessage() {}
 
 func (x *SynchronizeAppleTransactionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[126]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[128]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10347,7 +10499,7 @@ func (x *SynchronizeAppleTransactionRequest) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use SynchronizeAppleTransactionRequest.ProtoReflect.Descriptor instead.
 func (*SynchronizeAppleTransactionRequest) Descriptor() ([]byte, []int) {
-	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{126}
+	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{128}
 }
 
 func (x *SynchronizeAppleTransactionRequest) GetCustomerId() string {
@@ -10399,7 +10551,7 @@ type AppleTransactionResponse struct {
 
 func (x *AppleTransactionResponse) Reset() {
 	*x = AppleTransactionResponse{}
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[127]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[129]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10411,7 +10563,7 @@ func (x *AppleTransactionResponse) String() string {
 func (*AppleTransactionResponse) ProtoMessage() {}
 
 func (x *AppleTransactionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[127]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[129]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10424,7 +10576,7 @@ func (x *AppleTransactionResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AppleTransactionResponse.ProtoReflect.Descriptor instead.
 func (*AppleTransactionResponse) Descriptor() ([]byte, []int) {
-	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{127}
+	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{129}
 }
 
 func (x *AppleTransactionResponse) GetId() string {
@@ -10529,7 +10681,7 @@ type AppleTransactionSyncResponse struct {
 
 func (x *AppleTransactionSyncResponse) Reset() {
 	*x = AppleTransactionSyncResponse{}
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[128]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[130]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10541,7 +10693,7 @@ func (x *AppleTransactionSyncResponse) String() string {
 func (*AppleTransactionSyncResponse) ProtoMessage() {}
 
 func (x *AppleTransactionSyncResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[128]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[130]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10554,7 +10706,7 @@ func (x *AppleTransactionSyncResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AppleTransactionSyncResponse.ProtoReflect.Descriptor instead.
 func (*AppleTransactionSyncResponse) Descriptor() ([]byte, []int) {
-	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{128}
+	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{130}
 }
 
 func (x *AppleTransactionSyncResponse) GetTransaction() *AppleTransactionResponse {
@@ -10588,7 +10740,7 @@ type ListAppleTransactionsRequest struct {
 
 func (x *ListAppleTransactionsRequest) Reset() {
 	*x = ListAppleTransactionsRequest{}
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[129]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[131]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10600,7 +10752,7 @@ func (x *ListAppleTransactionsRequest) String() string {
 func (*ListAppleTransactionsRequest) ProtoMessage() {}
 
 func (x *ListAppleTransactionsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[129]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[131]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10613,7 +10765,7 @@ func (x *ListAppleTransactionsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListAppleTransactionsRequest.ProtoReflect.Descriptor instead.
 func (*ListAppleTransactionsRequest) Descriptor() ([]byte, []int) {
-	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{129}
+	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{131}
 }
 
 func (x *ListAppleTransactionsRequest) GetState() string {
@@ -10639,7 +10791,7 @@ type ListAppleTransactionsResponse struct {
 
 func (x *ListAppleTransactionsResponse) Reset() {
 	*x = ListAppleTransactionsResponse{}
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[130]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[132]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10651,7 +10803,7 @@ func (x *ListAppleTransactionsResponse) String() string {
 func (*ListAppleTransactionsResponse) ProtoMessage() {}
 
 func (x *ListAppleTransactionsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[130]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[132]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10664,7 +10816,7 @@ func (x *ListAppleTransactionsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListAppleTransactionsResponse.ProtoReflect.Descriptor instead.
 func (*ListAppleTransactionsResponse) Descriptor() ([]byte, []int) {
-	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{130}
+	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{132}
 }
 
 func (x *ListAppleTransactionsResponse) GetTransactions() []*AppleTransactionResponse {
@@ -10684,7 +10836,7 @@ type ReceiveAppleNotificationRequest struct {
 
 func (x *ReceiveAppleNotificationRequest) Reset() {
 	*x = ReceiveAppleNotificationRequest{}
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[131]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[133]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10696,7 +10848,7 @@ func (x *ReceiveAppleNotificationRequest) String() string {
 func (*ReceiveAppleNotificationRequest) ProtoMessage() {}
 
 func (x *ReceiveAppleNotificationRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[131]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[133]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10709,7 +10861,7 @@ func (x *ReceiveAppleNotificationRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReceiveAppleNotificationRequest.ProtoReflect.Descriptor instead.
 func (*ReceiveAppleNotificationRequest) Descriptor() ([]byte, []int) {
-	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{131}
+	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{133}
 }
 
 func (x *ReceiveAppleNotificationRequest) GetSignedPayload() string {
@@ -10738,7 +10890,7 @@ type AppleNotificationReceiptResponse struct {
 
 func (x *AppleNotificationReceiptResponse) Reset() {
 	*x = AppleNotificationReceiptResponse{}
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[132]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[134]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10750,7 +10902,7 @@ func (x *AppleNotificationReceiptResponse) String() string {
 func (*AppleNotificationReceiptResponse) ProtoMessage() {}
 
 func (x *AppleNotificationReceiptResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[132]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[134]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10763,7 +10915,7 @@ func (x *AppleNotificationReceiptResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AppleNotificationReceiptResponse.ProtoReflect.Descriptor instead.
 func (*AppleNotificationReceiptResponse) Descriptor() ([]byte, []int) {
-	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{132}
+	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{134}
 }
 
 func (x *AppleNotificationReceiptResponse) GetId() string {
@@ -10806,7 +10958,7 @@ type ListAppleNotificationsRequest struct {
 
 func (x *ListAppleNotificationsRequest) Reset() {
 	*x = ListAppleNotificationsRequest{}
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[133]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[135]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10818,7 +10970,7 @@ func (x *ListAppleNotificationsRequest) String() string {
 func (*ListAppleNotificationsRequest) ProtoMessage() {}
 
 func (x *ListAppleNotificationsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[133]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[135]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10831,7 +10983,7 @@ func (x *ListAppleNotificationsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListAppleNotificationsRequest.ProtoReflect.Descriptor instead.
 func (*ListAppleNotificationsRequest) Descriptor() ([]byte, []int) {
-	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{133}
+	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{135}
 }
 
 func (x *ListAppleNotificationsRequest) GetStatus() string {
@@ -10888,7 +11040,7 @@ type AppleNotificationResponse struct {
 
 func (x *AppleNotificationResponse) Reset() {
 	*x = AppleNotificationResponse{}
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[134]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[136]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10900,7 +11052,7 @@ func (x *AppleNotificationResponse) String() string {
 func (*AppleNotificationResponse) ProtoMessage() {}
 
 func (x *AppleNotificationResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[134]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[136]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10913,7 +11065,7 @@ func (x *AppleNotificationResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AppleNotificationResponse.ProtoReflect.Descriptor instead.
 func (*AppleNotificationResponse) Descriptor() ([]byte, []int) {
-	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{134}
+	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{136}
 }
 
 func (x *AppleNotificationResponse) GetId() string {
@@ -11051,7 +11203,7 @@ type ListAppleNotificationsResponse struct {
 
 func (x *ListAppleNotificationsResponse) Reset() {
 	*x = ListAppleNotificationsResponse{}
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[135]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[137]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11063,7 +11215,7 @@ func (x *ListAppleNotificationsResponse) String() string {
 func (*ListAppleNotificationsResponse) ProtoMessage() {}
 
 func (x *ListAppleNotificationsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_subscriptionbilling_billing_proto_msgTypes[135]
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[137]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11076,7 +11228,7 @@ func (x *ListAppleNotificationsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListAppleNotificationsResponse.ProtoReflect.Descriptor instead.
 func (*ListAppleNotificationsResponse) Descriptor() ([]byte, []int) {
-	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{135}
+	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{137}
 }
 
 func (x *ListAppleNotificationsResponse) GetNotifications() []*AppleNotificationResponse {
@@ -11090,7 +11242,7 @@ var File_subscriptionbilling_billing_proto protoreflect.FileDescriptor
 
 const file_subscriptionbilling_billing_proto_rawDesc = "" +
 	"\n" +
-	"!subscriptionbilling/billing.proto\x12\x13subscriptionbilling\"\xd7\x02\n" +
+	"!subscriptionbilling/billing.proto\x12\x13subscriptionbilling\"\x91\x03\n" +
 	"\x10ListPlansRequest\x12\x1f\n" +
 	"\vpublic_only\x18\x01 \x01(\bR\n" +
 	"publicOnly\x12\x1f\n" +
@@ -11103,7 +11255,9 @@ const file_subscriptionbilling_billing_proto_rawDesc = "" +
 	"\bcurrency\x18\x06 \x01(\tR\bcurrency\x12+\n" +
 	"\x11capabilities_only\x18\a \x01(\bR\x10capabilitiesOnly\x12)\n" +
 	"\x10apple_storefront\x18\b \x01(\bR\x0fappleStorefront\x12+\n" +
-	"\x12fx_preview_plan_id\x18\t \x01(\tR\x0ffxPreviewPlanId\"\x17\n" +
+	"\x12fx_preview_plan_id\x18\t \x01(\tR\x0ffxPreviewPlanId\x128\n" +
+	"\x18supports_routed_checkout\x18\n" +
+	" \x01(\bR\x16supportsRoutedCheckout\"\x17\n" +
 	"\x15BillingSummaryRequest\"\xd7\x03\n" +
 	"\x16BillingSummaryResponse\x12#\n" +
 	"\rproduct_count\x18\x01 \x01(\x05R\fproductCount\x120\n" +
@@ -11282,12 +11436,19 @@ const file_subscriptionbilling_billing_proto_rawDesc = "" +
 	"\x12requested_currency\x18' \x01(\tR\x11requestedCurrency\x12-\n" +
 	"\x12effective_currency\x18( \x01(\tR\x11effectiveCurrency\x12%\n" +
 	"\x0epricing_source\x18) \x01(\tR\rpricingSource\x12\x19\n" +
-	"\bfx_quote\x18* \x01(\tR\afxQuoteJ\x04\b\x1f\x10 J\x04\b \x10!J\x04\b!\x10\"R\x0ehighlight_rankR\x0eis_recommendedR\x15recommendation_reason\"\xe5\x01\n" +
+	"\bfx_quote\x18* \x01(\tR\afxQuoteJ\x04\b\x1f\x10 J\x04\b \x10!J\x04\b!\x10\"R\x0ehighlight_rankR\x0eis_recommendedR\x15recommendation_reason\"\xb7\x02\n" +
 	"\x11ListPlansResponse\x127\n" +
 	"\x05plans\x18\x01 \x03(\v2!.subscriptionbilling.PlanResponseR\x05plans\x12\x1a\n" +
 	"\bprovider\x18\x02 \x01(\tR\bprovider\x123\n" +
 	"\x15chargeable_currencies\x18\x03 \x03(\tR\x14chargeableCurrencies\x12F\n" +
-	"\rfx_suggestion\x18\x04 \x01(\v2!.subscriptionbilling.FxSuggestionR\ffxSuggestion\"\xb3\x01\n" +
+	"\rfx_suggestion\x18\x04 \x01(\v2!.subscriptionbilling.FxSuggestionR\ffxSuggestion\x12P\n" +
+	"\x0egateway_routes\x18\x05 \x03(\v2).subscriptionbilling.GatewayCurrencyRouteR\rgatewayRoutes\"\xbc\x01\n" +
+	"\x14GatewayCurrencyRoute\x12\x1a\n" +
+	"\bcurrency\x18\x01 \x01(\tR\bcurrency\x12\x1a\n" +
+	"\bprovider\x18\x02 \x01(\tR\bprovider\x12!\n" +
+	"\fdisplay_name\x18\x03 \x01(\tR\vdisplayName\x12-\n" +
+	"\x12automatic_renewals\x18\x04 \x01(\bR\x11automaticRenewals\x12\x1a\n" +
+	"\bassigned\x18\x05 \x01(\bR\bassigned\"\xb3\x01\n" +
 	"\fFxSuggestion\x12\x1f\n" +
 	"\vbase_amount\x18\x01 \x01(\x01R\n" +
 	"baseAmount\x12\x1a\n" +
@@ -11807,7 +11968,7 @@ const file_subscriptionbilling_billing_proto_rawDesc = "" +
 	"\x14already_queued_count\x18\b \x01(\x05R\x12alreadyQueuedCount\x121\n" +
 	"\x15new_review_case_count\x18\t \x01(\x05R\x12newReviewCaseCount\x12S\n" +
 	"\x05items\x18\n" +
-	" \x03(\v2=.subscriptionbilling.RenewalPaymentReconciliationItemResponseR\x05items\"\xfc\x02\n" +
+	" \x03(\v2=.subscriptionbilling.RenewalPaymentReconciliationItemResponseR\x05items\"\xb6\x03\n" +
 	"\x15CreateCheckoutRequest\x12\x1f\n" +
 	"\vcustomer_id\x18\x01 \x01(\tR\n" +
 	"customerId\x12\x1b\n" +
@@ -11820,11 +11981,15 @@ const file_subscriptionbilling_billing_proto_rawDesc = "" +
 	"\bprice_id\x18\b \x01(\tR\apriceId\x12\x19\n" +
 	"\bfx_quote\x18\t \x01(\tR\afxQuote\x12\x1a\n" +
 	"\bcurrency\x18\n" +
-	" \x01(\tR\bcurrency\"v\n" +
+	" \x01(\tR\bcurrency\x128\n" +
+	"\x18supports_routed_checkout\x18\v \x01(\bR\x16supportsRoutedCheckout\"v\n" +
 	"\x17PaymentReferenceRequest\x12\x1c\n" +
 	"\treference\x18\x01 \x01(\tR\treference\x12=\n" +
 	"\acontext\x18\x02 \x01(\v2#.subscriptionbilling.RequestContextR\acontext\"x\n" +
 	"\x1dReceivePaystackWebhookRequest\x12\x18\n" +
+	"\apayload\x18\x01 \x01(\tR\apayload\x12=\n" +
+	"\acontext\x18\x02 \x01(\v2#.subscriptionbilling.RequestContextR\acontext\"{\n" +
+	" ReceiveFlutterwaveWebhookRequest\x12\x18\n" +
 	"\apayload\x18\x01 \x01(\tR\apayload\x12=\n" +
 	"\acontext\x18\x02 \x01(\v2#.subscriptionbilling.RequestContextR\acontext\":\n" +
 	"\x0eEntityResponse\x12\x0e\n" +
@@ -12135,7 +12300,7 @@ const file_subscriptionbilling_billing_proto_rawDesc = "" +
 	"%last_successful_reconciliation_at_utc\x18\x11 \x01(\tR!lastSuccessfulReconciliationAtUtc\x123\n" +
 	"\x16next_processing_at_utc\x18\x12 \x01(\tR\x13nextProcessingAtUtc\"v\n" +
 	"\x1eListAppleNotificationsResponse\x12T\n" +
-	"\rnotifications\x18\x01 \x03(\v2..subscriptionbilling.AppleNotificationResponseR\rnotifications2\xf3L\n" +
+	"\rnotifications\x18\x01 \x03(\v2..subscriptionbilling.AppleNotificationResponseR\rnotifications2\xecM\n" +
 	"\x16SubscriptionBillingApi\x12_\n" +
 	"\rCreateProduct\x12).subscriptionbilling.CreateProductRequest\x1a#.subscriptionbilling.EntityResponse\x12`\n" +
 	"\rUpdateProduct\x12).subscriptionbilling.UpdateProductRequest\x1a$.subscriptionbilling.ProductResponse\x12]\n" +
@@ -12219,7 +12384,8 @@ const file_subscriptionbilling_billing_proto_rawDesc = "" +
 	"\x0eCreateCheckout\x12*.subscriptionbilling.CreateCheckoutRequest\x1a%.subscriptionbilling.CheckoutResponse\x12q\n" +
 	"\x1bGetPaymentStatusByReference\x12,.subscriptionbilling.PaymentReferenceRequest\x1a$.subscriptionbilling.PaymentResponse\x12l\n" +
 	"\x16VerifyPaymentReference\x12,.subscriptionbilling.PaymentReferenceRequest\x1a$.subscriptionbilling.PaymentResponse\x12q\n" +
-	"\x16ReceivePaystackWebhook\x122.subscriptionbilling.ReceivePaystackWebhookRequest\x1a#.subscriptionbilling.StatusResponse\x12\x8a\x01\n" +
+	"\x16ReceivePaystackWebhook\x122.subscriptionbilling.ReceivePaystackWebhookRequest\x1a#.subscriptionbilling.StatusResponse\x12w\n" +
+	"\x19ReceiveFlutterwaveWebhook\x125.subscriptionbilling.ReceiveFlutterwaveWebhookRequest\x1a#.subscriptionbilling.StatusResponse\x12\x8a\x01\n" +
 	"\x1cConfigureAppleProductMapping\x128.subscriptionbilling.ConfigureAppleProductMappingRequest\x1a0.subscriptionbilling.AppleProductMappingResponse\x12\x87\x01\n" +
 	"\x18ListAppleProductMappings\x124.subscriptionbilling.ListAppleProductMappingsRequest\x1a5.subscriptionbilling.ListAppleProductMappingsResponse\x12~\n" +
 	"\x17GetApplePurchaseContext\x120.subscriptionbilling.ApplePurchaseContextRequest\x1a1.subscriptionbilling.ApplePurchaseContextResponse\x12\x93\x01\n" +
@@ -12242,7 +12408,7 @@ func file_subscriptionbilling_billing_proto_rawDescGZIP() []byte {
 	return file_subscriptionbilling_billing_proto_rawDescData
 }
 
-var file_subscriptionbilling_billing_proto_msgTypes = make([]protoimpl.MessageInfo, 136)
+var file_subscriptionbilling_billing_proto_msgTypes = make([]protoimpl.MessageInfo, 138)
 var file_subscriptionbilling_billing_proto_goTypes = []any{
 	(*ListPlansRequest)(nil),                           // 0: subscriptionbilling.ListPlansRequest
 	(*BillingSummaryRequest)(nil),                      // 1: subscriptionbilling.BillingSummaryRequest
@@ -12266,120 +12432,122 @@ var file_subscriptionbilling_billing_proto_goTypes = []any{
 	(*UpdatePlanRequest)(nil),                          // 19: subscriptionbilling.UpdatePlanRequest
 	(*PlanResponse)(nil),                               // 20: subscriptionbilling.PlanResponse
 	(*ListPlansResponse)(nil),                          // 21: subscriptionbilling.ListPlansResponse
-	(*FxSuggestion)(nil),                               // 22: subscriptionbilling.FxSuggestion
-	(*PriceResponse)(nil),                              // 23: subscriptionbilling.PriceResponse
-	(*ListPricesResponse)(nil),                         // 24: subscriptionbilling.ListPricesResponse
-	(*PlanEntitlementResponse)(nil),                    // 25: subscriptionbilling.PlanEntitlementResponse
-	(*CatalogPresentationResponse)(nil),                // 26: subscriptionbilling.CatalogPresentationResponse
-	(*PlanDetailResponse)(nil),                         // 27: subscriptionbilling.PlanDetailResponse
-	(*ListOffersRequest)(nil),                          // 28: subscriptionbilling.ListOffersRequest
-	(*OfferPhaseResponse)(nil),                         // 29: subscriptionbilling.OfferPhaseResponse
-	(*OfferPolicyResponse)(nil),                        // 30: subscriptionbilling.OfferPolicyResponse
-	(*OfferResponse)(nil),                              // 31: subscriptionbilling.OfferResponse
-	(*ListOffersResponse)(nil),                         // 32: subscriptionbilling.ListOffersResponse
-	(*ListPoliciesRequest)(nil),                        // 33: subscriptionbilling.ListPoliciesRequest
-	(*BillingPolicyResponse)(nil),                      // 34: subscriptionbilling.BillingPolicyResponse
-	(*ListBillingPoliciesResponse)(nil),                // 35: subscriptionbilling.ListBillingPoliciesResponse
-	(*RequestContext)(nil),                             // 36: subscriptionbilling.RequestContext
-	(*EntityIdRequest)(nil),                            // 37: subscriptionbilling.EntityIdRequest
-	(*CustomerRequest)(nil),                            // 38: subscriptionbilling.CustomerRequest
-	(*ListSubscriptionsRequest)(nil),                   // 39: subscriptionbilling.ListSubscriptionsRequest
-	(*CreateProductRequest)(nil),                       // 40: subscriptionbilling.CreateProductRequest
-	(*CreatePlanRequest)(nil),                          // 41: subscriptionbilling.CreatePlanRequest
-	(*CreatePriceRequest)(nil),                         // 42: subscriptionbilling.CreatePriceRequest
-	(*CreateOfferRequest)(nil),                         // 43: subscriptionbilling.CreateOfferRequest
-	(*OfferPolicyConfiguration)(nil),                   // 44: subscriptionbilling.OfferPolicyConfiguration
-	(*UpdateOfferRequest)(nil),                         // 45: subscriptionbilling.UpdateOfferRequest
-	(*ConfigureOfferPhaseRequest)(nil),                 // 46: subscriptionbilling.ConfigureOfferPhaseRequest
-	(*ConfigureCatalogPresentationRequest)(nil),        // 47: subscriptionbilling.ConfigureCatalogPresentationRequest
-	(*AttachEntitlementToPlanRequest)(nil),             // 48: subscriptionbilling.AttachEntitlementToPlanRequest
-	(*UpsertPlanEntitlementRequest)(nil),               // 49: subscriptionbilling.UpsertPlanEntitlementRequest
-	(*ConfigureOfferPolicyRequest)(nil),                // 50: subscriptionbilling.ConfigureOfferPolicyRequest
-	(*ConfigureBillingPolicyRequest)(nil),              // 51: subscriptionbilling.ConfigureBillingPolicyRequest
-	(*StartSubscriptionRequest)(nil),                   // 52: subscriptionbilling.StartSubscriptionRequest
-	(*CreateComplimentaryAccessRequest)(nil),           // 53: subscriptionbilling.CreateComplimentaryAccessRequest
-	(*ListComplimentaryAccessRequest)(nil),             // 54: subscriptionbilling.ListComplimentaryAccessRequest
-	(*ExtendComplimentaryAccessRequest)(nil),           // 55: subscriptionbilling.ExtendComplimentaryAccessRequest
-	(*RevokeComplimentaryAccessRequest)(nil),           // 56: subscriptionbilling.RevokeComplimentaryAccessRequest
-	(*ChangePlanRequest)(nil),                          // 57: subscriptionbilling.ChangePlanRequest
-	(*CheckEntitlementRequest)(nil),                    // 58: subscriptionbilling.CheckEntitlementRequest
-	(*RecordUsageRequest)(nil),                         // 59: subscriptionbilling.RecordUsageRequest
-	(*CreateInvoiceRequest)(nil),                       // 60: subscriptionbilling.CreateInvoiceRequest
-	(*VoidAbandonedCheckoutRequest)(nil),               // 61: subscriptionbilling.VoidAbandonedCheckoutRequest
-	(*RefundPaymentRequest)(nil),                       // 62: subscriptionbilling.RefundPaymentRequest
-	(*RetryPaymentRequest)(nil),                        // 63: subscriptionbilling.RetryPaymentRequest
-	(*PayInvoiceRequest)(nil),                          // 64: subscriptionbilling.PayInvoiceRequest
-	(*CreateInvoiceCheckoutRequest)(nil),               // 65: subscriptionbilling.CreateInvoiceCheckoutRequest
-	(*CreateUpcomingCheckoutRequest)(nil),              // 66: subscriptionbilling.CreateUpcomingCheckoutRequest
-	(*CreateCardVerificationCheckoutRequest)(nil),      // 67: subscriptionbilling.CreateCardVerificationCheckoutRequest
-	(*ListPaymentRetryQueueRequest)(nil),               // 68: subscriptionbilling.ListPaymentRetryQueueRequest
-	(*PaymentRetryCaseResponse)(nil),                   // 69: subscriptionbilling.PaymentRetryCaseResponse
-	(*ListPaymentRetryQueueResponse)(nil),              // 70: subscriptionbilling.ListPaymentRetryQueueResponse
-	(*PaymentRetryQueueSummary)(nil),                   // 71: subscriptionbilling.PaymentRetryQueueSummary
-	(*ProcessPaymentRetryQueueRequest)(nil),            // 72: subscriptionbilling.ProcessPaymentRetryQueueRequest
-	(*PaymentRetryBatchResponse)(nil),                  // 73: subscriptionbilling.PaymentRetryBatchResponse
-	(*CancelPaymentRetryRequest)(nil),                  // 74: subscriptionbilling.CancelPaymentRetryRequest
-	(*ListPaymentReviewCasesRequest)(nil),              // 75: subscriptionbilling.ListPaymentReviewCasesRequest
-	(*ResolvePaymentReviewCaseRequest)(nil),            // 76: subscriptionbilling.ResolvePaymentReviewCaseRequest
-	(*RecordPaymentReviewRefundRequest)(nil),           // 77: subscriptionbilling.RecordPaymentReviewRefundRequest
-	(*PaymentReviewCaseResponse)(nil),                  // 78: subscriptionbilling.PaymentReviewCaseResponse
-	(*ListPaymentReviewCasesResponse)(nil),             // 79: subscriptionbilling.ListPaymentReviewCasesResponse
-	(*SubscriptionReconciliationPreviewRequest)(nil),   // 80: subscriptionbilling.SubscriptionReconciliationPreviewRequest
-	(*ApplySubscriptionReconciliationRequest)(nil),     // 81: subscriptionbilling.ApplySubscriptionReconciliationRequest
-	(*SubscriptionReconciliationItemResponse)(nil),     // 82: subscriptionbilling.SubscriptionReconciliationItemResponse
-	(*SubscriptionReconciliationReportResponse)(nil),   // 83: subscriptionbilling.SubscriptionReconciliationReportResponse
-	(*RenewalPaymentReconciliationPreviewRequest)(nil), // 84: subscriptionbilling.RenewalPaymentReconciliationPreviewRequest
-	(*ApplyRenewalPaymentReconciliationRequest)(nil),   // 85: subscriptionbilling.ApplyRenewalPaymentReconciliationRequest
-	(*RenewalPaymentReconciliationItemResponse)(nil),   // 86: subscriptionbilling.RenewalPaymentReconciliationItemResponse
-	(*RenewalPaymentReconciliationReportResponse)(nil), // 87: subscriptionbilling.RenewalPaymentReconciliationReportResponse
-	(*CreateCheckoutRequest)(nil),                      // 88: subscriptionbilling.CreateCheckoutRequest
-	(*PaymentReferenceRequest)(nil),                    // 89: subscriptionbilling.PaymentReferenceRequest
-	(*ReceivePaystackWebhookRequest)(nil),              // 90: subscriptionbilling.ReceivePaystackWebhookRequest
-	(*EntityResponse)(nil),                             // 91: subscriptionbilling.EntityResponse
-	(*StatusResponse)(nil),                             // 92: subscriptionbilling.StatusResponse
-	(*SubscriptionStatusResponse)(nil),                 // 93: subscriptionbilling.SubscriptionStatusResponse
-	(*SubscriptionResponse)(nil),                       // 94: subscriptionbilling.SubscriptionResponse
-	(*ComplimentaryAccessResponse)(nil),                // 95: subscriptionbilling.ComplimentaryAccessResponse
-	(*ListComplimentaryAccessResponse)(nil),            // 96: subscriptionbilling.ListComplimentaryAccessResponse
-	(*PlanChangeResponse)(nil),                         // 97: subscriptionbilling.PlanChangeResponse
-	(*ListSubscriptionsResponse)(nil),                  // 98: subscriptionbilling.ListSubscriptionsResponse
-	(*CheckEntitlementResponse)(nil),                   // 99: subscriptionbilling.CheckEntitlementResponse
-	(*EntitlementSnapshotResponse)(nil),                // 100: subscriptionbilling.EntitlementSnapshotResponse
-	(*InvoiceResponse)(nil),                            // 101: subscriptionbilling.InvoiceResponse
-	(*ListInvoicesResponse)(nil),                       // 102: subscriptionbilling.ListInvoicesResponse
-	(*ListBillingDocumentsRequest)(nil),                // 103: subscriptionbilling.ListBillingDocumentsRequest
-	(*PaymentIntentResponse)(nil),                      // 104: subscriptionbilling.PaymentIntentResponse
-	(*CheckoutResponse)(nil),                           // 105: subscriptionbilling.CheckoutResponse
-	(*PaymentResponse)(nil),                            // 106: subscriptionbilling.PaymentResponse
-	(*ListPaymentsResponse)(nil),                       // 107: subscriptionbilling.ListPaymentsResponse
-	(*ListLedgerAccountsRequest)(nil),                  // 108: subscriptionbilling.ListLedgerAccountsRequest
-	(*LedgerAccountResponse)(nil),                      // 109: subscriptionbilling.LedgerAccountResponse
-	(*ListLedgerAccountsResponse)(nil),                 // 110: subscriptionbilling.ListLedgerAccountsResponse
-	(*ListLedgerTransactionsRequest)(nil),              // 111: subscriptionbilling.ListLedgerTransactionsRequest
-	(*LedgerEntryResponse)(nil),                        // 112: subscriptionbilling.LedgerEntryResponse
-	(*LedgerTransactionResponse)(nil),                  // 113: subscriptionbilling.LedgerTransactionResponse
-	(*ListLedgerTransactionsResponse)(nil),             // 114: subscriptionbilling.ListLedgerTransactionsResponse
-	(*UpdateProductRequest)(nil),                       // 115: subscriptionbilling.UpdateProductRequest
-	(*ConfigureAppleProductMappingRequest)(nil),        // 116: subscriptionbilling.ConfigureAppleProductMappingRequest
-	(*ResolveAppleTransactionOwnerRequest)(nil),        // 117: subscriptionbilling.ResolveAppleTransactionOwnerRequest
-	(*ResolveAppleTransactionOwnerResponse)(nil),       // 118: subscriptionbilling.ResolveAppleTransactionOwnerResponse
-	(*AppleProductMappingResponse)(nil),                // 119: subscriptionbilling.AppleProductMappingResponse
-	(*ListAppleProductMappingsRequest)(nil),            // 120: subscriptionbilling.ListAppleProductMappingsRequest
-	(*ListAppleProductMappingsResponse)(nil),           // 121: subscriptionbilling.ListAppleProductMappingsResponse
-	(*ApplePurchaseContextRequest)(nil),                // 122: subscriptionbilling.ApplePurchaseContextRequest
-	(*ApplePurchaseContextResponse)(nil),               // 123: subscriptionbilling.ApplePurchaseContextResponse
-	(*CreateApplePurchaseReservationRequest)(nil),      // 124: subscriptionbilling.CreateApplePurchaseReservationRequest
-	(*ApplePurchaseReservationResponse)(nil),           // 125: subscriptionbilling.ApplePurchaseReservationResponse
-	(*SynchronizeAppleTransactionRequest)(nil),         // 126: subscriptionbilling.SynchronizeAppleTransactionRequest
-	(*AppleTransactionResponse)(nil),                   // 127: subscriptionbilling.AppleTransactionResponse
-	(*AppleTransactionSyncResponse)(nil),               // 128: subscriptionbilling.AppleTransactionSyncResponse
-	(*ListAppleTransactionsRequest)(nil),               // 129: subscriptionbilling.ListAppleTransactionsRequest
-	(*ListAppleTransactionsResponse)(nil),              // 130: subscriptionbilling.ListAppleTransactionsResponse
-	(*ReceiveAppleNotificationRequest)(nil),            // 131: subscriptionbilling.ReceiveAppleNotificationRequest
-	(*AppleNotificationReceiptResponse)(nil),           // 132: subscriptionbilling.AppleNotificationReceiptResponse
-	(*ListAppleNotificationsRequest)(nil),              // 133: subscriptionbilling.ListAppleNotificationsRequest
-	(*AppleNotificationResponse)(nil),                  // 134: subscriptionbilling.AppleNotificationResponse
-	(*ListAppleNotificationsResponse)(nil),             // 135: subscriptionbilling.ListAppleNotificationsResponse
+	(*GatewayCurrencyRoute)(nil),                       // 22: subscriptionbilling.GatewayCurrencyRoute
+	(*FxSuggestion)(nil),                               // 23: subscriptionbilling.FxSuggestion
+	(*PriceResponse)(nil),                              // 24: subscriptionbilling.PriceResponse
+	(*ListPricesResponse)(nil),                         // 25: subscriptionbilling.ListPricesResponse
+	(*PlanEntitlementResponse)(nil),                    // 26: subscriptionbilling.PlanEntitlementResponse
+	(*CatalogPresentationResponse)(nil),                // 27: subscriptionbilling.CatalogPresentationResponse
+	(*PlanDetailResponse)(nil),                         // 28: subscriptionbilling.PlanDetailResponse
+	(*ListOffersRequest)(nil),                          // 29: subscriptionbilling.ListOffersRequest
+	(*OfferPhaseResponse)(nil),                         // 30: subscriptionbilling.OfferPhaseResponse
+	(*OfferPolicyResponse)(nil),                        // 31: subscriptionbilling.OfferPolicyResponse
+	(*OfferResponse)(nil),                              // 32: subscriptionbilling.OfferResponse
+	(*ListOffersResponse)(nil),                         // 33: subscriptionbilling.ListOffersResponse
+	(*ListPoliciesRequest)(nil),                        // 34: subscriptionbilling.ListPoliciesRequest
+	(*BillingPolicyResponse)(nil),                      // 35: subscriptionbilling.BillingPolicyResponse
+	(*ListBillingPoliciesResponse)(nil),                // 36: subscriptionbilling.ListBillingPoliciesResponse
+	(*RequestContext)(nil),                             // 37: subscriptionbilling.RequestContext
+	(*EntityIdRequest)(nil),                            // 38: subscriptionbilling.EntityIdRequest
+	(*CustomerRequest)(nil),                            // 39: subscriptionbilling.CustomerRequest
+	(*ListSubscriptionsRequest)(nil),                   // 40: subscriptionbilling.ListSubscriptionsRequest
+	(*CreateProductRequest)(nil),                       // 41: subscriptionbilling.CreateProductRequest
+	(*CreatePlanRequest)(nil),                          // 42: subscriptionbilling.CreatePlanRequest
+	(*CreatePriceRequest)(nil),                         // 43: subscriptionbilling.CreatePriceRequest
+	(*CreateOfferRequest)(nil),                         // 44: subscriptionbilling.CreateOfferRequest
+	(*OfferPolicyConfiguration)(nil),                   // 45: subscriptionbilling.OfferPolicyConfiguration
+	(*UpdateOfferRequest)(nil),                         // 46: subscriptionbilling.UpdateOfferRequest
+	(*ConfigureOfferPhaseRequest)(nil),                 // 47: subscriptionbilling.ConfigureOfferPhaseRequest
+	(*ConfigureCatalogPresentationRequest)(nil),        // 48: subscriptionbilling.ConfigureCatalogPresentationRequest
+	(*AttachEntitlementToPlanRequest)(nil),             // 49: subscriptionbilling.AttachEntitlementToPlanRequest
+	(*UpsertPlanEntitlementRequest)(nil),               // 50: subscriptionbilling.UpsertPlanEntitlementRequest
+	(*ConfigureOfferPolicyRequest)(nil),                // 51: subscriptionbilling.ConfigureOfferPolicyRequest
+	(*ConfigureBillingPolicyRequest)(nil),              // 52: subscriptionbilling.ConfigureBillingPolicyRequest
+	(*StartSubscriptionRequest)(nil),                   // 53: subscriptionbilling.StartSubscriptionRequest
+	(*CreateComplimentaryAccessRequest)(nil),           // 54: subscriptionbilling.CreateComplimentaryAccessRequest
+	(*ListComplimentaryAccessRequest)(nil),             // 55: subscriptionbilling.ListComplimentaryAccessRequest
+	(*ExtendComplimentaryAccessRequest)(nil),           // 56: subscriptionbilling.ExtendComplimentaryAccessRequest
+	(*RevokeComplimentaryAccessRequest)(nil),           // 57: subscriptionbilling.RevokeComplimentaryAccessRequest
+	(*ChangePlanRequest)(nil),                          // 58: subscriptionbilling.ChangePlanRequest
+	(*CheckEntitlementRequest)(nil),                    // 59: subscriptionbilling.CheckEntitlementRequest
+	(*RecordUsageRequest)(nil),                         // 60: subscriptionbilling.RecordUsageRequest
+	(*CreateInvoiceRequest)(nil),                       // 61: subscriptionbilling.CreateInvoiceRequest
+	(*VoidAbandonedCheckoutRequest)(nil),               // 62: subscriptionbilling.VoidAbandonedCheckoutRequest
+	(*RefundPaymentRequest)(nil),                       // 63: subscriptionbilling.RefundPaymentRequest
+	(*RetryPaymentRequest)(nil),                        // 64: subscriptionbilling.RetryPaymentRequest
+	(*PayInvoiceRequest)(nil),                          // 65: subscriptionbilling.PayInvoiceRequest
+	(*CreateInvoiceCheckoutRequest)(nil),               // 66: subscriptionbilling.CreateInvoiceCheckoutRequest
+	(*CreateUpcomingCheckoutRequest)(nil),              // 67: subscriptionbilling.CreateUpcomingCheckoutRequest
+	(*CreateCardVerificationCheckoutRequest)(nil),      // 68: subscriptionbilling.CreateCardVerificationCheckoutRequest
+	(*ListPaymentRetryQueueRequest)(nil),               // 69: subscriptionbilling.ListPaymentRetryQueueRequest
+	(*PaymentRetryCaseResponse)(nil),                   // 70: subscriptionbilling.PaymentRetryCaseResponse
+	(*ListPaymentRetryQueueResponse)(nil),              // 71: subscriptionbilling.ListPaymentRetryQueueResponse
+	(*PaymentRetryQueueSummary)(nil),                   // 72: subscriptionbilling.PaymentRetryQueueSummary
+	(*ProcessPaymentRetryQueueRequest)(nil),            // 73: subscriptionbilling.ProcessPaymentRetryQueueRequest
+	(*PaymentRetryBatchResponse)(nil),                  // 74: subscriptionbilling.PaymentRetryBatchResponse
+	(*CancelPaymentRetryRequest)(nil),                  // 75: subscriptionbilling.CancelPaymentRetryRequest
+	(*ListPaymentReviewCasesRequest)(nil),              // 76: subscriptionbilling.ListPaymentReviewCasesRequest
+	(*ResolvePaymentReviewCaseRequest)(nil),            // 77: subscriptionbilling.ResolvePaymentReviewCaseRequest
+	(*RecordPaymentReviewRefundRequest)(nil),           // 78: subscriptionbilling.RecordPaymentReviewRefundRequest
+	(*PaymentReviewCaseResponse)(nil),                  // 79: subscriptionbilling.PaymentReviewCaseResponse
+	(*ListPaymentReviewCasesResponse)(nil),             // 80: subscriptionbilling.ListPaymentReviewCasesResponse
+	(*SubscriptionReconciliationPreviewRequest)(nil),   // 81: subscriptionbilling.SubscriptionReconciliationPreviewRequest
+	(*ApplySubscriptionReconciliationRequest)(nil),     // 82: subscriptionbilling.ApplySubscriptionReconciliationRequest
+	(*SubscriptionReconciliationItemResponse)(nil),     // 83: subscriptionbilling.SubscriptionReconciliationItemResponse
+	(*SubscriptionReconciliationReportResponse)(nil),   // 84: subscriptionbilling.SubscriptionReconciliationReportResponse
+	(*RenewalPaymentReconciliationPreviewRequest)(nil), // 85: subscriptionbilling.RenewalPaymentReconciliationPreviewRequest
+	(*ApplyRenewalPaymentReconciliationRequest)(nil),   // 86: subscriptionbilling.ApplyRenewalPaymentReconciliationRequest
+	(*RenewalPaymentReconciliationItemResponse)(nil),   // 87: subscriptionbilling.RenewalPaymentReconciliationItemResponse
+	(*RenewalPaymentReconciliationReportResponse)(nil), // 88: subscriptionbilling.RenewalPaymentReconciliationReportResponse
+	(*CreateCheckoutRequest)(nil),                      // 89: subscriptionbilling.CreateCheckoutRequest
+	(*PaymentReferenceRequest)(nil),                    // 90: subscriptionbilling.PaymentReferenceRequest
+	(*ReceivePaystackWebhookRequest)(nil),              // 91: subscriptionbilling.ReceivePaystackWebhookRequest
+	(*ReceiveFlutterwaveWebhookRequest)(nil),           // 92: subscriptionbilling.ReceiveFlutterwaveWebhookRequest
+	(*EntityResponse)(nil),                             // 93: subscriptionbilling.EntityResponse
+	(*StatusResponse)(nil),                             // 94: subscriptionbilling.StatusResponse
+	(*SubscriptionStatusResponse)(nil),                 // 95: subscriptionbilling.SubscriptionStatusResponse
+	(*SubscriptionResponse)(nil),                       // 96: subscriptionbilling.SubscriptionResponse
+	(*ComplimentaryAccessResponse)(nil),                // 97: subscriptionbilling.ComplimentaryAccessResponse
+	(*ListComplimentaryAccessResponse)(nil),            // 98: subscriptionbilling.ListComplimentaryAccessResponse
+	(*PlanChangeResponse)(nil),                         // 99: subscriptionbilling.PlanChangeResponse
+	(*ListSubscriptionsResponse)(nil),                  // 100: subscriptionbilling.ListSubscriptionsResponse
+	(*CheckEntitlementResponse)(nil),                   // 101: subscriptionbilling.CheckEntitlementResponse
+	(*EntitlementSnapshotResponse)(nil),                // 102: subscriptionbilling.EntitlementSnapshotResponse
+	(*InvoiceResponse)(nil),                            // 103: subscriptionbilling.InvoiceResponse
+	(*ListInvoicesResponse)(nil),                       // 104: subscriptionbilling.ListInvoicesResponse
+	(*ListBillingDocumentsRequest)(nil),                // 105: subscriptionbilling.ListBillingDocumentsRequest
+	(*PaymentIntentResponse)(nil),                      // 106: subscriptionbilling.PaymentIntentResponse
+	(*CheckoutResponse)(nil),                           // 107: subscriptionbilling.CheckoutResponse
+	(*PaymentResponse)(nil),                            // 108: subscriptionbilling.PaymentResponse
+	(*ListPaymentsResponse)(nil),                       // 109: subscriptionbilling.ListPaymentsResponse
+	(*ListLedgerAccountsRequest)(nil),                  // 110: subscriptionbilling.ListLedgerAccountsRequest
+	(*LedgerAccountResponse)(nil),                      // 111: subscriptionbilling.LedgerAccountResponse
+	(*ListLedgerAccountsResponse)(nil),                 // 112: subscriptionbilling.ListLedgerAccountsResponse
+	(*ListLedgerTransactionsRequest)(nil),              // 113: subscriptionbilling.ListLedgerTransactionsRequest
+	(*LedgerEntryResponse)(nil),                        // 114: subscriptionbilling.LedgerEntryResponse
+	(*LedgerTransactionResponse)(nil),                  // 115: subscriptionbilling.LedgerTransactionResponse
+	(*ListLedgerTransactionsResponse)(nil),             // 116: subscriptionbilling.ListLedgerTransactionsResponse
+	(*UpdateProductRequest)(nil),                       // 117: subscriptionbilling.UpdateProductRequest
+	(*ConfigureAppleProductMappingRequest)(nil),        // 118: subscriptionbilling.ConfigureAppleProductMappingRequest
+	(*ResolveAppleTransactionOwnerRequest)(nil),        // 119: subscriptionbilling.ResolveAppleTransactionOwnerRequest
+	(*ResolveAppleTransactionOwnerResponse)(nil),       // 120: subscriptionbilling.ResolveAppleTransactionOwnerResponse
+	(*AppleProductMappingResponse)(nil),                // 121: subscriptionbilling.AppleProductMappingResponse
+	(*ListAppleProductMappingsRequest)(nil),            // 122: subscriptionbilling.ListAppleProductMappingsRequest
+	(*ListAppleProductMappingsResponse)(nil),           // 123: subscriptionbilling.ListAppleProductMappingsResponse
+	(*ApplePurchaseContextRequest)(nil),                // 124: subscriptionbilling.ApplePurchaseContextRequest
+	(*ApplePurchaseContextResponse)(nil),               // 125: subscriptionbilling.ApplePurchaseContextResponse
+	(*CreateApplePurchaseReservationRequest)(nil),      // 126: subscriptionbilling.CreateApplePurchaseReservationRequest
+	(*ApplePurchaseReservationResponse)(nil),           // 127: subscriptionbilling.ApplePurchaseReservationResponse
+	(*SynchronizeAppleTransactionRequest)(nil),         // 128: subscriptionbilling.SynchronizeAppleTransactionRequest
+	(*AppleTransactionResponse)(nil),                   // 129: subscriptionbilling.AppleTransactionResponse
+	(*AppleTransactionSyncResponse)(nil),               // 130: subscriptionbilling.AppleTransactionSyncResponse
+	(*ListAppleTransactionsRequest)(nil),               // 131: subscriptionbilling.ListAppleTransactionsRequest
+	(*ListAppleTransactionsResponse)(nil),              // 132: subscriptionbilling.ListAppleTransactionsResponse
+	(*ReceiveAppleNotificationRequest)(nil),            // 133: subscriptionbilling.ReceiveAppleNotificationRequest
+	(*AppleNotificationReceiptResponse)(nil),           // 134: subscriptionbilling.AppleNotificationReceiptResponse
+	(*ListAppleNotificationsRequest)(nil),              // 135: subscriptionbilling.ListAppleNotificationsRequest
+	(*AppleNotificationResponse)(nil),                  // 136: subscriptionbilling.AppleNotificationResponse
+	(*ListAppleNotificationsResponse)(nil),             // 137: subscriptionbilling.ListAppleNotificationsResponse
 }
 var file_subscriptionbilling_billing_proto_depIdxs = []int32{
 	8,   // 0: subscriptionbilling.SubscriptionStatsResponse.plan_breakdown:type_name -> subscriptionbilling.SubscriptionPlanBreakdownRow
@@ -12390,272 +12558,276 @@ var file_subscriptionbilling_billing_proto_depIdxs = []int32{
 	12,  // 5: subscriptionbilling.ChurnStatsResponse.reasons:type_name -> subscriptionbilling.ChurnReasonRow
 	13,  // 6: subscriptionbilling.ChurnStatsResponse.plan_breakdown:type_name -> subscriptionbilling.ChurnPlanRow
 	17,  // 7: subscriptionbilling.ListProductsResponse.products:type_name -> subscriptionbilling.ProductResponse
-	36,  // 8: subscriptionbilling.UpdatePlanRequest.context:type_name -> subscriptionbilling.RequestContext
+	37,  // 8: subscriptionbilling.UpdatePlanRequest.context:type_name -> subscriptionbilling.RequestContext
 	20,  // 9: subscriptionbilling.ListPlansResponse.plans:type_name -> subscriptionbilling.PlanResponse
-	22,  // 10: subscriptionbilling.ListPlansResponse.fx_suggestion:type_name -> subscriptionbilling.FxSuggestion
-	23,  // 11: subscriptionbilling.ListPricesResponse.prices:type_name -> subscriptionbilling.PriceResponse
-	20,  // 12: subscriptionbilling.PlanDetailResponse.plan:type_name -> subscriptionbilling.PlanResponse
-	23,  // 13: subscriptionbilling.PlanDetailResponse.prices:type_name -> subscriptionbilling.PriceResponse
-	25,  // 14: subscriptionbilling.PlanDetailResponse.entitlements:type_name -> subscriptionbilling.PlanEntitlementResponse
-	26,  // 15: subscriptionbilling.PlanDetailResponse.presentation:type_name -> subscriptionbilling.CatalogPresentationResponse
-	31,  // 16: subscriptionbilling.PlanDetailResponse.offers:type_name -> subscriptionbilling.OfferResponse
-	29,  // 17: subscriptionbilling.OfferResponse.phases:type_name -> subscriptionbilling.OfferPhaseResponse
-	26,  // 18: subscriptionbilling.OfferResponse.presentation:type_name -> subscriptionbilling.CatalogPresentationResponse
-	30,  // 19: subscriptionbilling.OfferResponse.policies:type_name -> subscriptionbilling.OfferPolicyResponse
-	31,  // 20: subscriptionbilling.ListOffersResponse.offers:type_name -> subscriptionbilling.OfferResponse
-	34,  // 21: subscriptionbilling.ListBillingPoliciesResponse.policies:type_name -> subscriptionbilling.BillingPolicyResponse
-	36,  // 22: subscriptionbilling.EntityIdRequest.context:type_name -> subscriptionbilling.RequestContext
-	36,  // 23: subscriptionbilling.CustomerRequest.context:type_name -> subscriptionbilling.RequestContext
-	36,  // 24: subscriptionbilling.CreateProductRequest.context:type_name -> subscriptionbilling.RequestContext
-	36,  // 25: subscriptionbilling.CreatePlanRequest.context:type_name -> subscriptionbilling.RequestContext
-	36,  // 26: subscriptionbilling.CreatePriceRequest.context:type_name -> subscriptionbilling.RequestContext
-	36,  // 27: subscriptionbilling.CreateOfferRequest.context:type_name -> subscriptionbilling.RequestContext
-	46,  // 28: subscriptionbilling.CreateOfferRequest.phases:type_name -> subscriptionbilling.ConfigureOfferPhaseRequest
-	47,  // 29: subscriptionbilling.CreateOfferRequest.presentation:type_name -> subscriptionbilling.ConfigureCatalogPresentationRequest
-	44,  // 30: subscriptionbilling.CreateOfferRequest.policies:type_name -> subscriptionbilling.OfferPolicyConfiguration
-	36,  // 31: subscriptionbilling.UpdateOfferRequest.context:type_name -> subscriptionbilling.RequestContext
-	36,  // 32: subscriptionbilling.ConfigureOfferPhaseRequest.context:type_name -> subscriptionbilling.RequestContext
-	36,  // 33: subscriptionbilling.ConfigureCatalogPresentationRequest.context:type_name -> subscriptionbilling.RequestContext
-	36,  // 34: subscriptionbilling.AttachEntitlementToPlanRequest.context:type_name -> subscriptionbilling.RequestContext
-	36,  // 35: subscriptionbilling.UpsertPlanEntitlementRequest.context:type_name -> subscriptionbilling.RequestContext
-	36,  // 36: subscriptionbilling.ConfigureOfferPolicyRequest.context:type_name -> subscriptionbilling.RequestContext
-	36,  // 37: subscriptionbilling.ConfigureBillingPolicyRequest.context:type_name -> subscriptionbilling.RequestContext
-	36,  // 38: subscriptionbilling.StartSubscriptionRequest.context:type_name -> subscriptionbilling.RequestContext
-	36,  // 39: subscriptionbilling.CreateComplimentaryAccessRequest.context:type_name -> subscriptionbilling.RequestContext
-	36,  // 40: subscriptionbilling.ListComplimentaryAccessRequest.context:type_name -> subscriptionbilling.RequestContext
-	36,  // 41: subscriptionbilling.ExtendComplimentaryAccessRequest.context:type_name -> subscriptionbilling.RequestContext
-	36,  // 42: subscriptionbilling.RevokeComplimentaryAccessRequest.context:type_name -> subscriptionbilling.RequestContext
-	36,  // 43: subscriptionbilling.ChangePlanRequest.context:type_name -> subscriptionbilling.RequestContext
-	36,  // 44: subscriptionbilling.RecordUsageRequest.context:type_name -> subscriptionbilling.RequestContext
-	36,  // 45: subscriptionbilling.CreateInvoiceRequest.context:type_name -> subscriptionbilling.RequestContext
-	36,  // 46: subscriptionbilling.VoidAbandonedCheckoutRequest.context:type_name -> subscriptionbilling.RequestContext
-	36,  // 47: subscriptionbilling.RefundPaymentRequest.context:type_name -> subscriptionbilling.RequestContext
-	36,  // 48: subscriptionbilling.RetryPaymentRequest.context:type_name -> subscriptionbilling.RequestContext
-	36,  // 49: subscriptionbilling.PayInvoiceRequest.context:type_name -> subscriptionbilling.RequestContext
-	36,  // 50: subscriptionbilling.CreateInvoiceCheckoutRequest.context:type_name -> subscriptionbilling.RequestContext
-	36,  // 51: subscriptionbilling.CreateUpcomingCheckoutRequest.context:type_name -> subscriptionbilling.RequestContext
-	36,  // 52: subscriptionbilling.CreateCardVerificationCheckoutRequest.context:type_name -> subscriptionbilling.RequestContext
-	36,  // 53: subscriptionbilling.ListPaymentRetryQueueRequest.context:type_name -> subscriptionbilling.RequestContext
-	69,  // 54: subscriptionbilling.ListPaymentRetryQueueResponse.cases:type_name -> subscriptionbilling.PaymentRetryCaseResponse
-	71,  // 55: subscriptionbilling.ListPaymentRetryQueueResponse.summary:type_name -> subscriptionbilling.PaymentRetryQueueSummary
-	36,  // 56: subscriptionbilling.ProcessPaymentRetryQueueRequest.context:type_name -> subscriptionbilling.RequestContext
-	106, // 57: subscriptionbilling.PaymentRetryBatchResponse.payments:type_name -> subscriptionbilling.PaymentResponse
-	36,  // 58: subscriptionbilling.CancelPaymentRetryRequest.context:type_name -> subscriptionbilling.RequestContext
-	36,  // 59: subscriptionbilling.ListPaymentReviewCasesRequest.context:type_name -> subscriptionbilling.RequestContext
-	36,  // 60: subscriptionbilling.ResolvePaymentReviewCaseRequest.context:type_name -> subscriptionbilling.RequestContext
-	36,  // 61: subscriptionbilling.RecordPaymentReviewRefundRequest.context:type_name -> subscriptionbilling.RequestContext
-	78,  // 62: subscriptionbilling.ListPaymentReviewCasesResponse.cases:type_name -> subscriptionbilling.PaymentReviewCaseResponse
-	36,  // 63: subscriptionbilling.SubscriptionReconciliationPreviewRequest.context:type_name -> subscriptionbilling.RequestContext
-	36,  // 64: subscriptionbilling.ApplySubscriptionReconciliationRequest.context:type_name -> subscriptionbilling.RequestContext
-	82,  // 65: subscriptionbilling.SubscriptionReconciliationReportResponse.items:type_name -> subscriptionbilling.SubscriptionReconciliationItemResponse
-	36,  // 66: subscriptionbilling.RenewalPaymentReconciliationPreviewRequest.context:type_name -> subscriptionbilling.RequestContext
-	36,  // 67: subscriptionbilling.ApplyRenewalPaymentReconciliationRequest.context:type_name -> subscriptionbilling.RequestContext
-	86,  // 68: subscriptionbilling.RenewalPaymentReconciliationReportResponse.items:type_name -> subscriptionbilling.RenewalPaymentReconciliationItemResponse
-	36,  // 69: subscriptionbilling.CreateCheckoutRequest.context:type_name -> subscriptionbilling.RequestContext
-	36,  // 70: subscriptionbilling.PaymentReferenceRequest.context:type_name -> subscriptionbilling.RequestContext
-	36,  // 71: subscriptionbilling.ReceivePaystackWebhookRequest.context:type_name -> subscriptionbilling.RequestContext
-	94,  // 72: subscriptionbilling.ComplimentaryAccessResponse.subscription:type_name -> subscriptionbilling.SubscriptionResponse
-	95,  // 73: subscriptionbilling.ListComplimentaryAccessResponse.grants:type_name -> subscriptionbilling.ComplimentaryAccessResponse
-	104, // 74: subscriptionbilling.PlanChangeResponse.payment_intent:type_name -> subscriptionbilling.PaymentIntentResponse
-	94,  // 75: subscriptionbilling.PlanChangeResponse.subscription:type_name -> subscriptionbilling.SubscriptionResponse
-	94,  // 76: subscriptionbilling.ListSubscriptionsResponse.subscriptions:type_name -> subscriptionbilling.SubscriptionResponse
-	101, // 77: subscriptionbilling.ListInvoicesResponse.invoices:type_name -> subscriptionbilling.InvoiceResponse
-	36,  // 78: subscriptionbilling.ListBillingDocumentsRequest.context:type_name -> subscriptionbilling.RequestContext
-	94,  // 79: subscriptionbilling.CheckoutResponse.subscription:type_name -> subscriptionbilling.SubscriptionResponse
-	104, // 80: subscriptionbilling.CheckoutResponse.payment_intent:type_name -> subscriptionbilling.PaymentIntentResponse
-	106, // 81: subscriptionbilling.ListPaymentsResponse.payments:type_name -> subscriptionbilling.PaymentResponse
-	109, // 82: subscriptionbilling.ListLedgerAccountsResponse.accounts:type_name -> subscriptionbilling.LedgerAccountResponse
-	112, // 83: subscriptionbilling.LedgerTransactionResponse.entries:type_name -> subscriptionbilling.LedgerEntryResponse
-	113, // 84: subscriptionbilling.ListLedgerTransactionsResponse.transactions:type_name -> subscriptionbilling.LedgerTransactionResponse
-	36,  // 85: subscriptionbilling.UpdateProductRequest.context:type_name -> subscriptionbilling.RequestContext
-	36,  // 86: subscriptionbilling.ConfigureAppleProductMappingRequest.context:type_name -> subscriptionbilling.RequestContext
-	119, // 87: subscriptionbilling.ListAppleProductMappingsResponse.products:type_name -> subscriptionbilling.AppleProductMappingResponse
-	36,  // 88: subscriptionbilling.ApplePurchaseContextRequest.context:type_name -> subscriptionbilling.RequestContext
-	119, // 89: subscriptionbilling.ApplePurchaseContextResponse.products:type_name -> subscriptionbilling.AppleProductMappingResponse
-	36,  // 90: subscriptionbilling.CreateApplePurchaseReservationRequest.context:type_name -> subscriptionbilling.RequestContext
-	36,  // 91: subscriptionbilling.SynchronizeAppleTransactionRequest.context:type_name -> subscriptionbilling.RequestContext
-	127, // 92: subscriptionbilling.AppleTransactionSyncResponse.transaction:type_name -> subscriptionbilling.AppleTransactionResponse
-	94,  // 93: subscriptionbilling.AppleTransactionSyncResponse.subscription:type_name -> subscriptionbilling.SubscriptionResponse
-	127, // 94: subscriptionbilling.ListAppleTransactionsResponse.transactions:type_name -> subscriptionbilling.AppleTransactionResponse
-	36,  // 95: subscriptionbilling.ReceiveAppleNotificationRequest.context:type_name -> subscriptionbilling.RequestContext
-	134, // 96: subscriptionbilling.ListAppleNotificationsResponse.notifications:type_name -> subscriptionbilling.AppleNotificationResponse
-	40,  // 97: subscriptionbilling.SubscriptionBillingApi.CreateProduct:input_type -> subscriptionbilling.CreateProductRequest
-	115, // 98: subscriptionbilling.SubscriptionBillingApi.UpdateProduct:input_type -> subscriptionbilling.UpdateProductRequest
-	37,  // 99: subscriptionbilling.SubscriptionBillingApi.ActivateProduct:input_type -> subscriptionbilling.EntityIdRequest
-	37,  // 100: subscriptionbilling.SubscriptionBillingApi.DeactivateProduct:input_type -> subscriptionbilling.EntityIdRequest
-	41,  // 101: subscriptionbilling.SubscriptionBillingApi.CreatePlan:input_type -> subscriptionbilling.CreatePlanRequest
-	42,  // 102: subscriptionbilling.SubscriptionBillingApi.CreatePrice:input_type -> subscriptionbilling.CreatePriceRequest
-	37,  // 103: subscriptionbilling.SubscriptionBillingApi.SetDefaultPrice:input_type -> subscriptionbilling.EntityIdRequest
-	37,  // 104: subscriptionbilling.SubscriptionBillingApi.DeactivatePrice:input_type -> subscriptionbilling.EntityIdRequest
-	43,  // 105: subscriptionbilling.SubscriptionBillingApi.CreateOffer:input_type -> subscriptionbilling.CreateOfferRequest
-	45,  // 106: subscriptionbilling.SubscriptionBillingApi.UpdateOffer:input_type -> subscriptionbilling.UpdateOfferRequest
-	46,  // 107: subscriptionbilling.SubscriptionBillingApi.ConfigureOfferPhase:input_type -> subscriptionbilling.ConfigureOfferPhaseRequest
-	47,  // 108: subscriptionbilling.SubscriptionBillingApi.ConfigureCatalogPresentation:input_type -> subscriptionbilling.ConfigureCatalogPresentationRequest
-	37,  // 109: subscriptionbilling.SubscriptionBillingApi.EnableOffer:input_type -> subscriptionbilling.EntityIdRequest
-	37,  // 110: subscriptionbilling.SubscriptionBillingApi.DisableOffer:input_type -> subscriptionbilling.EntityIdRequest
-	48,  // 111: subscriptionbilling.SubscriptionBillingApi.AttachEntitlementToPlan:input_type -> subscriptionbilling.AttachEntitlementToPlanRequest
-	49,  // 112: subscriptionbilling.SubscriptionBillingApi.UpsertPlanEntitlement:input_type -> subscriptionbilling.UpsertPlanEntitlementRequest
-	50,  // 113: subscriptionbilling.SubscriptionBillingApi.ConfigureOfferPolicy:input_type -> subscriptionbilling.ConfigureOfferPolicyRequest
-	51,  // 114: subscriptionbilling.SubscriptionBillingApi.ConfigureBillingPolicy:input_type -> subscriptionbilling.ConfigureBillingPolicyRequest
-	1,   // 115: subscriptionbilling.SubscriptionBillingApi.GetBillingSummary:input_type -> subscriptionbilling.BillingSummaryRequest
-	3,   // 116: subscriptionbilling.SubscriptionBillingApi.GetSubscriptionStats:input_type -> subscriptionbilling.SubscriptionStatsRequest
-	10,  // 117: subscriptionbilling.SubscriptionBillingApi.GetChurnStats:input_type -> subscriptionbilling.ChurnStatsRequest
-	14,  // 118: subscriptionbilling.SubscriptionBillingApi.GetPaymentStats:input_type -> subscriptionbilling.PaymentStatsRequest
-	16,  // 119: subscriptionbilling.SubscriptionBillingApi.ListProducts:input_type -> subscriptionbilling.ListProductsRequest
-	0,   // 120: subscriptionbilling.SubscriptionBillingApi.ListPlans:input_type -> subscriptionbilling.ListPlansRequest
-	37,  // 121: subscriptionbilling.SubscriptionBillingApi.GetPlan:input_type -> subscriptionbilling.EntityIdRequest
-	37,  // 122: subscriptionbilling.SubscriptionBillingApi.ListPlanPrices:input_type -> subscriptionbilling.EntityIdRequest
-	28,  // 123: subscriptionbilling.SubscriptionBillingApi.ListOffers:input_type -> subscriptionbilling.ListOffersRequest
-	33,  // 124: subscriptionbilling.SubscriptionBillingApi.ListBillingPolicies:input_type -> subscriptionbilling.ListPoliciesRequest
-	19,  // 125: subscriptionbilling.SubscriptionBillingApi.UpdatePlan:input_type -> subscriptionbilling.UpdatePlanRequest
-	37,  // 126: subscriptionbilling.SubscriptionBillingApi.PublishPlan:input_type -> subscriptionbilling.EntityIdRequest
-	37,  // 127: subscriptionbilling.SubscriptionBillingApi.ArchivePlan:input_type -> subscriptionbilling.EntityIdRequest
-	39,  // 128: subscriptionbilling.SubscriptionBillingApi.ListSubscriptions:input_type -> subscriptionbilling.ListSubscriptionsRequest
-	52,  // 129: subscriptionbilling.SubscriptionBillingApi.StartSubscription:input_type -> subscriptionbilling.StartSubscriptionRequest
-	37,  // 130: subscriptionbilling.SubscriptionBillingApi.CancelSubscription:input_type -> subscriptionbilling.EntityIdRequest
-	37,  // 131: subscriptionbilling.SubscriptionBillingApi.ScheduleSubscriptionCancellation:input_type -> subscriptionbilling.EntityIdRequest
-	37,  // 132: subscriptionbilling.SubscriptionBillingApi.ResumeSubscription:input_type -> subscriptionbilling.EntityIdRequest
-	57,  // 133: subscriptionbilling.SubscriptionBillingApi.ChangePlan:input_type -> subscriptionbilling.ChangePlanRequest
-	37,  // 134: subscriptionbilling.SubscriptionBillingApi.GetSubscriptionStatus:input_type -> subscriptionbilling.EntityIdRequest
-	38,  // 135: subscriptionbilling.SubscriptionBillingApi.GetCurrentSubscription:input_type -> subscriptionbilling.CustomerRequest
-	53,  // 136: subscriptionbilling.SubscriptionBillingApi.CreateComplimentaryAccess:input_type -> subscriptionbilling.CreateComplimentaryAccessRequest
-	54,  // 137: subscriptionbilling.SubscriptionBillingApi.ListComplimentaryAccess:input_type -> subscriptionbilling.ListComplimentaryAccessRequest
-	38,  // 138: subscriptionbilling.SubscriptionBillingApi.GetCurrentComplimentaryAccess:input_type -> subscriptionbilling.CustomerRequest
-	55,  // 139: subscriptionbilling.SubscriptionBillingApi.ExtendComplimentaryAccess:input_type -> subscriptionbilling.ExtendComplimentaryAccessRequest
-	56,  // 140: subscriptionbilling.SubscriptionBillingApi.RevokeComplimentaryAccess:input_type -> subscriptionbilling.RevokeComplimentaryAccessRequest
-	58,  // 141: subscriptionbilling.SubscriptionBillingApi.CheckEntitlement:input_type -> subscriptionbilling.CheckEntitlementRequest
-	37,  // 142: subscriptionbilling.SubscriptionBillingApi.GetEntitlementSnapshot:input_type -> subscriptionbilling.EntityIdRequest
-	37,  // 143: subscriptionbilling.SubscriptionBillingApi.RefreshEntitlementSnapshot:input_type -> subscriptionbilling.EntityIdRequest
-	59,  // 144: subscriptionbilling.SubscriptionBillingApi.RecordUsage:input_type -> subscriptionbilling.RecordUsageRequest
-	60,  // 145: subscriptionbilling.SubscriptionBillingApi.CreateInvoice:input_type -> subscriptionbilling.CreateInvoiceRequest
-	37,  // 146: subscriptionbilling.SubscriptionBillingApi.GetInvoice:input_type -> subscriptionbilling.EntityIdRequest
-	103, // 147: subscriptionbilling.SubscriptionBillingApi.ListAllInvoices:input_type -> subscriptionbilling.ListBillingDocumentsRequest
-	38,  // 148: subscriptionbilling.SubscriptionBillingApi.ListInvoices:input_type -> subscriptionbilling.CustomerRequest
-	37,  // 149: subscriptionbilling.SubscriptionBillingApi.MarkManualInvoicePaid:input_type -> subscriptionbilling.EntityIdRequest
-	61,  // 150: subscriptionbilling.SubscriptionBillingApi.VoidAbandonedCheckout:input_type -> subscriptionbilling.VoidAbandonedCheckoutRequest
-	64,  // 151: subscriptionbilling.SubscriptionBillingApi.PayInvoice:input_type -> subscriptionbilling.PayInvoiceRequest
-	65,  // 152: subscriptionbilling.SubscriptionBillingApi.CreateInvoiceCheckout:input_type -> subscriptionbilling.CreateInvoiceCheckoutRequest
-	67,  // 153: subscriptionbilling.SubscriptionBillingApi.CreateCardVerificationCheckout:input_type -> subscriptionbilling.CreateCardVerificationCheckoutRequest
-	66,  // 154: subscriptionbilling.SubscriptionBillingApi.CreateUpcomingCheckout:input_type -> subscriptionbilling.CreateUpcomingCheckoutRequest
-	103, // 155: subscriptionbilling.SubscriptionBillingApi.ListPayments:input_type -> subscriptionbilling.ListBillingDocumentsRequest
-	62,  // 156: subscriptionbilling.SubscriptionBillingApi.RefundPayment:input_type -> subscriptionbilling.RefundPaymentRequest
-	63,  // 157: subscriptionbilling.SubscriptionBillingApi.RetryPayment:input_type -> subscriptionbilling.RetryPaymentRequest
-	68,  // 158: subscriptionbilling.SubscriptionBillingApi.ListPaymentRetryQueue:input_type -> subscriptionbilling.ListPaymentRetryQueueRequest
-	72,  // 159: subscriptionbilling.SubscriptionBillingApi.ProcessPaymentRetryQueue:input_type -> subscriptionbilling.ProcessPaymentRetryQueueRequest
-	74,  // 160: subscriptionbilling.SubscriptionBillingApi.CancelPaymentRetry:input_type -> subscriptionbilling.CancelPaymentRetryRequest
-	75,  // 161: subscriptionbilling.SubscriptionBillingApi.ListPaymentReviewCases:input_type -> subscriptionbilling.ListPaymentReviewCasesRequest
-	76,  // 162: subscriptionbilling.SubscriptionBillingApi.ResolvePaymentReviewCase:input_type -> subscriptionbilling.ResolvePaymentReviewCaseRequest
-	77,  // 163: subscriptionbilling.SubscriptionBillingApi.RecordPaymentReviewRefund:input_type -> subscriptionbilling.RecordPaymentReviewRefundRequest
-	80,  // 164: subscriptionbilling.SubscriptionBillingApi.PreviewSubscriptionReconciliation:input_type -> subscriptionbilling.SubscriptionReconciliationPreviewRequest
-	81,  // 165: subscriptionbilling.SubscriptionBillingApi.ApplySubscriptionReconciliation:input_type -> subscriptionbilling.ApplySubscriptionReconciliationRequest
-	84,  // 166: subscriptionbilling.SubscriptionBillingApi.PreviewRenewalPaymentReconciliation:input_type -> subscriptionbilling.RenewalPaymentReconciliationPreviewRequest
-	85,  // 167: subscriptionbilling.SubscriptionBillingApi.ApplyRenewalPaymentReconciliation:input_type -> subscriptionbilling.ApplyRenewalPaymentReconciliationRequest
-	108, // 168: subscriptionbilling.SubscriptionBillingApi.ListLedgerAccounts:input_type -> subscriptionbilling.ListLedgerAccountsRequest
-	111, // 169: subscriptionbilling.SubscriptionBillingApi.ListLedgerTransactions:input_type -> subscriptionbilling.ListLedgerTransactionsRequest
-	88,  // 170: subscriptionbilling.SubscriptionBillingApi.CreateCheckout:input_type -> subscriptionbilling.CreateCheckoutRequest
-	89,  // 171: subscriptionbilling.SubscriptionBillingApi.GetPaymentStatusByReference:input_type -> subscriptionbilling.PaymentReferenceRequest
-	89,  // 172: subscriptionbilling.SubscriptionBillingApi.VerifyPaymentReference:input_type -> subscriptionbilling.PaymentReferenceRequest
-	90,  // 173: subscriptionbilling.SubscriptionBillingApi.ReceivePaystackWebhook:input_type -> subscriptionbilling.ReceivePaystackWebhookRequest
-	116, // 174: subscriptionbilling.SubscriptionBillingApi.ConfigureAppleProductMapping:input_type -> subscriptionbilling.ConfigureAppleProductMappingRequest
-	120, // 175: subscriptionbilling.SubscriptionBillingApi.ListAppleProductMappings:input_type -> subscriptionbilling.ListAppleProductMappingsRequest
-	122, // 176: subscriptionbilling.SubscriptionBillingApi.GetApplePurchaseContext:input_type -> subscriptionbilling.ApplePurchaseContextRequest
-	124, // 177: subscriptionbilling.SubscriptionBillingApi.CreateApplePurchaseReservation:input_type -> subscriptionbilling.CreateApplePurchaseReservationRequest
-	126, // 178: subscriptionbilling.SubscriptionBillingApi.SynchronizeAppleTransaction:input_type -> subscriptionbilling.SynchronizeAppleTransactionRequest
-	117, // 179: subscriptionbilling.SubscriptionBillingApi.ResolveAppleTransactionOwner:input_type -> subscriptionbilling.ResolveAppleTransactionOwnerRequest
-	129, // 180: subscriptionbilling.SubscriptionBillingApi.ListAppleTransactions:input_type -> subscriptionbilling.ListAppleTransactionsRequest
-	131, // 181: subscriptionbilling.SubscriptionBillingApi.ReceiveAppleNotification:input_type -> subscriptionbilling.ReceiveAppleNotificationRequest
-	133, // 182: subscriptionbilling.SubscriptionBillingApi.ListAppleNotifications:input_type -> subscriptionbilling.ListAppleNotificationsRequest
-	91,  // 183: subscriptionbilling.SubscriptionBillingApi.CreateProduct:output_type -> subscriptionbilling.EntityResponse
-	17,  // 184: subscriptionbilling.SubscriptionBillingApi.UpdateProduct:output_type -> subscriptionbilling.ProductResponse
-	17,  // 185: subscriptionbilling.SubscriptionBillingApi.ActivateProduct:output_type -> subscriptionbilling.ProductResponse
-	17,  // 186: subscriptionbilling.SubscriptionBillingApi.DeactivateProduct:output_type -> subscriptionbilling.ProductResponse
-	91,  // 187: subscriptionbilling.SubscriptionBillingApi.CreatePlan:output_type -> subscriptionbilling.EntityResponse
-	91,  // 188: subscriptionbilling.SubscriptionBillingApi.CreatePrice:output_type -> subscriptionbilling.EntityResponse
-	23,  // 189: subscriptionbilling.SubscriptionBillingApi.SetDefaultPrice:output_type -> subscriptionbilling.PriceResponse
-	23,  // 190: subscriptionbilling.SubscriptionBillingApi.DeactivatePrice:output_type -> subscriptionbilling.PriceResponse
-	91,  // 191: subscriptionbilling.SubscriptionBillingApi.CreateOffer:output_type -> subscriptionbilling.EntityResponse
-	31,  // 192: subscriptionbilling.SubscriptionBillingApi.UpdateOffer:output_type -> subscriptionbilling.OfferResponse
-	91,  // 193: subscriptionbilling.SubscriptionBillingApi.ConfigureOfferPhase:output_type -> subscriptionbilling.EntityResponse
-	91,  // 194: subscriptionbilling.SubscriptionBillingApi.ConfigureCatalogPresentation:output_type -> subscriptionbilling.EntityResponse
-	91,  // 195: subscriptionbilling.SubscriptionBillingApi.EnableOffer:output_type -> subscriptionbilling.EntityResponse
-	91,  // 196: subscriptionbilling.SubscriptionBillingApi.DisableOffer:output_type -> subscriptionbilling.EntityResponse
-	91,  // 197: subscriptionbilling.SubscriptionBillingApi.AttachEntitlementToPlan:output_type -> subscriptionbilling.EntityResponse
-	25,  // 198: subscriptionbilling.SubscriptionBillingApi.UpsertPlanEntitlement:output_type -> subscriptionbilling.PlanEntitlementResponse
-	91,  // 199: subscriptionbilling.SubscriptionBillingApi.ConfigureOfferPolicy:output_type -> subscriptionbilling.EntityResponse
-	91,  // 200: subscriptionbilling.SubscriptionBillingApi.ConfigureBillingPolicy:output_type -> subscriptionbilling.EntityResponse
-	2,   // 201: subscriptionbilling.SubscriptionBillingApi.GetBillingSummary:output_type -> subscriptionbilling.BillingSummaryResponse
-	4,   // 202: subscriptionbilling.SubscriptionBillingApi.GetSubscriptionStats:output_type -> subscriptionbilling.SubscriptionStatsResponse
-	11,  // 203: subscriptionbilling.SubscriptionBillingApi.GetChurnStats:output_type -> subscriptionbilling.ChurnStatsResponse
-	15,  // 204: subscriptionbilling.SubscriptionBillingApi.GetPaymentStats:output_type -> subscriptionbilling.PaymentStatsResponse
-	18,  // 205: subscriptionbilling.SubscriptionBillingApi.ListProducts:output_type -> subscriptionbilling.ListProductsResponse
-	21,  // 206: subscriptionbilling.SubscriptionBillingApi.ListPlans:output_type -> subscriptionbilling.ListPlansResponse
-	27,  // 207: subscriptionbilling.SubscriptionBillingApi.GetPlan:output_type -> subscriptionbilling.PlanDetailResponse
-	24,  // 208: subscriptionbilling.SubscriptionBillingApi.ListPlanPrices:output_type -> subscriptionbilling.ListPricesResponse
-	32,  // 209: subscriptionbilling.SubscriptionBillingApi.ListOffers:output_type -> subscriptionbilling.ListOffersResponse
-	35,  // 210: subscriptionbilling.SubscriptionBillingApi.ListBillingPolicies:output_type -> subscriptionbilling.ListBillingPoliciesResponse
-	20,  // 211: subscriptionbilling.SubscriptionBillingApi.UpdatePlan:output_type -> subscriptionbilling.PlanResponse
-	20,  // 212: subscriptionbilling.SubscriptionBillingApi.PublishPlan:output_type -> subscriptionbilling.PlanResponse
-	20,  // 213: subscriptionbilling.SubscriptionBillingApi.ArchivePlan:output_type -> subscriptionbilling.PlanResponse
-	98,  // 214: subscriptionbilling.SubscriptionBillingApi.ListSubscriptions:output_type -> subscriptionbilling.ListSubscriptionsResponse
-	94,  // 215: subscriptionbilling.SubscriptionBillingApi.StartSubscription:output_type -> subscriptionbilling.SubscriptionResponse
-	94,  // 216: subscriptionbilling.SubscriptionBillingApi.CancelSubscription:output_type -> subscriptionbilling.SubscriptionResponse
-	94,  // 217: subscriptionbilling.SubscriptionBillingApi.ScheduleSubscriptionCancellation:output_type -> subscriptionbilling.SubscriptionResponse
-	94,  // 218: subscriptionbilling.SubscriptionBillingApi.ResumeSubscription:output_type -> subscriptionbilling.SubscriptionResponse
-	97,  // 219: subscriptionbilling.SubscriptionBillingApi.ChangePlan:output_type -> subscriptionbilling.PlanChangeResponse
-	93,  // 220: subscriptionbilling.SubscriptionBillingApi.GetSubscriptionStatus:output_type -> subscriptionbilling.SubscriptionStatusResponse
-	94,  // 221: subscriptionbilling.SubscriptionBillingApi.GetCurrentSubscription:output_type -> subscriptionbilling.SubscriptionResponse
-	95,  // 222: subscriptionbilling.SubscriptionBillingApi.CreateComplimentaryAccess:output_type -> subscriptionbilling.ComplimentaryAccessResponse
-	96,  // 223: subscriptionbilling.SubscriptionBillingApi.ListComplimentaryAccess:output_type -> subscriptionbilling.ListComplimentaryAccessResponse
-	95,  // 224: subscriptionbilling.SubscriptionBillingApi.GetCurrentComplimentaryAccess:output_type -> subscriptionbilling.ComplimentaryAccessResponse
-	95,  // 225: subscriptionbilling.SubscriptionBillingApi.ExtendComplimentaryAccess:output_type -> subscriptionbilling.ComplimentaryAccessResponse
-	95,  // 226: subscriptionbilling.SubscriptionBillingApi.RevokeComplimentaryAccess:output_type -> subscriptionbilling.ComplimentaryAccessResponse
-	99,  // 227: subscriptionbilling.SubscriptionBillingApi.CheckEntitlement:output_type -> subscriptionbilling.CheckEntitlementResponse
-	100, // 228: subscriptionbilling.SubscriptionBillingApi.GetEntitlementSnapshot:output_type -> subscriptionbilling.EntitlementSnapshotResponse
-	100, // 229: subscriptionbilling.SubscriptionBillingApi.RefreshEntitlementSnapshot:output_type -> subscriptionbilling.EntitlementSnapshotResponse
-	91,  // 230: subscriptionbilling.SubscriptionBillingApi.RecordUsage:output_type -> subscriptionbilling.EntityResponse
-	101, // 231: subscriptionbilling.SubscriptionBillingApi.CreateInvoice:output_type -> subscriptionbilling.InvoiceResponse
-	101, // 232: subscriptionbilling.SubscriptionBillingApi.GetInvoice:output_type -> subscriptionbilling.InvoiceResponse
-	102, // 233: subscriptionbilling.SubscriptionBillingApi.ListAllInvoices:output_type -> subscriptionbilling.ListInvoicesResponse
-	102, // 234: subscriptionbilling.SubscriptionBillingApi.ListInvoices:output_type -> subscriptionbilling.ListInvoicesResponse
-	101, // 235: subscriptionbilling.SubscriptionBillingApi.MarkManualInvoicePaid:output_type -> subscriptionbilling.InvoiceResponse
-	101, // 236: subscriptionbilling.SubscriptionBillingApi.VoidAbandonedCheckout:output_type -> subscriptionbilling.InvoiceResponse
-	106, // 237: subscriptionbilling.SubscriptionBillingApi.PayInvoice:output_type -> subscriptionbilling.PaymentResponse
-	104, // 238: subscriptionbilling.SubscriptionBillingApi.CreateInvoiceCheckout:output_type -> subscriptionbilling.PaymentIntentResponse
-	104, // 239: subscriptionbilling.SubscriptionBillingApi.CreateCardVerificationCheckout:output_type -> subscriptionbilling.PaymentIntentResponse
-	104, // 240: subscriptionbilling.SubscriptionBillingApi.CreateUpcomingCheckout:output_type -> subscriptionbilling.PaymentIntentResponse
-	107, // 241: subscriptionbilling.SubscriptionBillingApi.ListPayments:output_type -> subscriptionbilling.ListPaymentsResponse
-	91,  // 242: subscriptionbilling.SubscriptionBillingApi.RefundPayment:output_type -> subscriptionbilling.EntityResponse
-	106, // 243: subscriptionbilling.SubscriptionBillingApi.RetryPayment:output_type -> subscriptionbilling.PaymentResponse
-	70,  // 244: subscriptionbilling.SubscriptionBillingApi.ListPaymentRetryQueue:output_type -> subscriptionbilling.ListPaymentRetryQueueResponse
-	73,  // 245: subscriptionbilling.SubscriptionBillingApi.ProcessPaymentRetryQueue:output_type -> subscriptionbilling.PaymentRetryBatchResponse
-	91,  // 246: subscriptionbilling.SubscriptionBillingApi.CancelPaymentRetry:output_type -> subscriptionbilling.EntityResponse
-	79,  // 247: subscriptionbilling.SubscriptionBillingApi.ListPaymentReviewCases:output_type -> subscriptionbilling.ListPaymentReviewCasesResponse
-	78,  // 248: subscriptionbilling.SubscriptionBillingApi.ResolvePaymentReviewCase:output_type -> subscriptionbilling.PaymentReviewCaseResponse
-	78,  // 249: subscriptionbilling.SubscriptionBillingApi.RecordPaymentReviewRefund:output_type -> subscriptionbilling.PaymentReviewCaseResponse
-	83,  // 250: subscriptionbilling.SubscriptionBillingApi.PreviewSubscriptionReconciliation:output_type -> subscriptionbilling.SubscriptionReconciliationReportResponse
-	83,  // 251: subscriptionbilling.SubscriptionBillingApi.ApplySubscriptionReconciliation:output_type -> subscriptionbilling.SubscriptionReconciliationReportResponse
-	87,  // 252: subscriptionbilling.SubscriptionBillingApi.PreviewRenewalPaymentReconciliation:output_type -> subscriptionbilling.RenewalPaymentReconciliationReportResponse
-	87,  // 253: subscriptionbilling.SubscriptionBillingApi.ApplyRenewalPaymentReconciliation:output_type -> subscriptionbilling.RenewalPaymentReconciliationReportResponse
-	110, // 254: subscriptionbilling.SubscriptionBillingApi.ListLedgerAccounts:output_type -> subscriptionbilling.ListLedgerAccountsResponse
-	114, // 255: subscriptionbilling.SubscriptionBillingApi.ListLedgerTransactions:output_type -> subscriptionbilling.ListLedgerTransactionsResponse
-	105, // 256: subscriptionbilling.SubscriptionBillingApi.CreateCheckout:output_type -> subscriptionbilling.CheckoutResponse
-	106, // 257: subscriptionbilling.SubscriptionBillingApi.GetPaymentStatusByReference:output_type -> subscriptionbilling.PaymentResponse
-	106, // 258: subscriptionbilling.SubscriptionBillingApi.VerifyPaymentReference:output_type -> subscriptionbilling.PaymentResponse
-	92,  // 259: subscriptionbilling.SubscriptionBillingApi.ReceivePaystackWebhook:output_type -> subscriptionbilling.StatusResponse
-	119, // 260: subscriptionbilling.SubscriptionBillingApi.ConfigureAppleProductMapping:output_type -> subscriptionbilling.AppleProductMappingResponse
-	121, // 261: subscriptionbilling.SubscriptionBillingApi.ListAppleProductMappings:output_type -> subscriptionbilling.ListAppleProductMappingsResponse
-	123, // 262: subscriptionbilling.SubscriptionBillingApi.GetApplePurchaseContext:output_type -> subscriptionbilling.ApplePurchaseContextResponse
-	125, // 263: subscriptionbilling.SubscriptionBillingApi.CreateApplePurchaseReservation:output_type -> subscriptionbilling.ApplePurchaseReservationResponse
-	128, // 264: subscriptionbilling.SubscriptionBillingApi.SynchronizeAppleTransaction:output_type -> subscriptionbilling.AppleTransactionSyncResponse
-	118, // 265: subscriptionbilling.SubscriptionBillingApi.ResolveAppleTransactionOwner:output_type -> subscriptionbilling.ResolveAppleTransactionOwnerResponse
-	130, // 266: subscriptionbilling.SubscriptionBillingApi.ListAppleTransactions:output_type -> subscriptionbilling.ListAppleTransactionsResponse
-	132, // 267: subscriptionbilling.SubscriptionBillingApi.ReceiveAppleNotification:output_type -> subscriptionbilling.AppleNotificationReceiptResponse
-	135, // 268: subscriptionbilling.SubscriptionBillingApi.ListAppleNotifications:output_type -> subscriptionbilling.ListAppleNotificationsResponse
-	183, // [183:269] is the sub-list for method output_type
-	97,  // [97:183] is the sub-list for method input_type
-	97,  // [97:97] is the sub-list for extension type_name
-	97,  // [97:97] is the sub-list for extension extendee
-	0,   // [0:97] is the sub-list for field type_name
+	23,  // 10: subscriptionbilling.ListPlansResponse.fx_suggestion:type_name -> subscriptionbilling.FxSuggestion
+	22,  // 11: subscriptionbilling.ListPlansResponse.gateway_routes:type_name -> subscriptionbilling.GatewayCurrencyRoute
+	24,  // 12: subscriptionbilling.ListPricesResponse.prices:type_name -> subscriptionbilling.PriceResponse
+	20,  // 13: subscriptionbilling.PlanDetailResponse.plan:type_name -> subscriptionbilling.PlanResponse
+	24,  // 14: subscriptionbilling.PlanDetailResponse.prices:type_name -> subscriptionbilling.PriceResponse
+	26,  // 15: subscriptionbilling.PlanDetailResponse.entitlements:type_name -> subscriptionbilling.PlanEntitlementResponse
+	27,  // 16: subscriptionbilling.PlanDetailResponse.presentation:type_name -> subscriptionbilling.CatalogPresentationResponse
+	32,  // 17: subscriptionbilling.PlanDetailResponse.offers:type_name -> subscriptionbilling.OfferResponse
+	30,  // 18: subscriptionbilling.OfferResponse.phases:type_name -> subscriptionbilling.OfferPhaseResponse
+	27,  // 19: subscriptionbilling.OfferResponse.presentation:type_name -> subscriptionbilling.CatalogPresentationResponse
+	31,  // 20: subscriptionbilling.OfferResponse.policies:type_name -> subscriptionbilling.OfferPolicyResponse
+	32,  // 21: subscriptionbilling.ListOffersResponse.offers:type_name -> subscriptionbilling.OfferResponse
+	35,  // 22: subscriptionbilling.ListBillingPoliciesResponse.policies:type_name -> subscriptionbilling.BillingPolicyResponse
+	37,  // 23: subscriptionbilling.EntityIdRequest.context:type_name -> subscriptionbilling.RequestContext
+	37,  // 24: subscriptionbilling.CustomerRequest.context:type_name -> subscriptionbilling.RequestContext
+	37,  // 25: subscriptionbilling.CreateProductRequest.context:type_name -> subscriptionbilling.RequestContext
+	37,  // 26: subscriptionbilling.CreatePlanRequest.context:type_name -> subscriptionbilling.RequestContext
+	37,  // 27: subscriptionbilling.CreatePriceRequest.context:type_name -> subscriptionbilling.RequestContext
+	37,  // 28: subscriptionbilling.CreateOfferRequest.context:type_name -> subscriptionbilling.RequestContext
+	47,  // 29: subscriptionbilling.CreateOfferRequest.phases:type_name -> subscriptionbilling.ConfigureOfferPhaseRequest
+	48,  // 30: subscriptionbilling.CreateOfferRequest.presentation:type_name -> subscriptionbilling.ConfigureCatalogPresentationRequest
+	45,  // 31: subscriptionbilling.CreateOfferRequest.policies:type_name -> subscriptionbilling.OfferPolicyConfiguration
+	37,  // 32: subscriptionbilling.UpdateOfferRequest.context:type_name -> subscriptionbilling.RequestContext
+	37,  // 33: subscriptionbilling.ConfigureOfferPhaseRequest.context:type_name -> subscriptionbilling.RequestContext
+	37,  // 34: subscriptionbilling.ConfigureCatalogPresentationRequest.context:type_name -> subscriptionbilling.RequestContext
+	37,  // 35: subscriptionbilling.AttachEntitlementToPlanRequest.context:type_name -> subscriptionbilling.RequestContext
+	37,  // 36: subscriptionbilling.UpsertPlanEntitlementRequest.context:type_name -> subscriptionbilling.RequestContext
+	37,  // 37: subscriptionbilling.ConfigureOfferPolicyRequest.context:type_name -> subscriptionbilling.RequestContext
+	37,  // 38: subscriptionbilling.ConfigureBillingPolicyRequest.context:type_name -> subscriptionbilling.RequestContext
+	37,  // 39: subscriptionbilling.StartSubscriptionRequest.context:type_name -> subscriptionbilling.RequestContext
+	37,  // 40: subscriptionbilling.CreateComplimentaryAccessRequest.context:type_name -> subscriptionbilling.RequestContext
+	37,  // 41: subscriptionbilling.ListComplimentaryAccessRequest.context:type_name -> subscriptionbilling.RequestContext
+	37,  // 42: subscriptionbilling.ExtendComplimentaryAccessRequest.context:type_name -> subscriptionbilling.RequestContext
+	37,  // 43: subscriptionbilling.RevokeComplimentaryAccessRequest.context:type_name -> subscriptionbilling.RequestContext
+	37,  // 44: subscriptionbilling.ChangePlanRequest.context:type_name -> subscriptionbilling.RequestContext
+	37,  // 45: subscriptionbilling.RecordUsageRequest.context:type_name -> subscriptionbilling.RequestContext
+	37,  // 46: subscriptionbilling.CreateInvoiceRequest.context:type_name -> subscriptionbilling.RequestContext
+	37,  // 47: subscriptionbilling.VoidAbandonedCheckoutRequest.context:type_name -> subscriptionbilling.RequestContext
+	37,  // 48: subscriptionbilling.RefundPaymentRequest.context:type_name -> subscriptionbilling.RequestContext
+	37,  // 49: subscriptionbilling.RetryPaymentRequest.context:type_name -> subscriptionbilling.RequestContext
+	37,  // 50: subscriptionbilling.PayInvoiceRequest.context:type_name -> subscriptionbilling.RequestContext
+	37,  // 51: subscriptionbilling.CreateInvoiceCheckoutRequest.context:type_name -> subscriptionbilling.RequestContext
+	37,  // 52: subscriptionbilling.CreateUpcomingCheckoutRequest.context:type_name -> subscriptionbilling.RequestContext
+	37,  // 53: subscriptionbilling.CreateCardVerificationCheckoutRequest.context:type_name -> subscriptionbilling.RequestContext
+	37,  // 54: subscriptionbilling.ListPaymentRetryQueueRequest.context:type_name -> subscriptionbilling.RequestContext
+	70,  // 55: subscriptionbilling.ListPaymentRetryQueueResponse.cases:type_name -> subscriptionbilling.PaymentRetryCaseResponse
+	72,  // 56: subscriptionbilling.ListPaymentRetryQueueResponse.summary:type_name -> subscriptionbilling.PaymentRetryQueueSummary
+	37,  // 57: subscriptionbilling.ProcessPaymentRetryQueueRequest.context:type_name -> subscriptionbilling.RequestContext
+	108, // 58: subscriptionbilling.PaymentRetryBatchResponse.payments:type_name -> subscriptionbilling.PaymentResponse
+	37,  // 59: subscriptionbilling.CancelPaymentRetryRequest.context:type_name -> subscriptionbilling.RequestContext
+	37,  // 60: subscriptionbilling.ListPaymentReviewCasesRequest.context:type_name -> subscriptionbilling.RequestContext
+	37,  // 61: subscriptionbilling.ResolvePaymentReviewCaseRequest.context:type_name -> subscriptionbilling.RequestContext
+	37,  // 62: subscriptionbilling.RecordPaymentReviewRefundRequest.context:type_name -> subscriptionbilling.RequestContext
+	79,  // 63: subscriptionbilling.ListPaymentReviewCasesResponse.cases:type_name -> subscriptionbilling.PaymentReviewCaseResponse
+	37,  // 64: subscriptionbilling.SubscriptionReconciliationPreviewRequest.context:type_name -> subscriptionbilling.RequestContext
+	37,  // 65: subscriptionbilling.ApplySubscriptionReconciliationRequest.context:type_name -> subscriptionbilling.RequestContext
+	83,  // 66: subscriptionbilling.SubscriptionReconciliationReportResponse.items:type_name -> subscriptionbilling.SubscriptionReconciliationItemResponse
+	37,  // 67: subscriptionbilling.RenewalPaymentReconciliationPreviewRequest.context:type_name -> subscriptionbilling.RequestContext
+	37,  // 68: subscriptionbilling.ApplyRenewalPaymentReconciliationRequest.context:type_name -> subscriptionbilling.RequestContext
+	87,  // 69: subscriptionbilling.RenewalPaymentReconciliationReportResponse.items:type_name -> subscriptionbilling.RenewalPaymentReconciliationItemResponse
+	37,  // 70: subscriptionbilling.CreateCheckoutRequest.context:type_name -> subscriptionbilling.RequestContext
+	37,  // 71: subscriptionbilling.PaymentReferenceRequest.context:type_name -> subscriptionbilling.RequestContext
+	37,  // 72: subscriptionbilling.ReceivePaystackWebhookRequest.context:type_name -> subscriptionbilling.RequestContext
+	37,  // 73: subscriptionbilling.ReceiveFlutterwaveWebhookRequest.context:type_name -> subscriptionbilling.RequestContext
+	96,  // 74: subscriptionbilling.ComplimentaryAccessResponse.subscription:type_name -> subscriptionbilling.SubscriptionResponse
+	97,  // 75: subscriptionbilling.ListComplimentaryAccessResponse.grants:type_name -> subscriptionbilling.ComplimentaryAccessResponse
+	106, // 76: subscriptionbilling.PlanChangeResponse.payment_intent:type_name -> subscriptionbilling.PaymentIntentResponse
+	96,  // 77: subscriptionbilling.PlanChangeResponse.subscription:type_name -> subscriptionbilling.SubscriptionResponse
+	96,  // 78: subscriptionbilling.ListSubscriptionsResponse.subscriptions:type_name -> subscriptionbilling.SubscriptionResponse
+	103, // 79: subscriptionbilling.ListInvoicesResponse.invoices:type_name -> subscriptionbilling.InvoiceResponse
+	37,  // 80: subscriptionbilling.ListBillingDocumentsRequest.context:type_name -> subscriptionbilling.RequestContext
+	96,  // 81: subscriptionbilling.CheckoutResponse.subscription:type_name -> subscriptionbilling.SubscriptionResponse
+	106, // 82: subscriptionbilling.CheckoutResponse.payment_intent:type_name -> subscriptionbilling.PaymentIntentResponse
+	108, // 83: subscriptionbilling.ListPaymentsResponse.payments:type_name -> subscriptionbilling.PaymentResponse
+	111, // 84: subscriptionbilling.ListLedgerAccountsResponse.accounts:type_name -> subscriptionbilling.LedgerAccountResponse
+	114, // 85: subscriptionbilling.LedgerTransactionResponse.entries:type_name -> subscriptionbilling.LedgerEntryResponse
+	115, // 86: subscriptionbilling.ListLedgerTransactionsResponse.transactions:type_name -> subscriptionbilling.LedgerTransactionResponse
+	37,  // 87: subscriptionbilling.UpdateProductRequest.context:type_name -> subscriptionbilling.RequestContext
+	37,  // 88: subscriptionbilling.ConfigureAppleProductMappingRequest.context:type_name -> subscriptionbilling.RequestContext
+	121, // 89: subscriptionbilling.ListAppleProductMappingsResponse.products:type_name -> subscriptionbilling.AppleProductMappingResponse
+	37,  // 90: subscriptionbilling.ApplePurchaseContextRequest.context:type_name -> subscriptionbilling.RequestContext
+	121, // 91: subscriptionbilling.ApplePurchaseContextResponse.products:type_name -> subscriptionbilling.AppleProductMappingResponse
+	37,  // 92: subscriptionbilling.CreateApplePurchaseReservationRequest.context:type_name -> subscriptionbilling.RequestContext
+	37,  // 93: subscriptionbilling.SynchronizeAppleTransactionRequest.context:type_name -> subscriptionbilling.RequestContext
+	129, // 94: subscriptionbilling.AppleTransactionSyncResponse.transaction:type_name -> subscriptionbilling.AppleTransactionResponse
+	96,  // 95: subscriptionbilling.AppleTransactionSyncResponse.subscription:type_name -> subscriptionbilling.SubscriptionResponse
+	129, // 96: subscriptionbilling.ListAppleTransactionsResponse.transactions:type_name -> subscriptionbilling.AppleTransactionResponse
+	37,  // 97: subscriptionbilling.ReceiveAppleNotificationRequest.context:type_name -> subscriptionbilling.RequestContext
+	136, // 98: subscriptionbilling.ListAppleNotificationsResponse.notifications:type_name -> subscriptionbilling.AppleNotificationResponse
+	41,  // 99: subscriptionbilling.SubscriptionBillingApi.CreateProduct:input_type -> subscriptionbilling.CreateProductRequest
+	117, // 100: subscriptionbilling.SubscriptionBillingApi.UpdateProduct:input_type -> subscriptionbilling.UpdateProductRequest
+	38,  // 101: subscriptionbilling.SubscriptionBillingApi.ActivateProduct:input_type -> subscriptionbilling.EntityIdRequest
+	38,  // 102: subscriptionbilling.SubscriptionBillingApi.DeactivateProduct:input_type -> subscriptionbilling.EntityIdRequest
+	42,  // 103: subscriptionbilling.SubscriptionBillingApi.CreatePlan:input_type -> subscriptionbilling.CreatePlanRequest
+	43,  // 104: subscriptionbilling.SubscriptionBillingApi.CreatePrice:input_type -> subscriptionbilling.CreatePriceRequest
+	38,  // 105: subscriptionbilling.SubscriptionBillingApi.SetDefaultPrice:input_type -> subscriptionbilling.EntityIdRequest
+	38,  // 106: subscriptionbilling.SubscriptionBillingApi.DeactivatePrice:input_type -> subscriptionbilling.EntityIdRequest
+	44,  // 107: subscriptionbilling.SubscriptionBillingApi.CreateOffer:input_type -> subscriptionbilling.CreateOfferRequest
+	46,  // 108: subscriptionbilling.SubscriptionBillingApi.UpdateOffer:input_type -> subscriptionbilling.UpdateOfferRequest
+	47,  // 109: subscriptionbilling.SubscriptionBillingApi.ConfigureOfferPhase:input_type -> subscriptionbilling.ConfigureOfferPhaseRequest
+	48,  // 110: subscriptionbilling.SubscriptionBillingApi.ConfigureCatalogPresentation:input_type -> subscriptionbilling.ConfigureCatalogPresentationRequest
+	38,  // 111: subscriptionbilling.SubscriptionBillingApi.EnableOffer:input_type -> subscriptionbilling.EntityIdRequest
+	38,  // 112: subscriptionbilling.SubscriptionBillingApi.DisableOffer:input_type -> subscriptionbilling.EntityIdRequest
+	49,  // 113: subscriptionbilling.SubscriptionBillingApi.AttachEntitlementToPlan:input_type -> subscriptionbilling.AttachEntitlementToPlanRequest
+	50,  // 114: subscriptionbilling.SubscriptionBillingApi.UpsertPlanEntitlement:input_type -> subscriptionbilling.UpsertPlanEntitlementRequest
+	51,  // 115: subscriptionbilling.SubscriptionBillingApi.ConfigureOfferPolicy:input_type -> subscriptionbilling.ConfigureOfferPolicyRequest
+	52,  // 116: subscriptionbilling.SubscriptionBillingApi.ConfigureBillingPolicy:input_type -> subscriptionbilling.ConfigureBillingPolicyRequest
+	1,   // 117: subscriptionbilling.SubscriptionBillingApi.GetBillingSummary:input_type -> subscriptionbilling.BillingSummaryRequest
+	3,   // 118: subscriptionbilling.SubscriptionBillingApi.GetSubscriptionStats:input_type -> subscriptionbilling.SubscriptionStatsRequest
+	10,  // 119: subscriptionbilling.SubscriptionBillingApi.GetChurnStats:input_type -> subscriptionbilling.ChurnStatsRequest
+	14,  // 120: subscriptionbilling.SubscriptionBillingApi.GetPaymentStats:input_type -> subscriptionbilling.PaymentStatsRequest
+	16,  // 121: subscriptionbilling.SubscriptionBillingApi.ListProducts:input_type -> subscriptionbilling.ListProductsRequest
+	0,   // 122: subscriptionbilling.SubscriptionBillingApi.ListPlans:input_type -> subscriptionbilling.ListPlansRequest
+	38,  // 123: subscriptionbilling.SubscriptionBillingApi.GetPlan:input_type -> subscriptionbilling.EntityIdRequest
+	38,  // 124: subscriptionbilling.SubscriptionBillingApi.ListPlanPrices:input_type -> subscriptionbilling.EntityIdRequest
+	29,  // 125: subscriptionbilling.SubscriptionBillingApi.ListOffers:input_type -> subscriptionbilling.ListOffersRequest
+	34,  // 126: subscriptionbilling.SubscriptionBillingApi.ListBillingPolicies:input_type -> subscriptionbilling.ListPoliciesRequest
+	19,  // 127: subscriptionbilling.SubscriptionBillingApi.UpdatePlan:input_type -> subscriptionbilling.UpdatePlanRequest
+	38,  // 128: subscriptionbilling.SubscriptionBillingApi.PublishPlan:input_type -> subscriptionbilling.EntityIdRequest
+	38,  // 129: subscriptionbilling.SubscriptionBillingApi.ArchivePlan:input_type -> subscriptionbilling.EntityIdRequest
+	40,  // 130: subscriptionbilling.SubscriptionBillingApi.ListSubscriptions:input_type -> subscriptionbilling.ListSubscriptionsRequest
+	53,  // 131: subscriptionbilling.SubscriptionBillingApi.StartSubscription:input_type -> subscriptionbilling.StartSubscriptionRequest
+	38,  // 132: subscriptionbilling.SubscriptionBillingApi.CancelSubscription:input_type -> subscriptionbilling.EntityIdRequest
+	38,  // 133: subscriptionbilling.SubscriptionBillingApi.ScheduleSubscriptionCancellation:input_type -> subscriptionbilling.EntityIdRequest
+	38,  // 134: subscriptionbilling.SubscriptionBillingApi.ResumeSubscription:input_type -> subscriptionbilling.EntityIdRequest
+	58,  // 135: subscriptionbilling.SubscriptionBillingApi.ChangePlan:input_type -> subscriptionbilling.ChangePlanRequest
+	38,  // 136: subscriptionbilling.SubscriptionBillingApi.GetSubscriptionStatus:input_type -> subscriptionbilling.EntityIdRequest
+	39,  // 137: subscriptionbilling.SubscriptionBillingApi.GetCurrentSubscription:input_type -> subscriptionbilling.CustomerRequest
+	54,  // 138: subscriptionbilling.SubscriptionBillingApi.CreateComplimentaryAccess:input_type -> subscriptionbilling.CreateComplimentaryAccessRequest
+	55,  // 139: subscriptionbilling.SubscriptionBillingApi.ListComplimentaryAccess:input_type -> subscriptionbilling.ListComplimentaryAccessRequest
+	39,  // 140: subscriptionbilling.SubscriptionBillingApi.GetCurrentComplimentaryAccess:input_type -> subscriptionbilling.CustomerRequest
+	56,  // 141: subscriptionbilling.SubscriptionBillingApi.ExtendComplimentaryAccess:input_type -> subscriptionbilling.ExtendComplimentaryAccessRequest
+	57,  // 142: subscriptionbilling.SubscriptionBillingApi.RevokeComplimentaryAccess:input_type -> subscriptionbilling.RevokeComplimentaryAccessRequest
+	59,  // 143: subscriptionbilling.SubscriptionBillingApi.CheckEntitlement:input_type -> subscriptionbilling.CheckEntitlementRequest
+	38,  // 144: subscriptionbilling.SubscriptionBillingApi.GetEntitlementSnapshot:input_type -> subscriptionbilling.EntityIdRequest
+	38,  // 145: subscriptionbilling.SubscriptionBillingApi.RefreshEntitlementSnapshot:input_type -> subscriptionbilling.EntityIdRequest
+	60,  // 146: subscriptionbilling.SubscriptionBillingApi.RecordUsage:input_type -> subscriptionbilling.RecordUsageRequest
+	61,  // 147: subscriptionbilling.SubscriptionBillingApi.CreateInvoice:input_type -> subscriptionbilling.CreateInvoiceRequest
+	38,  // 148: subscriptionbilling.SubscriptionBillingApi.GetInvoice:input_type -> subscriptionbilling.EntityIdRequest
+	105, // 149: subscriptionbilling.SubscriptionBillingApi.ListAllInvoices:input_type -> subscriptionbilling.ListBillingDocumentsRequest
+	39,  // 150: subscriptionbilling.SubscriptionBillingApi.ListInvoices:input_type -> subscriptionbilling.CustomerRequest
+	38,  // 151: subscriptionbilling.SubscriptionBillingApi.MarkManualInvoicePaid:input_type -> subscriptionbilling.EntityIdRequest
+	62,  // 152: subscriptionbilling.SubscriptionBillingApi.VoidAbandonedCheckout:input_type -> subscriptionbilling.VoidAbandonedCheckoutRequest
+	65,  // 153: subscriptionbilling.SubscriptionBillingApi.PayInvoice:input_type -> subscriptionbilling.PayInvoiceRequest
+	66,  // 154: subscriptionbilling.SubscriptionBillingApi.CreateInvoiceCheckout:input_type -> subscriptionbilling.CreateInvoiceCheckoutRequest
+	68,  // 155: subscriptionbilling.SubscriptionBillingApi.CreateCardVerificationCheckout:input_type -> subscriptionbilling.CreateCardVerificationCheckoutRequest
+	67,  // 156: subscriptionbilling.SubscriptionBillingApi.CreateUpcomingCheckout:input_type -> subscriptionbilling.CreateUpcomingCheckoutRequest
+	105, // 157: subscriptionbilling.SubscriptionBillingApi.ListPayments:input_type -> subscriptionbilling.ListBillingDocumentsRequest
+	63,  // 158: subscriptionbilling.SubscriptionBillingApi.RefundPayment:input_type -> subscriptionbilling.RefundPaymentRequest
+	64,  // 159: subscriptionbilling.SubscriptionBillingApi.RetryPayment:input_type -> subscriptionbilling.RetryPaymentRequest
+	69,  // 160: subscriptionbilling.SubscriptionBillingApi.ListPaymentRetryQueue:input_type -> subscriptionbilling.ListPaymentRetryQueueRequest
+	73,  // 161: subscriptionbilling.SubscriptionBillingApi.ProcessPaymentRetryQueue:input_type -> subscriptionbilling.ProcessPaymentRetryQueueRequest
+	75,  // 162: subscriptionbilling.SubscriptionBillingApi.CancelPaymentRetry:input_type -> subscriptionbilling.CancelPaymentRetryRequest
+	76,  // 163: subscriptionbilling.SubscriptionBillingApi.ListPaymentReviewCases:input_type -> subscriptionbilling.ListPaymentReviewCasesRequest
+	77,  // 164: subscriptionbilling.SubscriptionBillingApi.ResolvePaymentReviewCase:input_type -> subscriptionbilling.ResolvePaymentReviewCaseRequest
+	78,  // 165: subscriptionbilling.SubscriptionBillingApi.RecordPaymentReviewRefund:input_type -> subscriptionbilling.RecordPaymentReviewRefundRequest
+	81,  // 166: subscriptionbilling.SubscriptionBillingApi.PreviewSubscriptionReconciliation:input_type -> subscriptionbilling.SubscriptionReconciliationPreviewRequest
+	82,  // 167: subscriptionbilling.SubscriptionBillingApi.ApplySubscriptionReconciliation:input_type -> subscriptionbilling.ApplySubscriptionReconciliationRequest
+	85,  // 168: subscriptionbilling.SubscriptionBillingApi.PreviewRenewalPaymentReconciliation:input_type -> subscriptionbilling.RenewalPaymentReconciliationPreviewRequest
+	86,  // 169: subscriptionbilling.SubscriptionBillingApi.ApplyRenewalPaymentReconciliation:input_type -> subscriptionbilling.ApplyRenewalPaymentReconciliationRequest
+	110, // 170: subscriptionbilling.SubscriptionBillingApi.ListLedgerAccounts:input_type -> subscriptionbilling.ListLedgerAccountsRequest
+	113, // 171: subscriptionbilling.SubscriptionBillingApi.ListLedgerTransactions:input_type -> subscriptionbilling.ListLedgerTransactionsRequest
+	89,  // 172: subscriptionbilling.SubscriptionBillingApi.CreateCheckout:input_type -> subscriptionbilling.CreateCheckoutRequest
+	90,  // 173: subscriptionbilling.SubscriptionBillingApi.GetPaymentStatusByReference:input_type -> subscriptionbilling.PaymentReferenceRequest
+	90,  // 174: subscriptionbilling.SubscriptionBillingApi.VerifyPaymentReference:input_type -> subscriptionbilling.PaymentReferenceRequest
+	91,  // 175: subscriptionbilling.SubscriptionBillingApi.ReceivePaystackWebhook:input_type -> subscriptionbilling.ReceivePaystackWebhookRequest
+	92,  // 176: subscriptionbilling.SubscriptionBillingApi.ReceiveFlutterwaveWebhook:input_type -> subscriptionbilling.ReceiveFlutterwaveWebhookRequest
+	118, // 177: subscriptionbilling.SubscriptionBillingApi.ConfigureAppleProductMapping:input_type -> subscriptionbilling.ConfigureAppleProductMappingRequest
+	122, // 178: subscriptionbilling.SubscriptionBillingApi.ListAppleProductMappings:input_type -> subscriptionbilling.ListAppleProductMappingsRequest
+	124, // 179: subscriptionbilling.SubscriptionBillingApi.GetApplePurchaseContext:input_type -> subscriptionbilling.ApplePurchaseContextRequest
+	126, // 180: subscriptionbilling.SubscriptionBillingApi.CreateApplePurchaseReservation:input_type -> subscriptionbilling.CreateApplePurchaseReservationRequest
+	128, // 181: subscriptionbilling.SubscriptionBillingApi.SynchronizeAppleTransaction:input_type -> subscriptionbilling.SynchronizeAppleTransactionRequest
+	119, // 182: subscriptionbilling.SubscriptionBillingApi.ResolveAppleTransactionOwner:input_type -> subscriptionbilling.ResolveAppleTransactionOwnerRequest
+	131, // 183: subscriptionbilling.SubscriptionBillingApi.ListAppleTransactions:input_type -> subscriptionbilling.ListAppleTransactionsRequest
+	133, // 184: subscriptionbilling.SubscriptionBillingApi.ReceiveAppleNotification:input_type -> subscriptionbilling.ReceiveAppleNotificationRequest
+	135, // 185: subscriptionbilling.SubscriptionBillingApi.ListAppleNotifications:input_type -> subscriptionbilling.ListAppleNotificationsRequest
+	93,  // 186: subscriptionbilling.SubscriptionBillingApi.CreateProduct:output_type -> subscriptionbilling.EntityResponse
+	17,  // 187: subscriptionbilling.SubscriptionBillingApi.UpdateProduct:output_type -> subscriptionbilling.ProductResponse
+	17,  // 188: subscriptionbilling.SubscriptionBillingApi.ActivateProduct:output_type -> subscriptionbilling.ProductResponse
+	17,  // 189: subscriptionbilling.SubscriptionBillingApi.DeactivateProduct:output_type -> subscriptionbilling.ProductResponse
+	93,  // 190: subscriptionbilling.SubscriptionBillingApi.CreatePlan:output_type -> subscriptionbilling.EntityResponse
+	93,  // 191: subscriptionbilling.SubscriptionBillingApi.CreatePrice:output_type -> subscriptionbilling.EntityResponse
+	24,  // 192: subscriptionbilling.SubscriptionBillingApi.SetDefaultPrice:output_type -> subscriptionbilling.PriceResponse
+	24,  // 193: subscriptionbilling.SubscriptionBillingApi.DeactivatePrice:output_type -> subscriptionbilling.PriceResponse
+	93,  // 194: subscriptionbilling.SubscriptionBillingApi.CreateOffer:output_type -> subscriptionbilling.EntityResponse
+	32,  // 195: subscriptionbilling.SubscriptionBillingApi.UpdateOffer:output_type -> subscriptionbilling.OfferResponse
+	93,  // 196: subscriptionbilling.SubscriptionBillingApi.ConfigureOfferPhase:output_type -> subscriptionbilling.EntityResponse
+	93,  // 197: subscriptionbilling.SubscriptionBillingApi.ConfigureCatalogPresentation:output_type -> subscriptionbilling.EntityResponse
+	93,  // 198: subscriptionbilling.SubscriptionBillingApi.EnableOffer:output_type -> subscriptionbilling.EntityResponse
+	93,  // 199: subscriptionbilling.SubscriptionBillingApi.DisableOffer:output_type -> subscriptionbilling.EntityResponse
+	93,  // 200: subscriptionbilling.SubscriptionBillingApi.AttachEntitlementToPlan:output_type -> subscriptionbilling.EntityResponse
+	26,  // 201: subscriptionbilling.SubscriptionBillingApi.UpsertPlanEntitlement:output_type -> subscriptionbilling.PlanEntitlementResponse
+	93,  // 202: subscriptionbilling.SubscriptionBillingApi.ConfigureOfferPolicy:output_type -> subscriptionbilling.EntityResponse
+	93,  // 203: subscriptionbilling.SubscriptionBillingApi.ConfigureBillingPolicy:output_type -> subscriptionbilling.EntityResponse
+	2,   // 204: subscriptionbilling.SubscriptionBillingApi.GetBillingSummary:output_type -> subscriptionbilling.BillingSummaryResponse
+	4,   // 205: subscriptionbilling.SubscriptionBillingApi.GetSubscriptionStats:output_type -> subscriptionbilling.SubscriptionStatsResponse
+	11,  // 206: subscriptionbilling.SubscriptionBillingApi.GetChurnStats:output_type -> subscriptionbilling.ChurnStatsResponse
+	15,  // 207: subscriptionbilling.SubscriptionBillingApi.GetPaymentStats:output_type -> subscriptionbilling.PaymentStatsResponse
+	18,  // 208: subscriptionbilling.SubscriptionBillingApi.ListProducts:output_type -> subscriptionbilling.ListProductsResponse
+	21,  // 209: subscriptionbilling.SubscriptionBillingApi.ListPlans:output_type -> subscriptionbilling.ListPlansResponse
+	28,  // 210: subscriptionbilling.SubscriptionBillingApi.GetPlan:output_type -> subscriptionbilling.PlanDetailResponse
+	25,  // 211: subscriptionbilling.SubscriptionBillingApi.ListPlanPrices:output_type -> subscriptionbilling.ListPricesResponse
+	33,  // 212: subscriptionbilling.SubscriptionBillingApi.ListOffers:output_type -> subscriptionbilling.ListOffersResponse
+	36,  // 213: subscriptionbilling.SubscriptionBillingApi.ListBillingPolicies:output_type -> subscriptionbilling.ListBillingPoliciesResponse
+	20,  // 214: subscriptionbilling.SubscriptionBillingApi.UpdatePlan:output_type -> subscriptionbilling.PlanResponse
+	20,  // 215: subscriptionbilling.SubscriptionBillingApi.PublishPlan:output_type -> subscriptionbilling.PlanResponse
+	20,  // 216: subscriptionbilling.SubscriptionBillingApi.ArchivePlan:output_type -> subscriptionbilling.PlanResponse
+	100, // 217: subscriptionbilling.SubscriptionBillingApi.ListSubscriptions:output_type -> subscriptionbilling.ListSubscriptionsResponse
+	96,  // 218: subscriptionbilling.SubscriptionBillingApi.StartSubscription:output_type -> subscriptionbilling.SubscriptionResponse
+	96,  // 219: subscriptionbilling.SubscriptionBillingApi.CancelSubscription:output_type -> subscriptionbilling.SubscriptionResponse
+	96,  // 220: subscriptionbilling.SubscriptionBillingApi.ScheduleSubscriptionCancellation:output_type -> subscriptionbilling.SubscriptionResponse
+	96,  // 221: subscriptionbilling.SubscriptionBillingApi.ResumeSubscription:output_type -> subscriptionbilling.SubscriptionResponse
+	99,  // 222: subscriptionbilling.SubscriptionBillingApi.ChangePlan:output_type -> subscriptionbilling.PlanChangeResponse
+	95,  // 223: subscriptionbilling.SubscriptionBillingApi.GetSubscriptionStatus:output_type -> subscriptionbilling.SubscriptionStatusResponse
+	96,  // 224: subscriptionbilling.SubscriptionBillingApi.GetCurrentSubscription:output_type -> subscriptionbilling.SubscriptionResponse
+	97,  // 225: subscriptionbilling.SubscriptionBillingApi.CreateComplimentaryAccess:output_type -> subscriptionbilling.ComplimentaryAccessResponse
+	98,  // 226: subscriptionbilling.SubscriptionBillingApi.ListComplimentaryAccess:output_type -> subscriptionbilling.ListComplimentaryAccessResponse
+	97,  // 227: subscriptionbilling.SubscriptionBillingApi.GetCurrentComplimentaryAccess:output_type -> subscriptionbilling.ComplimentaryAccessResponse
+	97,  // 228: subscriptionbilling.SubscriptionBillingApi.ExtendComplimentaryAccess:output_type -> subscriptionbilling.ComplimentaryAccessResponse
+	97,  // 229: subscriptionbilling.SubscriptionBillingApi.RevokeComplimentaryAccess:output_type -> subscriptionbilling.ComplimentaryAccessResponse
+	101, // 230: subscriptionbilling.SubscriptionBillingApi.CheckEntitlement:output_type -> subscriptionbilling.CheckEntitlementResponse
+	102, // 231: subscriptionbilling.SubscriptionBillingApi.GetEntitlementSnapshot:output_type -> subscriptionbilling.EntitlementSnapshotResponse
+	102, // 232: subscriptionbilling.SubscriptionBillingApi.RefreshEntitlementSnapshot:output_type -> subscriptionbilling.EntitlementSnapshotResponse
+	93,  // 233: subscriptionbilling.SubscriptionBillingApi.RecordUsage:output_type -> subscriptionbilling.EntityResponse
+	103, // 234: subscriptionbilling.SubscriptionBillingApi.CreateInvoice:output_type -> subscriptionbilling.InvoiceResponse
+	103, // 235: subscriptionbilling.SubscriptionBillingApi.GetInvoice:output_type -> subscriptionbilling.InvoiceResponse
+	104, // 236: subscriptionbilling.SubscriptionBillingApi.ListAllInvoices:output_type -> subscriptionbilling.ListInvoicesResponse
+	104, // 237: subscriptionbilling.SubscriptionBillingApi.ListInvoices:output_type -> subscriptionbilling.ListInvoicesResponse
+	103, // 238: subscriptionbilling.SubscriptionBillingApi.MarkManualInvoicePaid:output_type -> subscriptionbilling.InvoiceResponse
+	103, // 239: subscriptionbilling.SubscriptionBillingApi.VoidAbandonedCheckout:output_type -> subscriptionbilling.InvoiceResponse
+	108, // 240: subscriptionbilling.SubscriptionBillingApi.PayInvoice:output_type -> subscriptionbilling.PaymentResponse
+	106, // 241: subscriptionbilling.SubscriptionBillingApi.CreateInvoiceCheckout:output_type -> subscriptionbilling.PaymentIntentResponse
+	106, // 242: subscriptionbilling.SubscriptionBillingApi.CreateCardVerificationCheckout:output_type -> subscriptionbilling.PaymentIntentResponse
+	106, // 243: subscriptionbilling.SubscriptionBillingApi.CreateUpcomingCheckout:output_type -> subscriptionbilling.PaymentIntentResponse
+	109, // 244: subscriptionbilling.SubscriptionBillingApi.ListPayments:output_type -> subscriptionbilling.ListPaymentsResponse
+	93,  // 245: subscriptionbilling.SubscriptionBillingApi.RefundPayment:output_type -> subscriptionbilling.EntityResponse
+	108, // 246: subscriptionbilling.SubscriptionBillingApi.RetryPayment:output_type -> subscriptionbilling.PaymentResponse
+	71,  // 247: subscriptionbilling.SubscriptionBillingApi.ListPaymentRetryQueue:output_type -> subscriptionbilling.ListPaymentRetryQueueResponse
+	74,  // 248: subscriptionbilling.SubscriptionBillingApi.ProcessPaymentRetryQueue:output_type -> subscriptionbilling.PaymentRetryBatchResponse
+	93,  // 249: subscriptionbilling.SubscriptionBillingApi.CancelPaymentRetry:output_type -> subscriptionbilling.EntityResponse
+	80,  // 250: subscriptionbilling.SubscriptionBillingApi.ListPaymentReviewCases:output_type -> subscriptionbilling.ListPaymentReviewCasesResponse
+	79,  // 251: subscriptionbilling.SubscriptionBillingApi.ResolvePaymentReviewCase:output_type -> subscriptionbilling.PaymentReviewCaseResponse
+	79,  // 252: subscriptionbilling.SubscriptionBillingApi.RecordPaymentReviewRefund:output_type -> subscriptionbilling.PaymentReviewCaseResponse
+	84,  // 253: subscriptionbilling.SubscriptionBillingApi.PreviewSubscriptionReconciliation:output_type -> subscriptionbilling.SubscriptionReconciliationReportResponse
+	84,  // 254: subscriptionbilling.SubscriptionBillingApi.ApplySubscriptionReconciliation:output_type -> subscriptionbilling.SubscriptionReconciliationReportResponse
+	88,  // 255: subscriptionbilling.SubscriptionBillingApi.PreviewRenewalPaymentReconciliation:output_type -> subscriptionbilling.RenewalPaymentReconciliationReportResponse
+	88,  // 256: subscriptionbilling.SubscriptionBillingApi.ApplyRenewalPaymentReconciliation:output_type -> subscriptionbilling.RenewalPaymentReconciliationReportResponse
+	112, // 257: subscriptionbilling.SubscriptionBillingApi.ListLedgerAccounts:output_type -> subscriptionbilling.ListLedgerAccountsResponse
+	116, // 258: subscriptionbilling.SubscriptionBillingApi.ListLedgerTransactions:output_type -> subscriptionbilling.ListLedgerTransactionsResponse
+	107, // 259: subscriptionbilling.SubscriptionBillingApi.CreateCheckout:output_type -> subscriptionbilling.CheckoutResponse
+	108, // 260: subscriptionbilling.SubscriptionBillingApi.GetPaymentStatusByReference:output_type -> subscriptionbilling.PaymentResponse
+	108, // 261: subscriptionbilling.SubscriptionBillingApi.VerifyPaymentReference:output_type -> subscriptionbilling.PaymentResponse
+	94,  // 262: subscriptionbilling.SubscriptionBillingApi.ReceivePaystackWebhook:output_type -> subscriptionbilling.StatusResponse
+	94,  // 263: subscriptionbilling.SubscriptionBillingApi.ReceiveFlutterwaveWebhook:output_type -> subscriptionbilling.StatusResponse
+	121, // 264: subscriptionbilling.SubscriptionBillingApi.ConfigureAppleProductMapping:output_type -> subscriptionbilling.AppleProductMappingResponse
+	123, // 265: subscriptionbilling.SubscriptionBillingApi.ListAppleProductMappings:output_type -> subscriptionbilling.ListAppleProductMappingsResponse
+	125, // 266: subscriptionbilling.SubscriptionBillingApi.GetApplePurchaseContext:output_type -> subscriptionbilling.ApplePurchaseContextResponse
+	127, // 267: subscriptionbilling.SubscriptionBillingApi.CreateApplePurchaseReservation:output_type -> subscriptionbilling.ApplePurchaseReservationResponse
+	130, // 268: subscriptionbilling.SubscriptionBillingApi.SynchronizeAppleTransaction:output_type -> subscriptionbilling.AppleTransactionSyncResponse
+	120, // 269: subscriptionbilling.SubscriptionBillingApi.ResolveAppleTransactionOwner:output_type -> subscriptionbilling.ResolveAppleTransactionOwnerResponse
+	132, // 270: subscriptionbilling.SubscriptionBillingApi.ListAppleTransactions:output_type -> subscriptionbilling.ListAppleTransactionsResponse
+	134, // 271: subscriptionbilling.SubscriptionBillingApi.ReceiveAppleNotification:output_type -> subscriptionbilling.AppleNotificationReceiptResponse
+	137, // 272: subscriptionbilling.SubscriptionBillingApi.ListAppleNotifications:output_type -> subscriptionbilling.ListAppleNotificationsResponse
+	186, // [186:273] is the sub-list for method output_type
+	99,  // [99:186] is the sub-list for method input_type
+	99,  // [99:99] is the sub-list for extension type_name
+	99,  // [99:99] is the sub-list for extension extendee
+	0,   // [0:99] is the sub-list for field type_name
 }
 
 func init() { file_subscriptionbilling_billing_proto_init() }
@@ -12669,7 +12841,7 @@ func file_subscriptionbilling_billing_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_subscriptionbilling_billing_proto_rawDesc), len(file_subscriptionbilling_billing_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   136,
+			NumMessages:   138,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

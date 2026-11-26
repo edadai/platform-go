@@ -94,6 +94,7 @@ service SubscriptionBillingApi {
   rpc VerifyPaymentReference (PaymentReferenceRequest) returns (PaymentResponse);
 
   rpc ReceivePaystackWebhook (ReceivePaystackWebhookRequest) returns (StatusResponse);
+  rpc ReceiveFlutterwaveWebhook (ReceiveFlutterwaveWebhookRequest) returns (StatusResponse);
   rpc ConfigureAppleProductMapping (ConfigureAppleProductMappingRequest) returns (AppleProductMappingResponse);
   rpc ListAppleProductMappings (ListAppleProductMappingsRequest) returns (ListAppleProductMappingsResponse);
   rpc GetApplePurchaseContext (ApplePurchaseContextRequest) returns (ApplePurchaseContextResponse);
@@ -115,6 +116,7 @@ message ListPlansRequest {
   bool capabilities_only = 7;
   bool apple_storefront = 8;
   string fx_preview_plan_id = 9;
+  bool supports_routed_checkout = 10;
 }
 message BillingSummaryRequest {}
 message BillingSummaryResponse {
@@ -311,6 +313,15 @@ message ListPlansResponse {
   string provider = 2;
   repeated string chargeable_currencies = 3;
   FxSuggestion fx_suggestion = 4;
+  repeated GatewayCurrencyRoute gateway_routes = 5;
+}
+
+message GatewayCurrencyRoute {
+  string currency = 1;
+  string provider = 2;
+  string display_name = 3;
+  bool automatic_renewals = 4;
+  bool assigned = 5;
 }
 message FxSuggestion {
   double base_amount = 1;
@@ -876,6 +887,7 @@ message CreateCheckoutRequest {
   string price_id = 8;
   string fx_quote = 9;
   string currency = 10;
+  bool supports_routed_checkout = 11;
 }
 
 message PaymentReferenceRequest {
@@ -884,6 +896,11 @@ message PaymentReferenceRequest {
 }
 
 message ReceivePaystackWebhookRequest {
+  string payload = 1;
+  RequestContext context = 2;
+}
+
+message ReceiveFlutterwaveWebhookRequest {
   string payload = 1;
   RequestContext context = 2;
 }
