@@ -314,6 +314,7 @@ message ListPlansResponse {
   repeated string chargeable_currencies = 3;
   FxSuggestion fx_suggestion = 4;
   repeated GatewayCurrencyRoute gateway_routes = 5;
+  repeated string ios_external_storefronts = 6;
 }
 
 message GatewayCurrencyRoute {
@@ -322,6 +323,7 @@ message GatewayCurrencyRoute {
   string display_name = 3;
   bool automatic_renewals = 4;
   bool assigned = 5;
+  bool merchant_enabled = 6;
 }
 message FxSuggestion {
   double base_amount = 1;
@@ -344,6 +346,8 @@ message PriceResponse {
   int32 active_subscriber_count = 10;
   string created_at_utc = 11;
   string updated_at_utc = 12;
+  reserved 13;
+  reserved "provider";
 }
 message ListPricesResponse { repeated PriceResponse prices = 1; }
 message PlanEntitlementResponse {
@@ -478,7 +482,7 @@ message CreatePriceRequest {
   int32 interval_count = 6;
   bool is_default = 7;
   RequestContext context = 8;
-  string provider = 9;
+  string provider = 9 [deprecated = true];
 }
 
 message CreateOfferRequest {

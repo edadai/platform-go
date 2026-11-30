@@ -2015,14 +2015,15 @@ func (x *PlanResponse) GetFxQuote() string {
 }
 
 type ListPlansResponse struct {
-	state                protoimpl.MessageState  `protogen:"open.v1"`
-	Plans                []*PlanResponse         `protobuf:"bytes,1,rep,name=plans,proto3" json:"plans,omitempty"`
-	Provider             string                  `protobuf:"bytes,2,opt,name=provider,proto3" json:"provider,omitempty"`
-	ChargeableCurrencies []string                `protobuf:"bytes,3,rep,name=chargeable_currencies,json=chargeableCurrencies,proto3" json:"chargeable_currencies,omitempty"`
-	FxSuggestion         *FxSuggestion           `protobuf:"bytes,4,opt,name=fx_suggestion,json=fxSuggestion,proto3" json:"fx_suggestion,omitempty"`
-	GatewayRoutes        []*GatewayCurrencyRoute `protobuf:"bytes,5,rep,name=gateway_routes,json=gatewayRoutes,proto3" json:"gateway_routes,omitempty"`
-	unknownFields        protoimpl.UnknownFields
-	sizeCache            protoimpl.SizeCache
+	state                  protoimpl.MessageState  `protogen:"open.v1"`
+	Plans                  []*PlanResponse         `protobuf:"bytes,1,rep,name=plans,proto3" json:"plans,omitempty"`
+	Provider               string                  `protobuf:"bytes,2,opt,name=provider,proto3" json:"provider,omitempty"`
+	ChargeableCurrencies   []string                `protobuf:"bytes,3,rep,name=chargeable_currencies,json=chargeableCurrencies,proto3" json:"chargeable_currencies,omitempty"`
+	FxSuggestion           *FxSuggestion           `protobuf:"bytes,4,opt,name=fx_suggestion,json=fxSuggestion,proto3" json:"fx_suggestion,omitempty"`
+	GatewayRoutes          []*GatewayCurrencyRoute `protobuf:"bytes,5,rep,name=gateway_routes,json=gatewayRoutes,proto3" json:"gateway_routes,omitempty"`
+	IosExternalStorefronts []string                `protobuf:"bytes,6,rep,name=ios_external_storefronts,json=iosExternalStorefronts,proto3" json:"ios_external_storefronts,omitempty"`
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
 }
 
 func (x *ListPlansResponse) Reset() {
@@ -2090,6 +2091,13 @@ func (x *ListPlansResponse) GetGatewayRoutes() []*GatewayCurrencyRoute {
 	return nil
 }
 
+func (x *ListPlansResponse) GetIosExternalStorefronts() []string {
+	if x != nil {
+		return x.IosExternalStorefronts
+	}
+	return nil
+}
+
 type GatewayCurrencyRoute struct {
 	state             protoimpl.MessageState `protogen:"open.v1"`
 	Currency          string                 `protobuf:"bytes,1,opt,name=currency,proto3" json:"currency,omitempty"`
@@ -2097,6 +2105,7 @@ type GatewayCurrencyRoute struct {
 	DisplayName       string                 `protobuf:"bytes,3,opt,name=display_name,json=displayName,proto3" json:"display_name,omitempty"`
 	AutomaticRenewals bool                   `protobuf:"varint,4,opt,name=automatic_renewals,json=automaticRenewals,proto3" json:"automatic_renewals,omitempty"`
 	Assigned          bool                   `protobuf:"varint,5,opt,name=assigned,proto3" json:"assigned,omitempty"`
+	MerchantEnabled   bool                   `protobuf:"varint,6,opt,name=merchant_enabled,json=merchantEnabled,proto3" json:"merchant_enabled,omitempty"`
 	unknownFields     protoimpl.UnknownFields
 	sizeCache         protoimpl.SizeCache
 }
@@ -2162,6 +2171,13 @@ func (x *GatewayCurrencyRoute) GetAutomaticRenewals() bool {
 func (x *GatewayCurrencyRoute) GetAssigned() bool {
 	if x != nil {
 		return x.Assigned
+	}
+	return false
+}
+
+func (x *GatewayCurrencyRoute) GetMerchantEnabled() bool {
+	if x != nil {
+		return x.MerchantEnabled
 	}
 	return false
 }
@@ -3744,7 +3760,8 @@ type CreatePriceRequest struct {
 	IntervalCount int32                  `protobuf:"varint,6,opt,name=interval_count,json=intervalCount,proto3" json:"interval_count,omitempty"`
 	IsDefault     bool                   `protobuf:"varint,7,opt,name=is_default,json=isDefault,proto3" json:"is_default,omitempty"`
 	Context       *RequestContext        `protobuf:"bytes,8,opt,name=context,proto3" json:"context,omitempty"`
-	Provider      string                 `protobuf:"bytes,9,opt,name=provider,proto3" json:"provider,omitempty"`
+	// Deprecated: Marked as deprecated in subscriptionbilling/billing.proto.
+	Provider      string `protobuf:"bytes,9,opt,name=provider,proto3" json:"provider,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -3835,6 +3852,7 @@ func (x *CreatePriceRequest) GetContext() *RequestContext {
 	return nil
 }
 
+// Deprecated: Marked as deprecated in subscriptionbilling/billing.proto.
 func (x *CreatePriceRequest) GetProvider() string {
 	if x != nil {
 		return x.Provider
@@ -11436,19 +11454,21 @@ const file_subscriptionbilling_billing_proto_rawDesc = "" +
 	"\x12requested_currency\x18' \x01(\tR\x11requestedCurrency\x12-\n" +
 	"\x12effective_currency\x18( \x01(\tR\x11effectiveCurrency\x12%\n" +
 	"\x0epricing_source\x18) \x01(\tR\rpricingSource\x12\x19\n" +
-	"\bfx_quote\x18* \x01(\tR\afxQuoteJ\x04\b\x1f\x10 J\x04\b \x10!J\x04\b!\x10\"R\x0ehighlight_rankR\x0eis_recommendedR\x15recommendation_reason\"\xb7\x02\n" +
+	"\bfx_quote\x18* \x01(\tR\afxQuoteJ\x04\b\x1f\x10 J\x04\b \x10!J\x04\b!\x10\"R\x0ehighlight_rankR\x0eis_recommendedR\x15recommendation_reason\"\xf1\x02\n" +
 	"\x11ListPlansResponse\x127\n" +
 	"\x05plans\x18\x01 \x03(\v2!.subscriptionbilling.PlanResponseR\x05plans\x12\x1a\n" +
 	"\bprovider\x18\x02 \x01(\tR\bprovider\x123\n" +
 	"\x15chargeable_currencies\x18\x03 \x03(\tR\x14chargeableCurrencies\x12F\n" +
 	"\rfx_suggestion\x18\x04 \x01(\v2!.subscriptionbilling.FxSuggestionR\ffxSuggestion\x12P\n" +
-	"\x0egateway_routes\x18\x05 \x03(\v2).subscriptionbilling.GatewayCurrencyRouteR\rgatewayRoutes\"\xbc\x01\n" +
+	"\x0egateway_routes\x18\x05 \x03(\v2).subscriptionbilling.GatewayCurrencyRouteR\rgatewayRoutes\x128\n" +
+	"\x18ios_external_storefronts\x18\x06 \x03(\tR\x16iosExternalStorefronts\"\xe7\x01\n" +
 	"\x14GatewayCurrencyRoute\x12\x1a\n" +
 	"\bcurrency\x18\x01 \x01(\tR\bcurrency\x12\x1a\n" +
 	"\bprovider\x18\x02 \x01(\tR\bprovider\x12!\n" +
 	"\fdisplay_name\x18\x03 \x01(\tR\vdisplayName\x12-\n" +
 	"\x12automatic_renewals\x18\x04 \x01(\bR\x11automaticRenewals\x12\x1a\n" +
-	"\bassigned\x18\x05 \x01(\bR\bassigned\"\xb3\x01\n" +
+	"\bassigned\x18\x05 \x01(\bR\bassigned\x12)\n" +
+	"\x10merchant_enabled\x18\x06 \x01(\bR\x0fmerchantEnabled\"\xb3\x01\n" +
 	"\fFxSuggestion\x12\x1f\n" +
 	"\vbase_amount\x18\x01 \x01(\x01R\n" +
 	"baseAmount\x12\x1a\n" +
@@ -11456,7 +11476,7 @@ const file_subscriptionbilling_billing_proto_rawDesc = "" +
 	"\x04rate\x18\x03 \x01(\x01R\x04rate\x12\x13\n" +
 	"\x05as_of\x18\x04 \x01(\tR\x04asOf\x12\x16\n" +
 	"\x06amount\x18\x05 \x01(\x01R\x06amount\x12%\n" +
-	"\x0eminimum_charge\x18\x06 \x01(\x01R\rminimumCharge\"\x8c\x03\n" +
+	"\x0eminimum_charge\x18\x06 \x01(\x01R\rminimumCharge\"\x9c\x03\n" +
 	"\rPriceResponse\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x17\n" +
 	"\aplan_id\x18\x02 \x01(\tR\x06planId\x12\x12\n" +
@@ -11471,7 +11491,7 @@ const file_subscriptionbilling_billing_proto_rawDesc = "" +
 	"\x17active_subscriber_count\x18\n" +
 	" \x01(\x05R\x15activeSubscriberCount\x12$\n" +
 	"\x0ecreated_at_utc\x18\v \x01(\tR\fcreatedAtUtc\x12$\n" +
-	"\x0eupdated_at_utc\x18\f \x01(\tR\fupdatedAtUtc\"P\n" +
+	"\x0eupdated_at_utc\x18\f \x01(\tR\fupdatedAtUtcJ\x04\b\r\x10\x0eR\bprovider\"P\n" +
 	"\x12ListPricesResponse\x12:\n" +
 	"\x06prices\x18\x01 \x03(\v2\".subscriptionbilling.PriceResponseR\x06prices\"\xaf\x02\n" +
 	"\x17PlanEntitlementResponse\x12\x0e\n" +
@@ -11598,7 +11618,7 @@ const file_subscriptionbilling_billing_proto_rawDesc = "" +
 	"\x04code\x18\x02 \x01(\tR\x04code\x12\x12\n" +
 	"\x04name\x18\x03 \x01(\tR\x04name\x12 \n" +
 	"\vdescription\x18\x04 \x01(\tR\vdescription\x12=\n" +
-	"\acontext\x18\x05 \x01(\v2#.subscriptionbilling.RequestContextR\acontext\"\xbb\x02\n" +
+	"\acontext\x18\x05 \x01(\v2#.subscriptionbilling.RequestContextR\acontext\"\xbf\x02\n" +
 	"\x12CreatePriceRequest\x12\x17\n" +
 	"\aplan_id\x18\x01 \x01(\tR\x06planId\x12\x12\n" +
 	"\x04code\x18\x02 \x01(\tR\x04code\x12\x16\n" +
@@ -11608,8 +11628,8 @@ const file_subscriptionbilling_billing_proto_rawDesc = "" +
 	"\x0einterval_count\x18\x06 \x01(\x05R\rintervalCount\x12\x1d\n" +
 	"\n" +
 	"is_default\x18\a \x01(\bR\tisDefault\x12=\n" +
-	"\acontext\x18\b \x01(\v2#.subscriptionbilling.RequestContextR\acontext\x12\x1a\n" +
-	"\bprovider\x18\t \x01(\tR\bprovider\"\xe8\x03\n" +
+	"\acontext\x18\b \x01(\v2#.subscriptionbilling.RequestContextR\acontext\x12\x1e\n" +
+	"\bprovider\x18\t \x01(\tB\x02\x18\x01R\bprovider\"\xe8\x03\n" +
 	"\x12CreateOfferRequest\x12\x17\n" +
 	"\aplan_id\x18\x01 \x01(\tR\x06planId\x12\x19\n" +
 	"\bprice_id\x18\x02 \x01(\tR\apriceId\x12\x12\n" +
