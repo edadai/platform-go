@@ -63,6 +63,7 @@ message RequestContext {
   string actor_user_id = 3;
   string ip_address = 4;
   string user_agent = 5;
+  string country_code = 6;
 }
 
 message GenericMessageResponse {
@@ -96,6 +97,7 @@ message UserMessage {
   string last_name = 10;
   repeated string oauth_providers = 11;
   bool has_password = 12;
+  string registration_country_code = 13;
 }
 
 message SessionMessage {
@@ -246,9 +248,10 @@ message ListUsersResponse {
   int64 total = 4;
 }
 
-// Server-computed user aggregates. Buckets in Africa/Lagos.
+// Server-computed user aggregates in the requested reporting timezone.
 message GetUserStatsRequest {
   RequestContext context = 1;
+  string time_zone = 2;
 }
 
 message UserRegistrationBucket {
@@ -266,12 +269,19 @@ message GetUserStatsResponse {
   int64 registered_this_month = 4;
   int64 verified_this_month = 5;
   int64 unverified_this_month = 6;
-  // 30 buckets, oldest first, keyed by YYYY-MM-DD in Africa/Lagos.
+  // 30 buckets, oldest first, keyed by YYYY-MM-DD.
   repeated UserRegistrationBucket daily_registrations = 7;
-  // 12 buckets, oldest first, keyed by YYYY-MM in Africa/Lagos.
+  // 12 buckets, oldest first, keyed by YYYY-MM.
   repeated UserRegistrationBucket monthly_registrations = 8;
   int64 registered_this_year = 9;
   int64 verified_total = 10;
+  string time_zone = 11;
+  repeated UserRegistrationCountry registration_by_country = 12;
+}
+
+message UserRegistrationCountry {
+  string country_code = 1;
+  int64 count = 2;
 }
 
 message InviteUserRequest {
