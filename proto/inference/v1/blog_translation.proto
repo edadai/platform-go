@@ -1,0 +1,20 @@
+syntax = "proto3";
+package edad.inference.v1;
+option go_package = "github.com/edadai/platform-go/contracts/inferencev1;inferencev1";
+// Internal-only structured translation. Segment identifiers and document structure belong to the caller.
+service BlogTranslationService {
+  rpc Translate(BlogTranslationServiceTranslateRequest) returns (BlogTranslationServiceTranslateResponse);
+}
+message BlogSegment { string id = 1; string text = 2; }
+message BlogTranslationServiceTranslateRequest {
+  string revision_id = 1;
+  string source_fingerprint = 2;
+  string source_language = 3;
+  string target_language = 4;
+  repeated BlogSegment segments = 5;
+}
+message BlogTranslationServiceTranslateResponse {
+  string source_fingerprint = 1;
+  string target_language = 2;
+  repeated BlogSegment segments = 3;
+}
