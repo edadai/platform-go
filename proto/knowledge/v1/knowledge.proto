@@ -9,6 +9,8 @@ service KnowledgeEmbeddingService {
 }
 
 service StudyKnowledgeService {
+  rpc ListStudyContent(ListStudyContentRequest) returns (ListStudyContentResponse);
+  rpc ReadStudyContent(ReadStudyContentRequest) returns (ReadStudyContentResponse);
   rpc RetrieveStudyKnowledge(RetrieveStudyKnowledgeRequest) returns (RetrieveStudyKnowledgeResponse);
   rpc GetKnowledgeCitation(GetKnowledgeCitationRequest) returns (KnowledgeCitation);
 }
@@ -20,6 +22,49 @@ message EmbedKnowledgeTextsRequest {
 }
 
 message EmbeddingVector { repeated float values = 1; }
+
+message StudyContentReference {
+  string source_version_id = 1;
+  string chunk_id = 2;
+  // Unicode code-point offsets into the canonical chunk; end is exclusive.
+  int32 start_offset = 3;
+  int32 end_offset = 4;
+  string content_sha256 = 5;
+}
+
+message ListStudyContentRequest {
+  string user_id = 1;
+  string study_kit_id = 2;
+  string source_version_id = 3;
+  repeated KnowledgePageRange page_ranges = 4;
+  string cursor = 5;
+  int32 limit = 6;
+}
+
+message StudyContentSlice {
+  StudyContentReference reference = 1;
+  string text = 2;
+  string title = 3;
+  int32 chunk_index = 4;
+  int32 page_number = 5;
+  string section_ref = 6;
+}
+
+message ListStudyContentResponse {
+  repeated StudyContentSlice slices = 1;
+  string next_cursor = 2;
+}
+
+message ReadStudyContentRequest {
+  string user_id = 1;
+  string study_kit_id = 2;
+  repeated StudyContentReference references = 3;
+}
+
+message ReadStudyContentResponse {
+  repeated StudyContentSlice slices = 1;
+}
+
 
 message EmbedKnowledgeTextsResponse {
   string embedding_spec = 1;

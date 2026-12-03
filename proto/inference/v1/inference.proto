@@ -138,6 +138,9 @@ message GetJobRequest {
 }
 
 message Job {
+  string phase = 10;
+  int32 completed_units = 11;
+  int32 total_units = 12;
   string id = 1;
   string program_id = 2;
   string kind = 3;
@@ -201,6 +204,9 @@ message CheckAnswerResult {
 }
 
 message PathTopic {
+  int32 estimated_minutes = 9;
+  repeated string objective_ids = 10;
+  repeated string prerequisite_topic_ids = 11;
   string id = 1;
   string title = 2;
   string summary = 3;
@@ -212,6 +218,9 @@ message PathTopic {
 }
 
 message Path {
+  string planner_version = 6;
+  int32 analyzed_units = 7;
+  int32 planned_objectives = 8;
   string id = 1;
   string program_id = 2;
   repeated PathTopic topics = 3;
@@ -220,6 +229,7 @@ message Path {
 }
 
 message LessonSection {
+  repeated string objective_ids = 7;
   string id = 1;
   string title = 2;
   string body = 3;
