@@ -17,6 +17,10 @@ service MediaService {
   rpc ReferenceCandidates(ReferenceCandidatesRequest) returns (ReferenceCandidatesResponse);
   rpc ReconcileReference(ReconcileReferenceRequest) returns (ReconcileReferenceResponse);
   rpc CreateOriginalDownload(CreateOriginalDownloadRequest) returns (CreateOriginalDownloadResponse);
+  rpc GetDocumentRendition(DocumentRenditionRequest) returns (DocumentRendition);
+  rpc ClaimDocumentRender(ClaimDocumentRenderRequest) returns (ClaimDocumentRenderResponse);
+  rpc PrepareDocumentRenderUpload(DocumentRenderUploadRequest) returns (CreateUploadResponse);
+  rpc FinishDocumentRender(FinishDocumentRenderRequest) returns (FinishDocumentRenderResponse);
   rpc RequestSocialRendition(RequestSocialRenditionRequest) returns (RequestSocialRenditionResponse);
 }
 
@@ -152,3 +156,36 @@ message CreateOriginalDownloadResponse {
   string source_version = 3;
   int64 source_size = 4;
 }
+
+message DocumentRenditionRequest { string asset_id = 1; string actor_id = 2; }
+message DocumentRendition {
+  string status = 1;
+  string job_id = 2;
+  string url = 3;
+  string expires_at = 4;
+}
+message DocumentRenderAttempt {
+  string asset_id = 1;
+  string actor_id = 2;
+  string job_id = 3;
+  string attempt_id = 4;
+}
+message ClaimDocumentRenderRequest {
+  DocumentRenderAttempt attempt = 1;
+  string retry_of = 2;
+}
+message ClaimDocumentRenderResponse { bool active = 1; }
+message DocumentRenderUploadRequest {
+  DocumentRenderAttempt attempt = 1;
+  string source_version = 2;
+  int64 size_bytes = 3;
+}
+message FinishDocumentRenderRequest {
+  DocumentRenderAttempt attempt = 1;
+  string source_version = 2;
+  oneof result {
+    string upload_id = 3;
+    string error_code = 4;
+  }
+}
+message FinishDocumentRenderResponse {}

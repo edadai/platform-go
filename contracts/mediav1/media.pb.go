@@ -1761,6 +1761,484 @@ func (x *CreateOriginalDownloadResponse) GetSourceSize() int64 {
 	return 0
 }
 
+type DocumentRenditionRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	AssetId       string                 `protobuf:"bytes,1,opt,name=asset_id,json=assetId,proto3" json:"asset_id,omitempty"`
+	ActorId       string                 `protobuf:"bytes,2,opt,name=actor_id,json=actorId,proto3" json:"actor_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DocumentRenditionRequest) Reset() {
+	*x = DocumentRenditionRequest{}
+	mi := &file_media_v1_media_proto_msgTypes[29]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DocumentRenditionRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DocumentRenditionRequest) ProtoMessage() {}
+
+func (x *DocumentRenditionRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_media_v1_media_proto_msgTypes[29]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DocumentRenditionRequest.ProtoReflect.Descriptor instead.
+func (*DocumentRenditionRequest) Descriptor() ([]byte, []int) {
+	return file_media_v1_media_proto_rawDescGZIP(), []int{29}
+}
+
+func (x *DocumentRenditionRequest) GetAssetId() string {
+	if x != nil {
+		return x.AssetId
+	}
+	return ""
+}
+
+func (x *DocumentRenditionRequest) GetActorId() string {
+	if x != nil {
+		return x.ActorId
+	}
+	return ""
+}
+
+type DocumentRendition struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Status        string                 `protobuf:"bytes,1,opt,name=status,proto3" json:"status,omitempty"`
+	JobId         string                 `protobuf:"bytes,2,opt,name=job_id,json=jobId,proto3" json:"job_id,omitempty"`
+	Url           string                 `protobuf:"bytes,3,opt,name=url,proto3" json:"url,omitempty"`
+	ExpiresAt     string                 `protobuf:"bytes,4,opt,name=expires_at,json=expiresAt,proto3" json:"expires_at,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DocumentRendition) Reset() {
+	*x = DocumentRendition{}
+	mi := &file_media_v1_media_proto_msgTypes[30]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DocumentRendition) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DocumentRendition) ProtoMessage() {}
+
+func (x *DocumentRendition) ProtoReflect() protoreflect.Message {
+	mi := &file_media_v1_media_proto_msgTypes[30]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DocumentRendition.ProtoReflect.Descriptor instead.
+func (*DocumentRendition) Descriptor() ([]byte, []int) {
+	return file_media_v1_media_proto_rawDescGZIP(), []int{30}
+}
+
+func (x *DocumentRendition) GetStatus() string {
+	if x != nil {
+		return x.Status
+	}
+	return ""
+}
+
+func (x *DocumentRendition) GetJobId() string {
+	if x != nil {
+		return x.JobId
+	}
+	return ""
+}
+
+func (x *DocumentRendition) GetUrl() string {
+	if x != nil {
+		return x.Url
+	}
+	return ""
+}
+
+func (x *DocumentRendition) GetExpiresAt() string {
+	if x != nil {
+		return x.ExpiresAt
+	}
+	return ""
+}
+
+type DocumentRenderAttempt struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	AssetId       string                 `protobuf:"bytes,1,opt,name=asset_id,json=assetId,proto3" json:"asset_id,omitempty"`
+	ActorId       string                 `protobuf:"bytes,2,opt,name=actor_id,json=actorId,proto3" json:"actor_id,omitempty"`
+	JobId         string                 `protobuf:"bytes,3,opt,name=job_id,json=jobId,proto3" json:"job_id,omitempty"`
+	AttemptId     string                 `protobuf:"bytes,4,opt,name=attempt_id,json=attemptId,proto3" json:"attempt_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DocumentRenderAttempt) Reset() {
+	*x = DocumentRenderAttempt{}
+	mi := &file_media_v1_media_proto_msgTypes[31]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DocumentRenderAttempt) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DocumentRenderAttempt) ProtoMessage() {}
+
+func (x *DocumentRenderAttempt) ProtoReflect() protoreflect.Message {
+	mi := &file_media_v1_media_proto_msgTypes[31]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DocumentRenderAttempt.ProtoReflect.Descriptor instead.
+func (*DocumentRenderAttempt) Descriptor() ([]byte, []int) {
+	return file_media_v1_media_proto_rawDescGZIP(), []int{31}
+}
+
+func (x *DocumentRenderAttempt) GetAssetId() string {
+	if x != nil {
+		return x.AssetId
+	}
+	return ""
+}
+
+func (x *DocumentRenderAttempt) GetActorId() string {
+	if x != nil {
+		return x.ActorId
+	}
+	return ""
+}
+
+func (x *DocumentRenderAttempt) GetJobId() string {
+	if x != nil {
+		return x.JobId
+	}
+	return ""
+}
+
+func (x *DocumentRenderAttempt) GetAttemptId() string {
+	if x != nil {
+		return x.AttemptId
+	}
+	return ""
+}
+
+type ClaimDocumentRenderRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Attempt       *DocumentRenderAttempt `protobuf:"bytes,1,opt,name=attempt,proto3" json:"attempt,omitempty"`
+	RetryOf       string                 `protobuf:"bytes,2,opt,name=retry_of,json=retryOf,proto3" json:"retry_of,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ClaimDocumentRenderRequest) Reset() {
+	*x = ClaimDocumentRenderRequest{}
+	mi := &file_media_v1_media_proto_msgTypes[32]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ClaimDocumentRenderRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ClaimDocumentRenderRequest) ProtoMessage() {}
+
+func (x *ClaimDocumentRenderRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_media_v1_media_proto_msgTypes[32]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ClaimDocumentRenderRequest.ProtoReflect.Descriptor instead.
+func (*ClaimDocumentRenderRequest) Descriptor() ([]byte, []int) {
+	return file_media_v1_media_proto_rawDescGZIP(), []int{32}
+}
+
+func (x *ClaimDocumentRenderRequest) GetAttempt() *DocumentRenderAttempt {
+	if x != nil {
+		return x.Attempt
+	}
+	return nil
+}
+
+func (x *ClaimDocumentRenderRequest) GetRetryOf() string {
+	if x != nil {
+		return x.RetryOf
+	}
+	return ""
+}
+
+type ClaimDocumentRenderResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Active        bool                   `protobuf:"varint,1,opt,name=active,proto3" json:"active,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ClaimDocumentRenderResponse) Reset() {
+	*x = ClaimDocumentRenderResponse{}
+	mi := &file_media_v1_media_proto_msgTypes[33]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ClaimDocumentRenderResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ClaimDocumentRenderResponse) ProtoMessage() {}
+
+func (x *ClaimDocumentRenderResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_media_v1_media_proto_msgTypes[33]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ClaimDocumentRenderResponse.ProtoReflect.Descriptor instead.
+func (*ClaimDocumentRenderResponse) Descriptor() ([]byte, []int) {
+	return file_media_v1_media_proto_rawDescGZIP(), []int{33}
+}
+
+func (x *ClaimDocumentRenderResponse) GetActive() bool {
+	if x != nil {
+		return x.Active
+	}
+	return false
+}
+
+type DocumentRenderUploadRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Attempt       *DocumentRenderAttempt `protobuf:"bytes,1,opt,name=attempt,proto3" json:"attempt,omitempty"`
+	SourceVersion string                 `protobuf:"bytes,2,opt,name=source_version,json=sourceVersion,proto3" json:"source_version,omitempty"`
+	SizeBytes     int64                  `protobuf:"varint,3,opt,name=size_bytes,json=sizeBytes,proto3" json:"size_bytes,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DocumentRenderUploadRequest) Reset() {
+	*x = DocumentRenderUploadRequest{}
+	mi := &file_media_v1_media_proto_msgTypes[34]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DocumentRenderUploadRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DocumentRenderUploadRequest) ProtoMessage() {}
+
+func (x *DocumentRenderUploadRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_media_v1_media_proto_msgTypes[34]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DocumentRenderUploadRequest.ProtoReflect.Descriptor instead.
+func (*DocumentRenderUploadRequest) Descriptor() ([]byte, []int) {
+	return file_media_v1_media_proto_rawDescGZIP(), []int{34}
+}
+
+func (x *DocumentRenderUploadRequest) GetAttempt() *DocumentRenderAttempt {
+	if x != nil {
+		return x.Attempt
+	}
+	return nil
+}
+
+func (x *DocumentRenderUploadRequest) GetSourceVersion() string {
+	if x != nil {
+		return x.SourceVersion
+	}
+	return ""
+}
+
+func (x *DocumentRenderUploadRequest) GetSizeBytes() int64 {
+	if x != nil {
+		return x.SizeBytes
+	}
+	return 0
+}
+
+type FinishDocumentRenderRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Attempt       *DocumentRenderAttempt `protobuf:"bytes,1,opt,name=attempt,proto3" json:"attempt,omitempty"`
+	SourceVersion string                 `protobuf:"bytes,2,opt,name=source_version,json=sourceVersion,proto3" json:"source_version,omitempty"`
+	// Types that are valid to be assigned to Result:
+	//
+	//	*FinishDocumentRenderRequest_UploadId
+	//	*FinishDocumentRenderRequest_ErrorCode
+	Result        isFinishDocumentRenderRequest_Result `protobuf_oneof:"result"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *FinishDocumentRenderRequest) Reset() {
+	*x = FinishDocumentRenderRequest{}
+	mi := &file_media_v1_media_proto_msgTypes[35]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *FinishDocumentRenderRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*FinishDocumentRenderRequest) ProtoMessage() {}
+
+func (x *FinishDocumentRenderRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_media_v1_media_proto_msgTypes[35]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use FinishDocumentRenderRequest.ProtoReflect.Descriptor instead.
+func (*FinishDocumentRenderRequest) Descriptor() ([]byte, []int) {
+	return file_media_v1_media_proto_rawDescGZIP(), []int{35}
+}
+
+func (x *FinishDocumentRenderRequest) GetAttempt() *DocumentRenderAttempt {
+	if x != nil {
+		return x.Attempt
+	}
+	return nil
+}
+
+func (x *FinishDocumentRenderRequest) GetSourceVersion() string {
+	if x != nil {
+		return x.SourceVersion
+	}
+	return ""
+}
+
+func (x *FinishDocumentRenderRequest) GetResult() isFinishDocumentRenderRequest_Result {
+	if x != nil {
+		return x.Result
+	}
+	return nil
+}
+
+func (x *FinishDocumentRenderRequest) GetUploadId() string {
+	if x != nil {
+		if x, ok := x.Result.(*FinishDocumentRenderRequest_UploadId); ok {
+			return x.UploadId
+		}
+	}
+	return ""
+}
+
+func (x *FinishDocumentRenderRequest) GetErrorCode() string {
+	if x != nil {
+		if x, ok := x.Result.(*FinishDocumentRenderRequest_ErrorCode); ok {
+			return x.ErrorCode
+		}
+	}
+	return ""
+}
+
+type isFinishDocumentRenderRequest_Result interface {
+	isFinishDocumentRenderRequest_Result()
+}
+
+type FinishDocumentRenderRequest_UploadId struct {
+	UploadId string `protobuf:"bytes,3,opt,name=upload_id,json=uploadId,proto3,oneof"`
+}
+
+type FinishDocumentRenderRequest_ErrorCode struct {
+	ErrorCode string `protobuf:"bytes,4,opt,name=error_code,json=errorCode,proto3,oneof"`
+}
+
+func (*FinishDocumentRenderRequest_UploadId) isFinishDocumentRenderRequest_Result() {}
+
+func (*FinishDocumentRenderRequest_ErrorCode) isFinishDocumentRenderRequest_Result() {}
+
+type FinishDocumentRenderResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *FinishDocumentRenderResponse) Reset() {
+	*x = FinishDocumentRenderResponse{}
+	mi := &file_media_v1_media_proto_msgTypes[36]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *FinishDocumentRenderResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*FinishDocumentRenderResponse) ProtoMessage() {}
+
+func (x *FinishDocumentRenderResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_media_v1_media_proto_msgTypes[36]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use FinishDocumentRenderResponse.ProtoReflect.Descriptor instead.
+func (*FinishDocumentRenderResponse) Descriptor() ([]byte, []int) {
+	return file_media_v1_media_proto_rawDescGZIP(), []int{36}
+}
+
 var File_media_v1_media_proto protoreflect.FileDescriptor
 
 const file_media_v1_media_proto_rawDesc = "" +
@@ -1904,7 +2382,40 @@ const file_media_v1_media_proto_rawDesc = "" +
 	"expires_at\x18\x02 \x01(\tR\texpiresAt\x12%\n" +
 	"\x0esource_version\x18\x03 \x01(\tR\rsourceVersion\x12\x1f\n" +
 	"\vsource_size\x18\x04 \x01(\x03R\n" +
-	"sourceSize2\xf1\b\n" +
+	"sourceSize\"P\n" +
+	"\x18DocumentRenditionRequest\x12\x19\n" +
+	"\basset_id\x18\x01 \x01(\tR\aassetId\x12\x19\n" +
+	"\bactor_id\x18\x02 \x01(\tR\aactorId\"s\n" +
+	"\x11DocumentRendition\x12\x16\n" +
+	"\x06status\x18\x01 \x01(\tR\x06status\x12\x15\n" +
+	"\x06job_id\x18\x02 \x01(\tR\x05jobId\x12\x10\n" +
+	"\x03url\x18\x03 \x01(\tR\x03url\x12\x1d\n" +
+	"\n" +
+	"expires_at\x18\x04 \x01(\tR\texpiresAt\"\x83\x01\n" +
+	"\x15DocumentRenderAttempt\x12\x19\n" +
+	"\basset_id\x18\x01 \x01(\tR\aassetId\x12\x19\n" +
+	"\bactor_id\x18\x02 \x01(\tR\aactorId\x12\x15\n" +
+	"\x06job_id\x18\x03 \x01(\tR\x05jobId\x12\x1d\n" +
+	"\n" +
+	"attempt_id\x18\x04 \x01(\tR\tattemptId\"r\n" +
+	"\x1aClaimDocumentRenderRequest\x129\n" +
+	"\aattempt\x18\x01 \x01(\v2\x1f.media.v1.DocumentRenderAttemptR\aattempt\x12\x19\n" +
+	"\bretry_of\x18\x02 \x01(\tR\aretryOf\"5\n" +
+	"\x1bClaimDocumentRenderResponse\x12\x16\n" +
+	"\x06active\x18\x01 \x01(\bR\x06active\"\x9e\x01\n" +
+	"\x1bDocumentRenderUploadRequest\x129\n" +
+	"\aattempt\x18\x01 \x01(\v2\x1f.media.v1.DocumentRenderAttemptR\aattempt\x12%\n" +
+	"\x0esource_version\x18\x02 \x01(\tR\rsourceVersion\x12\x1d\n" +
+	"\n" +
+	"size_bytes\x18\x03 \x01(\x03R\tsizeBytes\"\xc9\x01\n" +
+	"\x1bFinishDocumentRenderRequest\x129\n" +
+	"\aattempt\x18\x01 \x01(\v2\x1f.media.v1.DocumentRenderAttemptR\aattempt\x12%\n" +
+	"\x0esource_version\x18\x02 \x01(\tR\rsourceVersion\x12\x1d\n" +
+	"\tupload_id\x18\x03 \x01(\tH\x00R\buploadId\x12\x1f\n" +
+	"\n" +
+	"error_code\x18\x04 \x01(\tH\x00R\terrorCodeB\b\n" +
+	"\x06result\"\x1e\n" +
+	"\x1cFinishDocumentRenderResponse2\xfb\v\n" +
 	"\fMediaService\x12M\n" +
 	"\fCreateUpload\x12\x1d.media.v1.CreateUploadRequest\x1a\x1e.media.v1.CreateUploadResponse\x12S\n" +
 	"\x0eCompleteUpload\x12\x1f.media.v1.CompleteUploadRequest\x1a .media.v1.CompleteUploadResponse\x12G\n" +
@@ -1919,7 +2430,11 @@ const file_media_v1_media_proto_rawDesc = "" +
 	"\x11ReserveReferences\x12\".media.v1.ReserveReferencesRequest\x1a#.media.v1.ReserveReferencesResponse\x12b\n" +
 	"\x13ReferenceCandidates\x12$.media.v1.ReferenceCandidatesRequest\x1a%.media.v1.ReferenceCandidatesResponse\x12_\n" +
 	"\x12ReconcileReference\x12#.media.v1.ReconcileReferenceRequest\x1a$.media.v1.ReconcileReferenceResponse\x12k\n" +
-	"\x16CreateOriginalDownload\x12'.media.v1.CreateOriginalDownloadRequest\x1a(.media.v1.CreateOriginalDownloadResponse\x12k\n" +
+	"\x16CreateOriginalDownload\x12'.media.v1.CreateOriginalDownloadRequest\x1a(.media.v1.CreateOriginalDownloadResponse\x12W\n" +
+	"\x14GetDocumentRendition\x12\".media.v1.DocumentRenditionRequest\x1a\x1b.media.v1.DocumentRendition\x12b\n" +
+	"\x13ClaimDocumentRender\x12$.media.v1.ClaimDocumentRenderRequest\x1a%.media.v1.ClaimDocumentRenderResponse\x12d\n" +
+	"\x1bPrepareDocumentRenderUpload\x12%.media.v1.DocumentRenderUploadRequest\x1a\x1e.media.v1.CreateUploadResponse\x12e\n" +
+	"\x14FinishDocumentRender\x12%.media.v1.FinishDocumentRenderRequest\x1a&.media.v1.FinishDocumentRenderResponse\x12k\n" +
 	"\x16RequestSocialRendition\x12'.media.v1.RequestSocialRenditionRequest\x1a(.media.v1.RequestSocialRenditionResponseB9Z7github.com/edadai/platform-go/contracts/mediav1;mediav1b\x06proto3"
 
 var (
@@ -1934,7 +2449,7 @@ func file_media_v1_media_proto_rawDescGZIP() []byte {
 	return file_media_v1_media_proto_rawDescData
 }
 
-var file_media_v1_media_proto_msgTypes = make([]protoimpl.MessageInfo, 31)
+var file_media_v1_media_proto_msgTypes = make([]protoimpl.MessageInfo, 39)
 var file_media_v1_media_proto_goTypes = []any{
 	(*SocialRendition)(nil),                // 0: media.v1.SocialRendition
 	(*RequestSocialRenditionRequest)(nil),  // 1: media.v1.RequestSocialRenditionRequest
@@ -1965,50 +2480,69 @@ var file_media_v1_media_proto_goTypes = []any{
 	(*ReconcileReferenceResponse)(nil),     // 26: media.v1.ReconcileReferenceResponse
 	(*CreateOriginalDownloadRequest)(nil),  // 27: media.v1.CreateOriginalDownloadRequest
 	(*CreateOriginalDownloadResponse)(nil), // 28: media.v1.CreateOriginalDownloadResponse
-	nil,                                    // 29: media.v1.CreateUploadResponse.FieldsEntry
-	nil,                                    // 30: media.v1.BatchGetAssetsResponse.AssetsEntry
+	(*DocumentRenditionRequest)(nil),       // 29: media.v1.DocumentRenditionRequest
+	(*DocumentRendition)(nil),              // 30: media.v1.DocumentRendition
+	(*DocumentRenderAttempt)(nil),          // 31: media.v1.DocumentRenderAttempt
+	(*ClaimDocumentRenderRequest)(nil),     // 32: media.v1.ClaimDocumentRenderRequest
+	(*ClaimDocumentRenderResponse)(nil),    // 33: media.v1.ClaimDocumentRenderResponse
+	(*DocumentRenderUploadRequest)(nil),    // 34: media.v1.DocumentRenderUploadRequest
+	(*FinishDocumentRenderRequest)(nil),    // 35: media.v1.FinishDocumentRenderRequest
+	(*FinishDocumentRenderResponse)(nil),   // 36: media.v1.FinishDocumentRenderResponse
+	nil,                                    // 37: media.v1.CreateUploadResponse.FieldsEntry
+	nil,                                    // 38: media.v1.BatchGetAssetsResponse.AssetsEntry
 }
 var file_media_v1_media_proto_depIdxs = []int32{
 	0,  // 0: media.v1.RequestSocialRenditionResponse.rendition:type_name -> media.v1.SocialRendition
 	3,  // 1: media.v1.Asset.renditions:type_name -> media.v1.Rendition
-	29, // 2: media.v1.CreateUploadResponse.fields:type_name -> media.v1.CreateUploadResponse.FieldsEntry
+	37, // 2: media.v1.CreateUploadResponse.fields:type_name -> media.v1.CreateUploadResponse.FieldsEntry
 	4,  // 3: media.v1.CompleteUploadResponse.asset:type_name -> media.v1.Asset
 	4,  // 4: media.v1.ListAssetsResponse.assets:type_name -> media.v1.Asset
 	4,  // 5: media.v1.GetAssetResponse.asset:type_name -> media.v1.Asset
-	30, // 6: media.v1.BatchGetAssetsResponse.assets:type_name -> media.v1.BatchGetAssetsResponse.AssetsEntry
+	38, // 6: media.v1.BatchGetAssetsResponse.assets:type_name -> media.v1.BatchGetAssetsResponse.AssetsEntry
 	4,  // 7: media.v1.UpdateAssetResponse.asset:type_name -> media.v1.Asset
-	4,  // 8: media.v1.BatchGetAssetsResponse.AssetsEntry.value:type_name -> media.v1.Asset
-	5,  // 9: media.v1.MediaService.CreateUpload:input_type -> media.v1.CreateUploadRequest
-	7,  // 10: media.v1.MediaService.CompleteUpload:input_type -> media.v1.CompleteUploadRequest
-	9,  // 11: media.v1.MediaService.ListAssets:input_type -> media.v1.ListAssetsRequest
-	11, // 12: media.v1.MediaService.GetAsset:input_type -> media.v1.GetAssetRequest
-	13, // 13: media.v1.MediaService.BatchGetAssets:input_type -> media.v1.BatchGetAssetsRequest
-	15, // 14: media.v1.MediaService.UpdateAsset:input_type -> media.v1.UpdateAssetRequest
-	17, // 15: media.v1.MediaService.RetryAsset:input_type -> media.v1.RetryAssetRequest
-	19, // 16: media.v1.MediaService.DeleteAsset:input_type -> media.v1.DeleteAssetRequest
-	21, // 17: media.v1.MediaService.ReserveReferences:input_type -> media.v1.ReserveReferencesRequest
-	23, // 18: media.v1.MediaService.ReferenceCandidates:input_type -> media.v1.ReferenceCandidatesRequest
-	25, // 19: media.v1.MediaService.ReconcileReference:input_type -> media.v1.ReconcileReferenceRequest
-	27, // 20: media.v1.MediaService.CreateOriginalDownload:input_type -> media.v1.CreateOriginalDownloadRequest
-	1,  // 21: media.v1.MediaService.RequestSocialRendition:input_type -> media.v1.RequestSocialRenditionRequest
-	6,  // 22: media.v1.MediaService.CreateUpload:output_type -> media.v1.CreateUploadResponse
-	8,  // 23: media.v1.MediaService.CompleteUpload:output_type -> media.v1.CompleteUploadResponse
-	10, // 24: media.v1.MediaService.ListAssets:output_type -> media.v1.ListAssetsResponse
-	12, // 25: media.v1.MediaService.GetAsset:output_type -> media.v1.GetAssetResponse
-	14, // 26: media.v1.MediaService.BatchGetAssets:output_type -> media.v1.BatchGetAssetsResponse
-	16, // 27: media.v1.MediaService.UpdateAsset:output_type -> media.v1.UpdateAssetResponse
-	18, // 28: media.v1.MediaService.RetryAsset:output_type -> media.v1.RetryAssetResponse
-	20, // 29: media.v1.MediaService.DeleteAsset:output_type -> media.v1.DeleteAssetResponse
-	22, // 30: media.v1.MediaService.ReserveReferences:output_type -> media.v1.ReserveReferencesResponse
-	24, // 31: media.v1.MediaService.ReferenceCandidates:output_type -> media.v1.ReferenceCandidatesResponse
-	26, // 32: media.v1.MediaService.ReconcileReference:output_type -> media.v1.ReconcileReferenceResponse
-	28, // 33: media.v1.MediaService.CreateOriginalDownload:output_type -> media.v1.CreateOriginalDownloadResponse
-	2,  // 34: media.v1.MediaService.RequestSocialRendition:output_type -> media.v1.RequestSocialRenditionResponse
-	22, // [22:35] is the sub-list for method output_type
-	9,  // [9:22] is the sub-list for method input_type
-	9,  // [9:9] is the sub-list for extension type_name
-	9,  // [9:9] is the sub-list for extension extendee
-	0,  // [0:9] is the sub-list for field type_name
+	31, // 8: media.v1.ClaimDocumentRenderRequest.attempt:type_name -> media.v1.DocumentRenderAttempt
+	31, // 9: media.v1.DocumentRenderUploadRequest.attempt:type_name -> media.v1.DocumentRenderAttempt
+	31, // 10: media.v1.FinishDocumentRenderRequest.attempt:type_name -> media.v1.DocumentRenderAttempt
+	4,  // 11: media.v1.BatchGetAssetsResponse.AssetsEntry.value:type_name -> media.v1.Asset
+	5,  // 12: media.v1.MediaService.CreateUpload:input_type -> media.v1.CreateUploadRequest
+	7,  // 13: media.v1.MediaService.CompleteUpload:input_type -> media.v1.CompleteUploadRequest
+	9,  // 14: media.v1.MediaService.ListAssets:input_type -> media.v1.ListAssetsRequest
+	11, // 15: media.v1.MediaService.GetAsset:input_type -> media.v1.GetAssetRequest
+	13, // 16: media.v1.MediaService.BatchGetAssets:input_type -> media.v1.BatchGetAssetsRequest
+	15, // 17: media.v1.MediaService.UpdateAsset:input_type -> media.v1.UpdateAssetRequest
+	17, // 18: media.v1.MediaService.RetryAsset:input_type -> media.v1.RetryAssetRequest
+	19, // 19: media.v1.MediaService.DeleteAsset:input_type -> media.v1.DeleteAssetRequest
+	21, // 20: media.v1.MediaService.ReserveReferences:input_type -> media.v1.ReserveReferencesRequest
+	23, // 21: media.v1.MediaService.ReferenceCandidates:input_type -> media.v1.ReferenceCandidatesRequest
+	25, // 22: media.v1.MediaService.ReconcileReference:input_type -> media.v1.ReconcileReferenceRequest
+	27, // 23: media.v1.MediaService.CreateOriginalDownload:input_type -> media.v1.CreateOriginalDownloadRequest
+	29, // 24: media.v1.MediaService.GetDocumentRendition:input_type -> media.v1.DocumentRenditionRequest
+	32, // 25: media.v1.MediaService.ClaimDocumentRender:input_type -> media.v1.ClaimDocumentRenderRequest
+	34, // 26: media.v1.MediaService.PrepareDocumentRenderUpload:input_type -> media.v1.DocumentRenderUploadRequest
+	35, // 27: media.v1.MediaService.FinishDocumentRender:input_type -> media.v1.FinishDocumentRenderRequest
+	1,  // 28: media.v1.MediaService.RequestSocialRendition:input_type -> media.v1.RequestSocialRenditionRequest
+	6,  // 29: media.v1.MediaService.CreateUpload:output_type -> media.v1.CreateUploadResponse
+	8,  // 30: media.v1.MediaService.CompleteUpload:output_type -> media.v1.CompleteUploadResponse
+	10, // 31: media.v1.MediaService.ListAssets:output_type -> media.v1.ListAssetsResponse
+	12, // 32: media.v1.MediaService.GetAsset:output_type -> media.v1.GetAssetResponse
+	14, // 33: media.v1.MediaService.BatchGetAssets:output_type -> media.v1.BatchGetAssetsResponse
+	16, // 34: media.v1.MediaService.UpdateAsset:output_type -> media.v1.UpdateAssetResponse
+	18, // 35: media.v1.MediaService.RetryAsset:output_type -> media.v1.RetryAssetResponse
+	20, // 36: media.v1.MediaService.DeleteAsset:output_type -> media.v1.DeleteAssetResponse
+	22, // 37: media.v1.MediaService.ReserveReferences:output_type -> media.v1.ReserveReferencesResponse
+	24, // 38: media.v1.MediaService.ReferenceCandidates:output_type -> media.v1.ReferenceCandidatesResponse
+	26, // 39: media.v1.MediaService.ReconcileReference:output_type -> media.v1.ReconcileReferenceResponse
+	28, // 40: media.v1.MediaService.CreateOriginalDownload:output_type -> media.v1.CreateOriginalDownloadResponse
+	30, // 41: media.v1.MediaService.GetDocumentRendition:output_type -> media.v1.DocumentRendition
+	33, // 42: media.v1.MediaService.ClaimDocumentRender:output_type -> media.v1.ClaimDocumentRenderResponse
+	6,  // 43: media.v1.MediaService.PrepareDocumentRenderUpload:output_type -> media.v1.CreateUploadResponse
+	36, // 44: media.v1.MediaService.FinishDocumentRender:output_type -> media.v1.FinishDocumentRenderResponse
+	2,  // 45: media.v1.MediaService.RequestSocialRendition:output_type -> media.v1.RequestSocialRenditionResponse
+	29, // [29:46] is the sub-list for method output_type
+	12, // [12:29] is the sub-list for method input_type
+	12, // [12:12] is the sub-list for extension type_name
+	12, // [12:12] is the sub-list for extension extendee
+	0,  // [0:12] is the sub-list for field type_name
 }
 
 func init() { file_media_v1_media_proto_init() }
@@ -2016,13 +2550,17 @@ func file_media_v1_media_proto_init() {
 	if File_media_v1_media_proto != nil {
 		return
 	}
+	file_media_v1_media_proto_msgTypes[35].OneofWrappers = []any{
+		(*FinishDocumentRenderRequest_UploadId)(nil),
+		(*FinishDocumentRenderRequest_ErrorCode)(nil),
+	}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_media_v1_media_proto_rawDesc), len(file_media_v1_media_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   31,
+			NumMessages:   39,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
