@@ -117,6 +117,9 @@ message ListPlansRequest {
   bool apple_storefront = 8;
   string fx_preview_plan_id = 9;
   bool supports_routed_checkout = 10;
+  // Internal eligibility lookup: public visibility rules, without currency/gateway filtering.
+  // Never forwarded from public HTTP query parameters.
+  bool eligibility_only = 11;
 }
 message BillingSummaryRequest {}
 message BillingSummaryResponse {
