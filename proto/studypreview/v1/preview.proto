@@ -8,7 +8,13 @@ service DocumentPreviewService {
   rpc Finish(PreviewResult) returns (PreviewAck);
 }
 
-message PreviewJob { string job_id = 1; string attempt_id = 2; }
+message PreviewJob {
+  string job_id = 1;
+  string attempt_id = 2;
+  string document_id = 3;
+  string asset_id = 4;
+  string source_version = 5;
+}
 message PreviewSource {
   bool active = 1;
   string document_id = 2;
