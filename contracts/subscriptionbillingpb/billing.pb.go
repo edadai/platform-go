@@ -33,8 +33,11 @@ type ListPlansRequest struct {
 	AppleStorefront        bool                   `protobuf:"varint,8,opt,name=apple_storefront,json=appleStorefront,proto3" json:"apple_storefront,omitempty"`
 	FxPreviewPlanId        string                 `protobuf:"bytes,9,opt,name=fx_preview_plan_id,json=fxPreviewPlanId,proto3" json:"fx_preview_plan_id,omitempty"`
 	SupportsRoutedCheckout bool                   `protobuf:"varint,10,opt,name=supports_routed_checkout,json=supportsRoutedCheckout,proto3" json:"supports_routed_checkout,omitempty"`
-	unknownFields          protoimpl.UnknownFields
-	sizeCache              protoimpl.SizeCache
+	// Internal eligibility lookup: public visibility rules, without currency/gateway filtering.
+	// Never forwarded from public HTTP query parameters.
+	EligibilityOnly bool `protobuf:"varint,11,opt,name=eligibility_only,json=eligibilityOnly,proto3" json:"eligibility_only,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
 }
 
 func (x *ListPlansRequest) Reset() {
@@ -133,6 +136,13 @@ func (x *ListPlansRequest) GetFxPreviewPlanId() string {
 func (x *ListPlansRequest) GetSupportsRoutedCheckout() bool {
 	if x != nil {
 		return x.SupportsRoutedCheckout
+	}
+	return false
+}
+
+func (x *ListPlansRequest) GetEligibilityOnly() bool {
+	if x != nil {
+		return x.EligibilityOnly
 	}
 	return false
 }
@@ -11260,7 +11270,7 @@ var File_subscriptionbilling_billing_proto protoreflect.FileDescriptor
 
 const file_subscriptionbilling_billing_proto_rawDesc = "" +
 	"\n" +
-	"!subscriptionbilling/billing.proto\x12\x13subscriptionbilling\"\x91\x03\n" +
+	"!subscriptionbilling/billing.proto\x12\x13subscriptionbilling\"\xbc\x03\n" +
 	"\x10ListPlansRequest\x12\x1f\n" +
 	"\vpublic_only\x18\x01 \x01(\bR\n" +
 	"publicOnly\x12\x1f\n" +
@@ -11275,7 +11285,8 @@ const file_subscriptionbilling_billing_proto_rawDesc = "" +
 	"\x10apple_storefront\x18\b \x01(\bR\x0fappleStorefront\x12+\n" +
 	"\x12fx_preview_plan_id\x18\t \x01(\tR\x0ffxPreviewPlanId\x128\n" +
 	"\x18supports_routed_checkout\x18\n" +
-	" \x01(\bR\x16supportsRoutedCheckout\"\x17\n" +
+	" \x01(\bR\x16supportsRoutedCheckout\x12)\n" +
+	"\x10eligibility_only\x18\v \x01(\bR\x0feligibilityOnly\"\x17\n" +
 	"\x15BillingSummaryRequest\"\xd7\x03\n" +
 	"\x16BillingSummaryResponse\x12#\n" +
 	"\rproduct_count\x18\x01 \x01(\x05R\fproductCount\x120\n" +
