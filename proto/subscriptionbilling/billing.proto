@@ -73,6 +73,8 @@ service SubscriptionBillingApi {
   rpc CreateCardVerificationCheckout (CreateCardVerificationCheckoutRequest) returns (PaymentIntentResponse);
   // Deprecated: retained for old clients and always rejected.
   rpc CreateUpcomingCheckout (CreateUpcomingCheckoutRequest) returns (PaymentIntentResponse);
+  // Read a stored payment by ID without contacting its provider.
+  rpc GetPayment (EntityIdRequest) returns (PaymentResponse);
   rpc ListPayments (ListBillingDocumentsRequest) returns (ListPaymentsResponse);
   rpc RefundPayment (RefundPaymentRequest) returns (EntityResponse);
   rpc RetryPayment (RetryPaymentRequest) returns (PaymentResponse);
@@ -1066,6 +1068,7 @@ message PaymentResponse {
   bool is_first_customer_payment = 11;
   string conversion_event_id = 12;
   string customer_id = 13;
+  string invoice_type = 14;
 }
 
 message ListPaymentsResponse { repeated PaymentResponse payments = 1; }

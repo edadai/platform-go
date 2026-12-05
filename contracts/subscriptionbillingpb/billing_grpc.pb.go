@@ -77,6 +77,7 @@ const (
 	SubscriptionBillingApi_CreateInvoiceCheckout_FullMethodName               = "/subscriptionbilling.SubscriptionBillingApi/CreateInvoiceCheckout"
 	SubscriptionBillingApi_CreateCardVerificationCheckout_FullMethodName      = "/subscriptionbilling.SubscriptionBillingApi/CreateCardVerificationCheckout"
 	SubscriptionBillingApi_CreateUpcomingCheckout_FullMethodName              = "/subscriptionbilling.SubscriptionBillingApi/CreateUpcomingCheckout"
+	SubscriptionBillingApi_GetPayment_FullMethodName                          = "/subscriptionbilling.SubscriptionBillingApi/GetPayment"
 	SubscriptionBillingApi_ListPayments_FullMethodName                        = "/subscriptionbilling.SubscriptionBillingApi/ListPayments"
 	SubscriptionBillingApi_RefundPayment_FullMethodName                       = "/subscriptionbilling.SubscriptionBillingApi/RefundPayment"
 	SubscriptionBillingApi_RetryPayment_FullMethodName                        = "/subscriptionbilling.SubscriptionBillingApi/RetryPayment"
@@ -176,6 +177,8 @@ type SubscriptionBillingApiClient interface {
 	CreateCardVerificationCheckout(ctx context.Context, in *CreateCardVerificationCheckoutRequest, opts ...grpc.CallOption) (*PaymentIntentResponse, error)
 	// Deprecated: retained for old clients and always rejected.
 	CreateUpcomingCheckout(ctx context.Context, in *CreateUpcomingCheckoutRequest, opts ...grpc.CallOption) (*PaymentIntentResponse, error)
+	// Read a stored payment by ID without contacting its provider.
+	GetPayment(ctx context.Context, in *EntityIdRequest, opts ...grpc.CallOption) (*PaymentResponse, error)
 	ListPayments(ctx context.Context, in *ListBillingDocumentsRequest, opts ...grpc.CallOption) (*ListPaymentsResponse, error)
 	RefundPayment(ctx context.Context, in *RefundPaymentRequest, opts ...grpc.CallOption) (*EntityResponse, error)
 	RetryPayment(ctx context.Context, in *RetryPaymentRequest, opts ...grpc.CallOption) (*PaymentResponse, error)
@@ -795,6 +798,16 @@ func (c *subscriptionBillingApiClient) CreateUpcomingCheckout(ctx context.Contex
 	return out, nil
 }
 
+func (c *subscriptionBillingApiClient) GetPayment(ctx context.Context, in *EntityIdRequest, opts ...grpc.CallOption) (*PaymentResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(PaymentResponse)
+	err := c.cc.Invoke(ctx, SubscriptionBillingApi_GetPayment_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *subscriptionBillingApiClient) ListPayments(ctx context.Context, in *ListBillingDocumentsRequest, opts ...grpc.CallOption) (*ListPaymentsResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(ListPaymentsResponse)
@@ -1153,6 +1166,8 @@ type SubscriptionBillingApiServer interface {
 	CreateCardVerificationCheckout(context.Context, *CreateCardVerificationCheckoutRequest) (*PaymentIntentResponse, error)
 	// Deprecated: retained for old clients and always rejected.
 	CreateUpcomingCheckout(context.Context, *CreateUpcomingCheckoutRequest) (*PaymentIntentResponse, error)
+	// Read a stored payment by ID without contacting its provider.
+	GetPayment(context.Context, *EntityIdRequest) (*PaymentResponse, error)
 	ListPayments(context.Context, *ListBillingDocumentsRequest) (*ListPaymentsResponse, error)
 	RefundPayment(context.Context, *RefundPaymentRequest) (*EntityResponse, error)
 	RetryPayment(context.Context, *RetryPaymentRequest) (*PaymentResponse, error)
@@ -1365,6 +1380,9 @@ func (UnimplementedSubscriptionBillingApiServer) CreateCardVerificationCheckout(
 }
 func (UnimplementedSubscriptionBillingApiServer) CreateUpcomingCheckout(context.Context, *CreateUpcomingCheckoutRequest) (*PaymentIntentResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method CreateUpcomingCheckout not implemented")
+}
+func (UnimplementedSubscriptionBillingApiServer) GetPayment(context.Context, *EntityIdRequest) (*PaymentResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetPayment not implemented")
 }
 func (UnimplementedSubscriptionBillingApiServer) ListPayments(context.Context, *ListBillingDocumentsRequest) (*ListPaymentsResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method ListPayments not implemented")
@@ -2519,6 +2537,24 @@ func _SubscriptionBillingApi_CreateUpcomingCheckout_Handler(srv interface{}, ctx
 	return interceptor(ctx, in, info, handler)
 }
 
+func _SubscriptionBillingApi_GetPayment_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(EntityIdRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SubscriptionBillingApiServer).GetPayment(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SubscriptionBillingApi_GetPayment_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SubscriptionBillingApiServer).GetPayment(ctx, req.(*EntityIdRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _SubscriptionBillingApi_ListPayments_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(ListBillingDocumentsRequest)
 	if err := dec(in); err != nil {
@@ -3279,6 +3315,10 @@ var SubscriptionBillingApi_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "CreateUpcomingCheckout",
 			Handler:    _SubscriptionBillingApi_CreateUpcomingCheckout_Handler,
+		},
+		{
+			MethodName: "GetPayment",
+			Handler:    _SubscriptionBillingApi_GetPayment_Handler,
 		},
 		{
 			MethodName: "ListPayments",
