@@ -43,6 +43,8 @@ const (
 	InferenceService_ListConversations_FullMethodName        = "/edad.inference.v1.InferenceService/ListConversations"
 	InferenceService_GetConversation_FullMethodName          = "/edad.inference.v1.InferenceService/GetConversation"
 	InferenceService_ArchiveConversation_FullMethodName      = "/edad.inference.v1.InferenceService/ArchiveConversation"
+	InferenceService_CreateConversation_FullMethodName       = "/edad.inference.v1.InferenceService/CreateConversation"
+	InferenceService_UpdateConversation_FullMethodName       = "/edad.inference.v1.InferenceService/UpdateConversation"
 	InferenceService_AskStudyItem_FullMethodName             = "/edad.inference.v1.InferenceService/AskStudyItem"
 	InferenceService_GetJob_FullMethodName                   = "/edad.inference.v1.InferenceService/GetJob"
 	InferenceService_WatchJob_FullMethodName                 = "/edad.inference.v1.InferenceService/WatchJob"
@@ -76,6 +78,8 @@ type InferenceServiceClient interface {
 	ListConversations(ctx context.Context, in *ListConversationsRequest, opts ...grpc.CallOption) (*ConversationList, error)
 	GetConversation(ctx context.Context, in *GetConversationRequest, opts ...grpc.CallOption) (*Conversation, error)
 	ArchiveConversation(ctx context.Context, in *GetConversationRequest, opts ...grpc.CallOption) (*Conversation, error)
+	CreateConversation(ctx context.Context, in *CreateConversationRequest, opts ...grpc.CallOption) (*Conversation, error)
+	UpdateConversation(ctx context.Context, in *UpdateConversationRequest, opts ...grpc.CallOption) (*Conversation, error)
 	AskStudyItem(ctx context.Context, in *AskStudyItemRequest, opts ...grpc.CallOption) (grpc.ServerStreamingClient[AskStudyItemEvent], error)
 	GetJob(ctx context.Context, in *GetJobRequest, opts ...grpc.CallOption) (*Job, error)
 	WatchJob(ctx context.Context, in *GetJobRequest, opts ...grpc.CallOption) (grpc.ServerStreamingClient[Job], error)
@@ -338,6 +342,26 @@ func (c *inferenceServiceClient) ArchiveConversation(ctx context.Context, in *Ge
 	return out, nil
 }
 
+func (c *inferenceServiceClient) CreateConversation(ctx context.Context, in *CreateConversationRequest, opts ...grpc.CallOption) (*Conversation, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(Conversation)
+	err := c.cc.Invoke(ctx, InferenceService_CreateConversation_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *inferenceServiceClient) UpdateConversation(ctx context.Context, in *UpdateConversationRequest, opts ...grpc.CallOption) (*Conversation, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(Conversation)
+	err := c.cc.Invoke(ctx, InferenceService_UpdateConversation_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *inferenceServiceClient) AskStudyItem(ctx context.Context, in *AskStudyItemRequest, opts ...grpc.CallOption) (grpc.ServerStreamingClient[AskStudyItemEvent], error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	stream, err := c.cc.NewStream(ctx, &InferenceService_ServiceDesc.Streams[1], InferenceService_AskStudyItem_FullMethodName, cOpts...)
@@ -414,6 +438,8 @@ type InferenceServiceServer interface {
 	ListConversations(context.Context, *ListConversationsRequest) (*ConversationList, error)
 	GetConversation(context.Context, *GetConversationRequest) (*Conversation, error)
 	ArchiveConversation(context.Context, *GetConversationRequest) (*Conversation, error)
+	CreateConversation(context.Context, *CreateConversationRequest) (*Conversation, error)
+	UpdateConversation(context.Context, *UpdateConversationRequest) (*Conversation, error)
 	AskStudyItem(*AskStudyItemRequest, grpc.ServerStreamingServer[AskStudyItemEvent]) error
 	GetJob(context.Context, *GetJobRequest) (*Job, error)
 	WatchJob(*GetJobRequest, grpc.ServerStreamingServer[Job]) error
@@ -498,6 +524,12 @@ func (UnimplementedInferenceServiceServer) GetConversation(context.Context, *Get
 }
 func (UnimplementedInferenceServiceServer) ArchiveConversation(context.Context, *GetConversationRequest) (*Conversation, error) {
 	return nil, status.Error(codes.Unimplemented, "method ArchiveConversation not implemented")
+}
+func (UnimplementedInferenceServiceServer) CreateConversation(context.Context, *CreateConversationRequest) (*Conversation, error) {
+	return nil, status.Error(codes.Unimplemented, "method CreateConversation not implemented")
+}
+func (UnimplementedInferenceServiceServer) UpdateConversation(context.Context, *UpdateConversationRequest) (*Conversation, error) {
+	return nil, status.Error(codes.Unimplemented, "method UpdateConversation not implemented")
 }
 func (UnimplementedInferenceServiceServer) AskStudyItem(*AskStudyItemRequest, grpc.ServerStreamingServer[AskStudyItemEvent]) error {
 	return status.Error(codes.Unimplemented, "method AskStudyItem not implemented")
@@ -954,6 +986,42 @@ func _InferenceService_ArchiveConversation_Handler(srv interface{}, ctx context.
 	return interceptor(ctx, in, info, handler)
 }
 
+func _InferenceService_CreateConversation_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CreateConversationRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(InferenceServiceServer).CreateConversation(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: InferenceService_CreateConversation_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(InferenceServiceServer).CreateConversation(ctx, req.(*CreateConversationRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _InferenceService_UpdateConversation_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(UpdateConversationRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(InferenceServiceServer).UpdateConversation(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: InferenceService_UpdateConversation_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(InferenceServiceServer).UpdateConversation(ctx, req.(*UpdateConversationRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _InferenceService_AskStudyItem_Handler(srv interface{}, stream grpc.ServerStream) error {
 	m := new(AskStudyItemRequest)
 	if err := stream.RecvMsg(m); err != nil {
@@ -1092,6 +1160,14 @@ var InferenceService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ArchiveConversation",
 			Handler:    _InferenceService_ArchiveConversation_Handler,
+		},
+		{
+			MethodName: "CreateConversation",
+			Handler:    _InferenceService_CreateConversation_Handler,
+		},
+		{
+			MethodName: "UpdateConversation",
+			Handler:    _InferenceService_UpdateConversation_Handler,
 		},
 		{
 			MethodName: "GetJob",
