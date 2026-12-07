@@ -2608,6 +2608,9 @@ type Conversation struct {
 	Messages      []*Message             `protobuf:"bytes,9,rep,name=messages,proto3" json:"messages,omitempty"`
 	CreatedAt     string                 `protobuf:"bytes,10,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
 	UpdatedAt     string                 `protobuf:"bytes,11,opt,name=updated_at,json=updatedAt,proto3" json:"updated_at,omitempty"`
+	StudyKitId    string                 `protobuf:"bytes,12,opt,name=study_kit_id,json=studyKitId,proto3" json:"study_kit_id,omitempty"`
+	Subject       *ConversationSubject   `protobuf:"bytes,13,opt,name=subject,proto3" json:"subject,omitempty"`
+	ContextJson   string                 `protobuf:"bytes,14,opt,name=context_json,json=contextJson,proto3" json:"context_json,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -2719,6 +2722,207 @@ func (x *Conversation) GetUpdatedAt() string {
 	return ""
 }
 
+func (x *Conversation) GetStudyKitId() string {
+	if x != nil {
+		return x.StudyKitId
+	}
+	return ""
+}
+
+func (x *Conversation) GetSubject() *ConversationSubject {
+	if x != nil {
+		return x.Subject
+	}
+	return nil
+}
+
+func (x *Conversation) GetContextJson() string {
+	if x != nil {
+		return x.ContextJson
+	}
+	return ""
+}
+
+type ConversationSubject struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Type          string                 `protobuf:"bytes,1,opt,name=type,proto3" json:"type,omitempty"`
+	Id            string                 `protobuf:"bytes,2,opt,name=id,proto3" json:"id,omitempty"`
+	Key           string                 `protobuf:"bytes,3,opt,name=key,proto3" json:"key,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ConversationSubject) Reset() {
+	*x = ConversationSubject{}
+	mi := &file_inference_v1_inference_proto_msgTypes[34]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ConversationSubject) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ConversationSubject) ProtoMessage() {}
+
+func (x *ConversationSubject) ProtoReflect() protoreflect.Message {
+	mi := &file_inference_v1_inference_proto_msgTypes[34]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ConversationSubject.ProtoReflect.Descriptor instead.
+func (*ConversationSubject) Descriptor() ([]byte, []int) {
+	return file_inference_v1_inference_proto_rawDescGZIP(), []int{34}
+}
+
+func (x *ConversationSubject) GetType() string {
+	if x != nil {
+		return x.Type
+	}
+	return ""
+}
+
+func (x *ConversationSubject) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *ConversationSubject) GetKey() string {
+	if x != nil {
+		return x.Key
+	}
+	return ""
+}
+
+type ListConversationsRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	UserId        string                 `protobuf:"bytes,1,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
+	SubjectType   string                 `protobuf:"bytes,2,opt,name=subject_type,json=subjectType,proto3" json:"subject_type,omitempty"`
+	SubjectId     string                 `protobuf:"bytes,3,opt,name=subject_id,json=subjectId,proto3" json:"subject_id,omitempty"`
+	SubjectKey    string                 `protobuf:"bytes,4,opt,name=subject_key,json=subjectKey,proto3" json:"subject_key,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListConversationsRequest) Reset() {
+	*x = ListConversationsRequest{}
+	mi := &file_inference_v1_inference_proto_msgTypes[35]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListConversationsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListConversationsRequest) ProtoMessage() {}
+
+func (x *ListConversationsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_inference_v1_inference_proto_msgTypes[35]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListConversationsRequest.ProtoReflect.Descriptor instead.
+func (*ListConversationsRequest) Descriptor() ([]byte, []int) {
+	return file_inference_v1_inference_proto_rawDescGZIP(), []int{35}
+}
+
+func (x *ListConversationsRequest) GetUserId() string {
+	if x != nil {
+		return x.UserId
+	}
+	return ""
+}
+
+func (x *ListConversationsRequest) GetSubjectType() string {
+	if x != nil {
+		return x.SubjectType
+	}
+	return ""
+}
+
+func (x *ListConversationsRequest) GetSubjectId() string {
+	if x != nil {
+		return x.SubjectId
+	}
+	return ""
+}
+
+func (x *ListConversationsRequest) GetSubjectKey() string {
+	if x != nil {
+		return x.SubjectKey
+	}
+	return ""
+}
+
+type GetConversationRequest struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	UserId         string                 `protobuf:"bytes,1,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
+	ConversationId string                 `protobuf:"bytes,2,opt,name=conversation_id,json=conversationId,proto3" json:"conversation_id,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *GetConversationRequest) Reset() {
+	*x = GetConversationRequest{}
+	mi := &file_inference_v1_inference_proto_msgTypes[36]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetConversationRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetConversationRequest) ProtoMessage() {}
+
+func (x *GetConversationRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_inference_v1_inference_proto_msgTypes[36]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetConversationRequest.ProtoReflect.Descriptor instead.
+func (*GetConversationRequest) Descriptor() ([]byte, []int) {
+	return file_inference_v1_inference_proto_rawDescGZIP(), []int{36}
+}
+
+func (x *GetConversationRequest) GetUserId() string {
+	if x != nil {
+		return x.UserId
+	}
+	return ""
+}
+
+func (x *GetConversationRequest) GetConversationId() string {
+	if x != nil {
+		return x.ConversationId
+	}
+	return ""
+}
+
 type ConversationList struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Conversations []*Conversation        `protobuf:"bytes,1,rep,name=conversations,proto3" json:"conversations,omitempty"`
@@ -2728,7 +2932,7 @@ type ConversationList struct {
 
 func (x *ConversationList) Reset() {
 	*x = ConversationList{}
-	mi := &file_inference_v1_inference_proto_msgTypes[34]
+	mi := &file_inference_v1_inference_proto_msgTypes[37]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2740,7 +2944,7 @@ func (x *ConversationList) String() string {
 func (*ConversationList) ProtoMessage() {}
 
 func (x *ConversationList) ProtoReflect() protoreflect.Message {
-	mi := &file_inference_v1_inference_proto_msgTypes[34]
+	mi := &file_inference_v1_inference_proto_msgTypes[37]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2753,7 +2957,7 @@ func (x *ConversationList) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ConversationList.ProtoReflect.Descriptor instead.
 func (*ConversationList) Descriptor() ([]byte, []int) {
-	return file_inference_v1_inference_proto_rawDescGZIP(), []int{34}
+	return file_inference_v1_inference_proto_rawDescGZIP(), []int{37}
 }
 
 func (x *ConversationList) GetConversations() []*Conversation {
@@ -2774,7 +2978,7 @@ type CreateLessonConversationRequest struct {
 
 func (x *CreateLessonConversationRequest) Reset() {
 	*x = CreateLessonConversationRequest{}
-	mi := &file_inference_v1_inference_proto_msgTypes[35]
+	mi := &file_inference_v1_inference_proto_msgTypes[38]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2786,7 +2990,7 @@ func (x *CreateLessonConversationRequest) String() string {
 func (*CreateLessonConversationRequest) ProtoMessage() {}
 
 func (x *CreateLessonConversationRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_inference_v1_inference_proto_msgTypes[35]
+	mi := &file_inference_v1_inference_proto_msgTypes[38]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2799,7 +3003,7 @@ func (x *CreateLessonConversationRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateLessonConversationRequest.ProtoReflect.Descriptor instead.
 func (*CreateLessonConversationRequest) Descriptor() ([]byte, []int) {
-	return file_inference_v1_inference_proto_rawDescGZIP(), []int{35}
+	return file_inference_v1_inference_proto_rawDescGZIP(), []int{38}
 }
 
 func (x *CreateLessonConversationRequest) GetUserId() string {
@@ -2834,7 +3038,7 @@ type GetLessonConversationRequest struct {
 
 func (x *GetLessonConversationRequest) Reset() {
 	*x = GetLessonConversationRequest{}
-	mi := &file_inference_v1_inference_proto_msgTypes[36]
+	mi := &file_inference_v1_inference_proto_msgTypes[39]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2846,7 +3050,7 @@ func (x *GetLessonConversationRequest) String() string {
 func (*GetLessonConversationRequest) ProtoMessage() {}
 
 func (x *GetLessonConversationRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_inference_v1_inference_proto_msgTypes[36]
+	mi := &file_inference_v1_inference_proto_msgTypes[39]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2859,7 +3063,7 @@ func (x *GetLessonConversationRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetLessonConversationRequest.ProtoReflect.Descriptor instead.
 func (*GetLessonConversationRequest) Descriptor() ([]byte, []int) {
-	return file_inference_v1_inference_proto_rawDescGZIP(), []int{36}
+	return file_inference_v1_inference_proto_rawDescGZIP(), []int{39}
 }
 
 func (x *GetLessonConversationRequest) GetUserId() string {
@@ -2896,7 +3100,7 @@ type UpdateLessonConversationRequest struct {
 
 func (x *UpdateLessonConversationRequest) Reset() {
 	*x = UpdateLessonConversationRequest{}
-	mi := &file_inference_v1_inference_proto_msgTypes[37]
+	mi := &file_inference_v1_inference_proto_msgTypes[40]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2908,7 +3112,7 @@ func (x *UpdateLessonConversationRequest) String() string {
 func (*UpdateLessonConversationRequest) ProtoMessage() {}
 
 func (x *UpdateLessonConversationRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_inference_v1_inference_proto_msgTypes[37]
+	mi := &file_inference_v1_inference_proto_msgTypes[40]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2921,7 +3125,7 @@ func (x *UpdateLessonConversationRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateLessonConversationRequest.ProtoReflect.Descriptor instead.
 func (*UpdateLessonConversationRequest) Descriptor() ([]byte, []int) {
-	return file_inference_v1_inference_proto_rawDescGZIP(), []int{37}
+	return file_inference_v1_inference_proto_rawDescGZIP(), []int{40}
 }
 
 func (x *UpdateLessonConversationRequest) GetUserId() string {
@@ -2971,7 +3175,7 @@ type GradeCheckRequest struct {
 
 func (x *GradeCheckRequest) Reset() {
 	*x = GradeCheckRequest{}
-	mi := &file_inference_v1_inference_proto_msgTypes[38]
+	mi := &file_inference_v1_inference_proto_msgTypes[41]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2983,7 +3187,7 @@ func (x *GradeCheckRequest) String() string {
 func (*GradeCheckRequest) ProtoMessage() {}
 
 func (x *GradeCheckRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_inference_v1_inference_proto_msgTypes[38]
+	mi := &file_inference_v1_inference_proto_msgTypes[41]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2996,7 +3200,7 @@ func (x *GradeCheckRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GradeCheckRequest.ProtoReflect.Descriptor instead.
 func (*GradeCheckRequest) Descriptor() ([]byte, []int) {
-	return file_inference_v1_inference_proto_rawDescGZIP(), []int{38}
+	return file_inference_v1_inference_proto_rawDescGZIP(), []int{41}
 }
 
 func (x *GradeCheckRequest) GetUserId() string {
@@ -3041,7 +3245,7 @@ type GradeCheckResponse struct {
 
 func (x *GradeCheckResponse) Reset() {
 	*x = GradeCheckResponse{}
-	mi := &file_inference_v1_inference_proto_msgTypes[39]
+	mi := &file_inference_v1_inference_proto_msgTypes[42]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3053,7 +3257,7 @@ func (x *GradeCheckResponse) String() string {
 func (*GradeCheckResponse) ProtoMessage() {}
 
 func (x *GradeCheckResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_inference_v1_inference_proto_msgTypes[39]
+	mi := &file_inference_v1_inference_proto_msgTypes[42]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3066,7 +3270,7 @@ func (x *GradeCheckResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GradeCheckResponse.ProtoReflect.Descriptor instead.
 func (*GradeCheckResponse) Descriptor() ([]byte, []int) {
-	return file_inference_v1_inference_proto_rawDescGZIP(), []int{39}
+	return file_inference_v1_inference_proto_rawDescGZIP(), []int{42}
 }
 
 func (x *GradeCheckResponse) GetCorrect() bool {
@@ -3125,7 +3329,7 @@ type SubmitTurnRequest struct {
 
 func (x *SubmitTurnRequest) Reset() {
 	*x = SubmitTurnRequest{}
-	mi := &file_inference_v1_inference_proto_msgTypes[40]
+	mi := &file_inference_v1_inference_proto_msgTypes[43]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3137,7 +3341,7 @@ func (x *SubmitTurnRequest) String() string {
 func (*SubmitTurnRequest) ProtoMessage() {}
 
 func (x *SubmitTurnRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_inference_v1_inference_proto_msgTypes[40]
+	mi := &file_inference_v1_inference_proto_msgTypes[43]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3150,7 +3354,7 @@ func (x *SubmitTurnRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SubmitTurnRequest.ProtoReflect.Descriptor instead.
 func (*SubmitTurnRequest) Descriptor() ([]byte, []int) {
-	return file_inference_v1_inference_proto_rawDescGZIP(), []int{40}
+	return file_inference_v1_inference_proto_rawDescGZIP(), []int{43}
 }
 
 func (x *SubmitTurnRequest) GetUserId() string {
@@ -3206,7 +3410,7 @@ type TurnEvent struct {
 
 func (x *TurnEvent) Reset() {
 	*x = TurnEvent{}
-	mi := &file_inference_v1_inference_proto_msgTypes[41]
+	mi := &file_inference_v1_inference_proto_msgTypes[44]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3218,7 +3422,7 @@ func (x *TurnEvent) String() string {
 func (*TurnEvent) ProtoMessage() {}
 
 func (x *TurnEvent) ProtoReflect() protoreflect.Message {
-	mi := &file_inference_v1_inference_proto_msgTypes[41]
+	mi := &file_inference_v1_inference_proto_msgTypes[44]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3231,7 +3435,7 @@ func (x *TurnEvent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TurnEvent.ProtoReflect.Descriptor instead.
 func (*TurnEvent) Descriptor() ([]byte, []int) {
-	return file_inference_v1_inference_proto_rawDescGZIP(), []int{41}
+	return file_inference_v1_inference_proto_rawDescGZIP(), []int{44}
 }
 
 func (x *TurnEvent) GetToken() string {
@@ -3256,20 +3460,18 @@ func (x *TurnEvent) GetCheck() *Question {
 }
 
 type AskStudyItemRequest struct {
-	state      protoimpl.MessageState `protogen:"open.v1"`
-	UserId     string                 `protobuf:"bytes,1,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
-	StudyKitId string                 `protobuf:"bytes,2,opt,name=study_kit_id,json=studyKitId,proto3" json:"study_kit_id,omitempty"`
-	// "hint" | "explain" | "ask".
-	Intent string `protobuf:"bytes,3,opt,name=intent,proto3" json:"intent,omitempty"`
-	// The learner's own question; required when intent is "ask".
-	Question string           `protobuf:"bytes,4,opt,name=question,proto3" json:"question,omitempty"`
-	History  []*StudyItemTurn `protobuf:"bytes,5,rep,name=history,proto3" json:"history,omitempty"`
-	// Sources to ground the reply in; empty means the whole kit.
-	SourceVersionIds []string `protobuf:"bytes,6,rep,name=source_version_ids,json=sourceVersionIds,proto3" json:"source_version_ids,omitempty"`
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	UserId           string                 `protobuf:"bytes,1,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
+	StudyKitId       string                 `protobuf:"bytes,2,opt,name=study_kit_id,json=studyKitId,proto3" json:"study_kit_id,omitempty"`
+	Intent           string                 `protobuf:"bytes,3,opt,name=intent,proto3" json:"intent,omitempty"`
+	Question         string                 `protobuf:"bytes,4,opt,name=question,proto3" json:"question,omitempty"`
+	SourceVersionIds []string               `protobuf:"bytes,6,rep,name=source_version_ids,json=sourceVersionIds,proto3" json:"source_version_ids,omitempty"`
+	Subject          *ConversationSubject   `protobuf:"bytes,7,opt,name=subject,proto3" json:"subject,omitempty"`
 	// Types that are valid to be assigned to Item:
 	//
 	//	*AskStudyItemRequest_QuizQuestion
 	//	*AskStudyItemRequest_Flashcard
+	//	*AskStudyItemRequest_ManualExcerpt
 	Item          isAskStudyItemRequest_Item `protobuf_oneof:"item"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -3277,7 +3479,7 @@ type AskStudyItemRequest struct {
 
 func (x *AskStudyItemRequest) Reset() {
 	*x = AskStudyItemRequest{}
-	mi := &file_inference_v1_inference_proto_msgTypes[42]
+	mi := &file_inference_v1_inference_proto_msgTypes[45]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3289,7 +3491,7 @@ func (x *AskStudyItemRequest) String() string {
 func (*AskStudyItemRequest) ProtoMessage() {}
 
 func (x *AskStudyItemRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_inference_v1_inference_proto_msgTypes[42]
+	mi := &file_inference_v1_inference_proto_msgTypes[45]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3302,7 +3504,7 @@ func (x *AskStudyItemRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AskStudyItemRequest.ProtoReflect.Descriptor instead.
 func (*AskStudyItemRequest) Descriptor() ([]byte, []int) {
-	return file_inference_v1_inference_proto_rawDescGZIP(), []int{42}
+	return file_inference_v1_inference_proto_rawDescGZIP(), []int{45}
 }
 
 func (x *AskStudyItemRequest) GetUserId() string {
@@ -3333,16 +3535,16 @@ func (x *AskStudyItemRequest) GetQuestion() string {
 	return ""
 }
 
-func (x *AskStudyItemRequest) GetHistory() []*StudyItemTurn {
+func (x *AskStudyItemRequest) GetSourceVersionIds() []string {
 	if x != nil {
-		return x.History
+		return x.SourceVersionIds
 	}
 	return nil
 }
 
-func (x *AskStudyItemRequest) GetSourceVersionIds() []string {
+func (x *AskStudyItemRequest) GetSubject() *ConversationSubject {
 	if x != nil {
-		return x.SourceVersionIds
+		return x.Subject
 	}
 	return nil
 }
@@ -3372,6 +3574,15 @@ func (x *AskStudyItemRequest) GetFlashcard() *FlashcardItem {
 	return nil
 }
 
+func (x *AskStudyItemRequest) GetManualExcerpt() *ManualExcerptItem {
+	if x != nil {
+		if x, ok := x.Item.(*AskStudyItemRequest_ManualExcerpt); ok {
+			return x.ManualExcerpt
+		}
+	}
+	return nil
+}
+
 type isAskStudyItemRequest_Item interface {
 	isAskStudyItemRequest_Item()
 }
@@ -3381,28 +3592,33 @@ type AskStudyItemRequest_QuizQuestion struct {
 }
 
 type AskStudyItemRequest_Flashcard struct {
-	Flashcard *FlashcardItem `protobuf:"bytes,11,opt,name=flashcard,proto3,oneof"` // Reserved for a highlighted study manual excerpt: ManualExcerptItem manual_excerpt = 12;
+	Flashcard *FlashcardItem `protobuf:"bytes,11,opt,name=flashcard,proto3,oneof"`
+}
+
+type AskStudyItemRequest_ManualExcerpt struct {
+	ManualExcerpt *ManualExcerptItem `protobuf:"bytes,12,opt,name=manual_excerpt,json=manualExcerpt,proto3,oneof"`
 }
 
 func (*AskStudyItemRequest_QuizQuestion) isAskStudyItemRequest_Item() {}
 
 func (*AskStudyItemRequest_Flashcard) isAskStudyItemRequest_Item() {}
 
+func (*AskStudyItemRequest_ManualExcerpt) isAskStudyItemRequest_Item() {}
+
 type QuizQuestionItem struct {
-	state   protoimpl.MessageState `protogen:"open.v1"`
-	Prompt  string                 `protobuf:"bytes,1,opt,name=prompt,proto3" json:"prompt,omitempty"`
-	Options []string               `protobuf:"bytes,2,rep,name=options,proto3" json:"options,omitempty"`
-	// Empty unless the caller decided the learner may see the answer.
-	CorrectAnswer string `protobuf:"bytes,3,opt,name=correct_answer,json=correctAnswer,proto3" json:"correct_answer,omitempty"`
-	Explanation   string `protobuf:"bytes,4,opt,name=explanation,proto3" json:"explanation,omitempty"`
-	LearnerAnswer string `protobuf:"bytes,5,opt,name=learner_answer,json=learnerAnswer,proto3" json:"learner_answer,omitempty"`
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Prompt        string                 `protobuf:"bytes,1,opt,name=prompt,proto3" json:"prompt,omitempty"`
+	Options       []string               `protobuf:"bytes,2,rep,name=options,proto3" json:"options,omitempty"`
+	CorrectAnswer string                 `protobuf:"bytes,3,opt,name=correct_answer,json=correctAnswer,proto3" json:"correct_answer,omitempty"`
+	Explanation   string                 `protobuf:"bytes,4,opt,name=explanation,proto3" json:"explanation,omitempty"`
+	LearnerAnswer string                 `protobuf:"bytes,5,opt,name=learner_answer,json=learnerAnswer,proto3" json:"learner_answer,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *QuizQuestionItem) Reset() {
 	*x = QuizQuestionItem{}
-	mi := &file_inference_v1_inference_proto_msgTypes[43]
+	mi := &file_inference_v1_inference_proto_msgTypes[46]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3414,7 +3630,7 @@ func (x *QuizQuestionItem) String() string {
 func (*QuizQuestionItem) ProtoMessage() {}
 
 func (x *QuizQuestionItem) ProtoReflect() protoreflect.Message {
-	mi := &file_inference_v1_inference_proto_msgTypes[43]
+	mi := &file_inference_v1_inference_proto_msgTypes[46]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3427,7 +3643,7 @@ func (x *QuizQuestionItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QuizQuestionItem.ProtoReflect.Descriptor instead.
 func (*QuizQuestionItem) Descriptor() ([]byte, []int) {
-	return file_inference_v1_inference_proto_rawDescGZIP(), []int{43}
+	return file_inference_v1_inference_proto_rawDescGZIP(), []int{46}
 }
 
 func (x *QuizQuestionItem) GetPrompt() string {
@@ -3466,17 +3682,16 @@ func (x *QuizQuestionItem) GetLearnerAnswer() string {
 }
 
 type FlashcardItem struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	Front string                 `protobuf:"bytes,1,opt,name=front,proto3" json:"front,omitempty"`
-	// Empty for a hint on a card the learner has not flipped.
-	Back          string `protobuf:"bytes,2,opt,name=back,proto3" json:"back,omitempty"`
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Front         string                 `protobuf:"bytes,1,opt,name=front,proto3" json:"front,omitempty"`
+	Back          string                 `protobuf:"bytes,2,opt,name=back,proto3" json:"back,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *FlashcardItem) Reset() {
 	*x = FlashcardItem{}
-	mi := &file_inference_v1_inference_proto_msgTypes[44]
+	mi := &file_inference_v1_inference_proto_msgTypes[47]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3488,7 +3703,7 @@ func (x *FlashcardItem) String() string {
 func (*FlashcardItem) ProtoMessage() {}
 
 func (x *FlashcardItem) ProtoReflect() protoreflect.Message {
-	mi := &file_inference_v1_inference_proto_msgTypes[44]
+	mi := &file_inference_v1_inference_proto_msgTypes[47]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3501,7 +3716,7 @@ func (x *FlashcardItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FlashcardItem.ProtoReflect.Descriptor instead.
 func (*FlashcardItem) Descriptor() ([]byte, []int) {
-	return file_inference_v1_inference_proto_rawDescGZIP(), []int{44}
+	return file_inference_v1_inference_proto_rawDescGZIP(), []int{47}
 }
 
 func (x *FlashcardItem) GetFront() string {
@@ -3518,30 +3733,31 @@ func (x *FlashcardItem) GetBack() string {
 	return ""
 }
 
-type StudyItemTurn struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// "user" | "assistant".
-	Role          string `protobuf:"bytes,1,opt,name=role,proto3" json:"role,omitempty"`
-	Content       string `protobuf:"bytes,2,opt,name=content,proto3" json:"content,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+type ManualExcerptItem struct {
+	state           protoimpl.MessageState `protogen:"open.v1"`
+	ManualTitle     string                 `protobuf:"bytes,1,opt,name=manual_title,json=manualTitle,proto3" json:"manual_title,omitempty"`
+	SectionTitle    string                 `protobuf:"bytes,2,opt,name=section_title,json=sectionTitle,proto3" json:"section_title,omitempty"`
+	SectionText     string                 `protobuf:"bytes,3,opt,name=section_text,json=sectionText,proto3" json:"section_text,omitempty"`
+	HighlightedText string                 `protobuf:"bytes,4,opt,name=highlighted_text,json=highlightedText,proto3" json:"highlighted_text,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
 }
 
-func (x *StudyItemTurn) Reset() {
-	*x = StudyItemTurn{}
-	mi := &file_inference_v1_inference_proto_msgTypes[45]
+func (x *ManualExcerptItem) Reset() {
+	*x = ManualExcerptItem{}
+	mi := &file_inference_v1_inference_proto_msgTypes[48]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *StudyItemTurn) String() string {
+func (x *ManualExcerptItem) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*StudyItemTurn) ProtoMessage() {}
+func (*ManualExcerptItem) ProtoMessage() {}
 
-func (x *StudyItemTurn) ProtoReflect() protoreflect.Message {
-	mi := &file_inference_v1_inference_proto_msgTypes[45]
+func (x *ManualExcerptItem) ProtoReflect() protoreflect.Message {
+	mi := &file_inference_v1_inference_proto_msgTypes[48]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3552,21 +3768,35 @@ func (x *StudyItemTurn) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use StudyItemTurn.ProtoReflect.Descriptor instead.
-func (*StudyItemTurn) Descriptor() ([]byte, []int) {
-	return file_inference_v1_inference_proto_rawDescGZIP(), []int{45}
+// Deprecated: Use ManualExcerptItem.ProtoReflect.Descriptor instead.
+func (*ManualExcerptItem) Descriptor() ([]byte, []int) {
+	return file_inference_v1_inference_proto_rawDescGZIP(), []int{48}
 }
 
-func (x *StudyItemTurn) GetRole() string {
+func (x *ManualExcerptItem) GetManualTitle() string {
 	if x != nil {
-		return x.Role
+		return x.ManualTitle
 	}
 	return ""
 }
 
-func (x *StudyItemTurn) GetContent() string {
+func (x *ManualExcerptItem) GetSectionTitle() string {
 	if x != nil {
-		return x.Content
+		return x.SectionTitle
+	}
+	return ""
+}
+
+func (x *ManualExcerptItem) GetSectionText() string {
+	if x != nil {
+		return x.SectionText
+	}
+	return ""
+}
+
+func (x *ManualExcerptItem) GetHighlightedText() string {
+	if x != nil {
+		return x.HighlightedText
 	}
 	return ""
 }
@@ -3584,7 +3814,7 @@ type AskStudyItemEvent struct {
 
 func (x *AskStudyItemEvent) Reset() {
 	*x = AskStudyItemEvent{}
-	mi := &file_inference_v1_inference_proto_msgTypes[46]
+	mi := &file_inference_v1_inference_proto_msgTypes[49]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3596,7 +3826,7 @@ func (x *AskStudyItemEvent) String() string {
 func (*AskStudyItemEvent) ProtoMessage() {}
 
 func (x *AskStudyItemEvent) ProtoReflect() protoreflect.Message {
-	mi := &file_inference_v1_inference_proto_msgTypes[46]
+	mi := &file_inference_v1_inference_proto_msgTypes[49]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3609,7 +3839,7 @@ func (x *AskStudyItemEvent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AskStudyItemEvent.ProtoReflect.Descriptor instead.
 func (*AskStudyItemEvent) Descriptor() ([]byte, []int) {
-	return file_inference_v1_inference_proto_rawDescGZIP(), []int{46}
+	return file_inference_v1_inference_proto_rawDescGZIP(), []int{49}
 }
 
 func (x *AskStudyItemEvent) GetEvent() isAskStudyItemEvent_Event {
@@ -3657,13 +3887,16 @@ type AskStudyItemDone struct {
 	state                protoimpl.MessageState `protogen:"open.v1"`
 	CitationIds          []string               `protobuf:"bytes,1,rep,name=citation_ids,json=citationIds,proto3" json:"citation_ids,omitempty"`
 	RetrievalUnavailable bool                   `protobuf:"varint,2,opt,name=retrieval_unavailable,json=retrievalUnavailable,proto3" json:"retrieval_unavailable,omitempty"`
+	ConversationId       string                 `protobuf:"bytes,3,opt,name=conversation_id,json=conversationId,proto3" json:"conversation_id,omitempty"`
+	UserMessage          *Message               `protobuf:"bytes,4,opt,name=user_message,json=userMessage,proto3" json:"user_message,omitempty"`
+	AssistantMessage     *Message               `protobuf:"bytes,5,opt,name=assistant_message,json=assistantMessage,proto3" json:"assistant_message,omitempty"`
 	unknownFields        protoimpl.UnknownFields
 	sizeCache            protoimpl.SizeCache
 }
 
 func (x *AskStudyItemDone) Reset() {
 	*x = AskStudyItemDone{}
-	mi := &file_inference_v1_inference_proto_msgTypes[47]
+	mi := &file_inference_v1_inference_proto_msgTypes[50]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3675,7 +3908,7 @@ func (x *AskStudyItemDone) String() string {
 func (*AskStudyItemDone) ProtoMessage() {}
 
 func (x *AskStudyItemDone) ProtoReflect() protoreflect.Message {
-	mi := &file_inference_v1_inference_proto_msgTypes[47]
+	mi := &file_inference_v1_inference_proto_msgTypes[50]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3688,7 +3921,7 @@ func (x *AskStudyItemDone) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AskStudyItemDone.ProtoReflect.Descriptor instead.
 func (*AskStudyItemDone) Descriptor() ([]byte, []int) {
-	return file_inference_v1_inference_proto_rawDescGZIP(), []int{47}
+	return file_inference_v1_inference_proto_rawDescGZIP(), []int{50}
 }
 
 func (x *AskStudyItemDone) GetCitationIds() []string {
@@ -3703,6 +3936,27 @@ func (x *AskStudyItemDone) GetRetrievalUnavailable() bool {
 		return x.RetrievalUnavailable
 	}
 	return false
+}
+
+func (x *AskStudyItemDone) GetConversationId() string {
+	if x != nil {
+		return x.ConversationId
+	}
+	return ""
+}
+
+func (x *AskStudyItemDone) GetUserMessage() *Message {
+	if x != nil {
+		return x.UserMessage
+	}
+	return nil
+}
+
+func (x *AskStudyItemDone) GetAssistantMessage() *Message {
+	if x != nil {
+		return x.AssistantMessage
+	}
+	return nil
 }
 
 var File_inference_v1_inference_proto protoreflect.FileDescriptor
@@ -3963,7 +4217,7 @@ const file_inference_v1_inference_proto_rawDesc = "" +
 	"\x1dSubmitLessonAssessmentRequest\x12\x17\n" +
 	"\auser_id\x18\x01 \x01(\tR\x06userId\x12#\n" +
 	"\rassessment_id\x18\x02 \x01(\tR\fassessmentId\x12C\n" +
-	"\aanswers\x18\x03 \x03(\v2).edad.inference.v1.LessonAssessmentAnswerR\aanswers\"\xd4\x02\n" +
+	"\aanswers\x18\x03 \x03(\v2).edad.inference.v1.LessonAssessmentAnswerR\aanswers\"\xdb\x03\n" +
 	"\fConversation\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x17\n" +
 	"\auser_id\x18\x02 \x01(\tR\x06userId\x12\x1b\n" +
@@ -3979,7 +4233,25 @@ const file_inference_v1_inference_proto_rawDesc = "" +
 	"created_at\x18\n" +
 	" \x01(\tR\tcreatedAt\x12\x1d\n" +
 	"\n" +
-	"updated_at\x18\v \x01(\tR\tupdatedAt\"Y\n" +
+	"updated_at\x18\v \x01(\tR\tupdatedAt\x12 \n" +
+	"\fstudy_kit_id\x18\f \x01(\tR\n" +
+	"studyKitId\x12@\n" +
+	"\asubject\x18\r \x01(\v2&.edad.inference.v1.ConversationSubjectR\asubject\x12!\n" +
+	"\fcontext_json\x18\x0e \x01(\tR\vcontextJson\"K\n" +
+	"\x13ConversationSubject\x12\x12\n" +
+	"\x04type\x18\x01 \x01(\tR\x04type\x12\x0e\n" +
+	"\x02id\x18\x02 \x01(\tR\x02id\x12\x10\n" +
+	"\x03key\x18\x03 \x01(\tR\x03key\"\x96\x01\n" +
+	"\x18ListConversationsRequest\x12\x17\n" +
+	"\auser_id\x18\x01 \x01(\tR\x06userId\x12!\n" +
+	"\fsubject_type\x18\x02 \x01(\tR\vsubjectType\x12\x1d\n" +
+	"\n" +
+	"subject_id\x18\x03 \x01(\tR\tsubjectId\x12\x1f\n" +
+	"\vsubject_key\x18\x04 \x01(\tR\n" +
+	"subjectKey\"Z\n" +
+	"\x16GetConversationRequest\x12\x17\n" +
+	"\auser_id\x18\x01 \x01(\tR\x06userId\x12'\n" +
+	"\x0fconversation_id\x18\x02 \x01(\tR\x0econversationId\"Y\n" +
 	"\x10ConversationList\x12E\n" +
 	"\rconversations\x18\x01 \x03(\v2\x1f.edad.inference.v1.ConversationR\rconversations\"m\n" +
 	"\x1fCreateLessonConversationRequest\x12\x17\n" +
@@ -4020,19 +4292,20 @@ const file_inference_v1_inference_proto_rawDesc = "" +
 	"\tTurnEvent\x12\x14\n" +
 	"\x05token\x18\x01 \x01(\tR\x05token\x124\n" +
 	"\amessage\x18\x02 \x01(\v2\x1a.edad.inference.v1.MessageR\amessage\x121\n" +
-	"\x05check\x18\x03 \x01(\v2\x1b.edad.inference.v1.QuestionR\x05check\"\x84\x03\n" +
+	"\x05check\x18\x03 \x01(\v2\x1b.edad.inference.v1.QuestionR\x05check\"\xe8\x03\n" +
 	"\x13AskStudyItemRequest\x12\x17\n" +
 	"\auser_id\x18\x01 \x01(\tR\x06userId\x12 \n" +
 	"\fstudy_kit_id\x18\x02 \x01(\tR\n" +
 	"studyKitId\x12\x16\n" +
 	"\x06intent\x18\x03 \x01(\tR\x06intent\x12\x1a\n" +
-	"\bquestion\x18\x04 \x01(\tR\bquestion\x12:\n" +
-	"\ahistory\x18\x05 \x03(\v2 .edad.inference.v1.StudyItemTurnR\ahistory\x12,\n" +
-	"\x12source_version_ids\x18\x06 \x03(\tR\x10sourceVersionIds\x12J\n" +
+	"\bquestion\x18\x04 \x01(\tR\bquestion\x12,\n" +
+	"\x12source_version_ids\x18\x06 \x03(\tR\x10sourceVersionIds\x12@\n" +
+	"\asubject\x18\a \x01(\v2&.edad.inference.v1.ConversationSubjectR\asubject\x12J\n" +
 	"\rquiz_question\x18\n" +
 	" \x01(\v2#.edad.inference.v1.QuizQuestionItemH\x00R\fquizQuestion\x12@\n" +
-	"\tflashcard\x18\v \x01(\v2 .edad.inference.v1.FlashcardItemH\x00R\tflashcardB\x06\n" +
-	"\x04item\"\xb4\x01\n" +
+	"\tflashcard\x18\v \x01(\v2 .edad.inference.v1.FlashcardItemH\x00R\tflashcard\x12M\n" +
+	"\x0emanual_excerpt\x18\f \x01(\v2$.edad.inference.v1.ManualExcerptItemH\x00R\rmanualExcerptB\x06\n" +
+	"\x04itemJ\x04\b\x05\x10\x06R\ahistory\"\xb4\x01\n" +
 	"\x10QuizQuestionItem\x12\x16\n" +
 	"\x06prompt\x18\x01 \x01(\tR\x06prompt\x12\x18\n" +
 	"\aoptions\x18\x02 \x03(\tR\aoptions\x12%\n" +
@@ -4041,17 +4314,22 @@ const file_inference_v1_inference_proto_rawDesc = "" +
 	"\x0elearner_answer\x18\x05 \x01(\tR\rlearnerAnswer\"9\n" +
 	"\rFlashcardItem\x12\x14\n" +
 	"\x05front\x18\x01 \x01(\tR\x05front\x12\x12\n" +
-	"\x04back\x18\x02 \x01(\tR\x04back\"=\n" +
-	"\rStudyItemTurn\x12\x12\n" +
-	"\x04role\x18\x01 \x01(\tR\x04role\x12\x18\n" +
-	"\acontent\x18\x02 \x01(\tR\acontent\"o\n" +
+	"\x04back\x18\x02 \x01(\tR\x04back\"\xa9\x01\n" +
+	"\x11ManualExcerptItem\x12!\n" +
+	"\fmanual_title\x18\x01 \x01(\tR\vmanualTitle\x12#\n" +
+	"\rsection_title\x18\x02 \x01(\tR\fsectionTitle\x12!\n" +
+	"\fsection_text\x18\x03 \x01(\tR\vsectionText\x12)\n" +
+	"\x10highlighted_text\x18\x04 \x01(\tR\x0fhighlightedText\"o\n" +
 	"\x11AskStudyItemEvent\x12\x16\n" +
 	"\x05token\x18\x01 \x01(\tH\x00R\x05token\x129\n" +
 	"\x04done\x18\x02 \x01(\v2#.edad.inference.v1.AskStudyItemDoneH\x00R\x04doneB\a\n" +
-	"\x05event\"j\n" +
+	"\x05event\"\x9b\x02\n" +
 	"\x10AskStudyItemDone\x12!\n" +
 	"\fcitation_ids\x18\x01 \x03(\tR\vcitationIds\x123\n" +
-	"\x15retrieval_unavailable\x18\x02 \x01(\bR\x14retrievalUnavailable2\xa2\x11\n" +
+	"\x15retrieval_unavailable\x18\x02 \x01(\bR\x14retrievalUnavailable\x12'\n" +
+	"\x0fconversation_id\x18\x03 \x01(\tR\x0econversationId\x12=\n" +
+	"\fuser_message\x18\x04 \x01(\v2\x1a.edad.inference.v1.MessageR\vuserMessage\x12G\n" +
+	"\x11assistant_message\x18\x05 \x01(\v2\x1a.edad.inference.v1.MessageR\x10assistantMessage2\xcb\x13\n" +
 	"\x10InferenceService\x12T\n" +
 	"\rCreateProgram\x12'.edad.inference.v1.CreateProgramRequest\x1a\x1a.edad.inference.v1.Program\x12R\n" +
 	"\n" +
@@ -4076,7 +4354,10 @@ const file_inference_v1_inference_proto_rawDesc = "" +
 	"\x15GetLessonConversation\x12/.edad.inference.v1.GetLessonConversationRequest\x1a\x1f.edad.inference.v1.Conversation\x12o\n" +
 	"\x18UpdateLessonConversation\x122.edad.inference.v1.UpdateLessonConversationRequest\x1a\x1f.edad.inference.v1.Conversation\x12R\n" +
 	"\n" +
-	"SubmitTurn\x12$.edad.inference.v1.SubmitTurnRequest\x1a\x1c.edad.inference.v1.TurnEvent0\x01\x12^\n" +
+	"SubmitTurn\x12$.edad.inference.v1.SubmitTurnRequest\x1a\x1c.edad.inference.v1.TurnEvent0\x01\x12e\n" +
+	"\x11ListConversations\x12+.edad.inference.v1.ListConversationsRequest\x1a#.edad.inference.v1.ConversationList\x12]\n" +
+	"\x0fGetConversation\x12).edad.inference.v1.GetConversationRequest\x1a\x1f.edad.inference.v1.Conversation\x12a\n" +
+	"\x13ArchiveConversation\x12).edad.inference.v1.GetConversationRequest\x1a\x1f.edad.inference.v1.Conversation\x12^\n" +
 	"\fAskStudyItem\x12&.edad.inference.v1.AskStudyItemRequest\x1a$.edad.inference.v1.AskStudyItemEvent0\x01\x12B\n" +
 	"\x06GetJob\x12 .edad.inference.v1.GetJobRequest\x1a\x16.edad.inference.v1.Job\x12F\n" +
 	"\bWatchJob\x12 .edad.inference.v1.GetJobRequest\x1a\x16.edad.inference.v1.Job0\x01BAZ?github.com/edadai/platform-go/contracts/inferencev1;inferencev1b\x06proto3"
@@ -4093,7 +4374,7 @@ func file_inference_v1_inference_proto_rawDescGZIP() []byte {
 	return file_inference_v1_inference_proto_rawDescData
 }
 
-var file_inference_v1_inference_proto_msgTypes = make([]protoimpl.MessageInfo, 48)
+var file_inference_v1_inference_proto_msgTypes = make([]protoimpl.MessageInfo, 51)
 var file_inference_v1_inference_proto_goTypes = []any{
 	(*DocumentRef)(nil),                     // 0: edad.inference.v1.DocumentRef
 	(*CreateProgramRequest)(nil),            // 1: edad.inference.v1.CreateProgramRequest
@@ -4129,20 +4410,23 @@ var file_inference_v1_inference_proto_goTypes = []any{
 	(*LessonAssessmentAnswer)(nil),          // 31: edad.inference.v1.LessonAssessmentAnswer
 	(*SubmitLessonAssessmentRequest)(nil),   // 32: edad.inference.v1.SubmitLessonAssessmentRequest
 	(*Conversation)(nil),                    // 33: edad.inference.v1.Conversation
-	(*ConversationList)(nil),                // 34: edad.inference.v1.ConversationList
-	(*CreateLessonConversationRequest)(nil), // 35: edad.inference.v1.CreateLessonConversationRequest
-	(*GetLessonConversationRequest)(nil),    // 36: edad.inference.v1.GetLessonConversationRequest
-	(*UpdateLessonConversationRequest)(nil), // 37: edad.inference.v1.UpdateLessonConversationRequest
-	(*GradeCheckRequest)(nil),               // 38: edad.inference.v1.GradeCheckRequest
-	(*GradeCheckResponse)(nil),              // 39: edad.inference.v1.GradeCheckResponse
-	(*SubmitTurnRequest)(nil),               // 40: edad.inference.v1.SubmitTurnRequest
-	(*TurnEvent)(nil),                       // 41: edad.inference.v1.TurnEvent
-	(*AskStudyItemRequest)(nil),             // 42: edad.inference.v1.AskStudyItemRequest
-	(*QuizQuestionItem)(nil),                // 43: edad.inference.v1.QuizQuestionItem
-	(*FlashcardItem)(nil),                   // 44: edad.inference.v1.FlashcardItem
-	(*StudyItemTurn)(nil),                   // 45: edad.inference.v1.StudyItemTurn
-	(*AskStudyItemEvent)(nil),               // 46: edad.inference.v1.AskStudyItemEvent
-	(*AskStudyItemDone)(nil),                // 47: edad.inference.v1.AskStudyItemDone
+	(*ConversationSubject)(nil),             // 34: edad.inference.v1.ConversationSubject
+	(*ListConversationsRequest)(nil),        // 35: edad.inference.v1.ListConversationsRequest
+	(*GetConversationRequest)(nil),          // 36: edad.inference.v1.GetConversationRequest
+	(*ConversationList)(nil),                // 37: edad.inference.v1.ConversationList
+	(*CreateLessonConversationRequest)(nil), // 38: edad.inference.v1.CreateLessonConversationRequest
+	(*GetLessonConversationRequest)(nil),    // 39: edad.inference.v1.GetLessonConversationRequest
+	(*UpdateLessonConversationRequest)(nil), // 40: edad.inference.v1.UpdateLessonConversationRequest
+	(*GradeCheckRequest)(nil),               // 41: edad.inference.v1.GradeCheckRequest
+	(*GradeCheckResponse)(nil),              // 42: edad.inference.v1.GradeCheckResponse
+	(*SubmitTurnRequest)(nil),               // 43: edad.inference.v1.SubmitTurnRequest
+	(*TurnEvent)(nil),                       // 44: edad.inference.v1.TurnEvent
+	(*AskStudyItemRequest)(nil),             // 45: edad.inference.v1.AskStudyItemRequest
+	(*QuizQuestionItem)(nil),                // 46: edad.inference.v1.QuizQuestionItem
+	(*FlashcardItem)(nil),                   // 47: edad.inference.v1.FlashcardItem
+	(*ManualExcerptItem)(nil),               // 48: edad.inference.v1.ManualExcerptItem
+	(*AskStudyItemEvent)(nil),               // 49: edad.inference.v1.AskStudyItemEvent
+	(*AskStudyItemDone)(nil),                // 50: edad.inference.v1.AskStudyItemDone
 }
 var file_inference_v1_inference_proto_depIdxs = []int32{
 	0,  // 0: edad.inference.v1.CreateProgramRequest.documents:type_name -> edad.inference.v1.DocumentRef
@@ -4167,66 +4451,76 @@ var file_inference_v1_inference_proto_depIdxs = []int32{
 	27, // 19: edad.inference.v1.LessonAssessment.review_plan:type_name -> edad.inference.v1.AssessmentReviewItem
 	31, // 20: edad.inference.v1.SubmitLessonAssessmentRequest.answers:type_name -> edad.inference.v1.LessonAssessmentAnswer
 	25, // 21: edad.inference.v1.Conversation.messages:type_name -> edad.inference.v1.Message
-	33, // 22: edad.inference.v1.ConversationList.conversations:type_name -> edad.inference.v1.Conversation
-	25, // 23: edad.inference.v1.TurnEvent.message:type_name -> edad.inference.v1.Message
-	17, // 24: edad.inference.v1.TurnEvent.check:type_name -> edad.inference.v1.Question
-	45, // 25: edad.inference.v1.AskStudyItemRequest.history:type_name -> edad.inference.v1.StudyItemTurn
-	43, // 26: edad.inference.v1.AskStudyItemRequest.quiz_question:type_name -> edad.inference.v1.QuizQuestionItem
-	44, // 27: edad.inference.v1.AskStudyItemRequest.flashcard:type_name -> edad.inference.v1.FlashcardItem
-	47, // 28: edad.inference.v1.AskStudyItemEvent.done:type_name -> edad.inference.v1.AskStudyItemDone
-	1,  // 29: edad.inference.v1.InferenceService.CreateProgram:input_type -> edad.inference.v1.CreateProgramRequest
-	4,  // 30: edad.inference.v1.InferenceService.GetProgram:input_type -> edad.inference.v1.GetProgramRequest
-	6,  // 31: edad.inference.v1.InferenceService.ListPrograms:input_type -> edad.inference.v1.ListProgramsRequest
-	9,  // 32: edad.inference.v1.InferenceService.StartKnowledgeCheck:input_type -> edad.inference.v1.StartJobRequest
-	11, // 33: edad.inference.v1.InferenceService.GetKnowledgeCheck:input_type -> edad.inference.v1.GetKnowledgeCheckRequest
-	20, // 34: edad.inference.v1.InferenceService.SubmitCheckAnswer:input_type -> edad.inference.v1.SubmitCheckAnswerRequest
-	9,  // 35: edad.inference.v1.InferenceService.StartDiagnosis:input_type -> edad.inference.v1.StartJobRequest
-	9,  // 36: edad.inference.v1.InferenceService.StartPath:input_type -> edad.inference.v1.StartJobRequest
-	12, // 37: edad.inference.v1.InferenceService.GetPath:input_type -> edad.inference.v1.GetPathRequest
-	10, // 38: edad.inference.v1.InferenceService.StartLesson:input_type -> edad.inference.v1.StartLessonRequest
-	13, // 39: edad.inference.v1.InferenceService.GetLesson:input_type -> edad.inference.v1.GetLessonRequest
-	38, // 40: edad.inference.v1.InferenceService.GradeCheck:input_type -> edad.inference.v1.GradeCheckRequest
-	13, // 41: edad.inference.v1.InferenceService.CompleteLesson:input_type -> edad.inference.v1.GetLessonRequest
-	29, // 42: edad.inference.v1.InferenceService.CreateLessonAssessment:input_type -> edad.inference.v1.CreateLessonAssessmentRequest
-	30, // 43: edad.inference.v1.InferenceService.GetLessonAssessment:input_type -> edad.inference.v1.GetLessonAssessmentRequest
-	32, // 44: edad.inference.v1.InferenceService.SubmitLessonAssessment:input_type -> edad.inference.v1.SubmitLessonAssessmentRequest
-	13, // 45: edad.inference.v1.InferenceService.ListLessonConversations:input_type -> edad.inference.v1.GetLessonRequest
-	35, // 46: edad.inference.v1.InferenceService.CreateLessonConversation:input_type -> edad.inference.v1.CreateLessonConversationRequest
-	36, // 47: edad.inference.v1.InferenceService.GetLessonConversation:input_type -> edad.inference.v1.GetLessonConversationRequest
-	37, // 48: edad.inference.v1.InferenceService.UpdateLessonConversation:input_type -> edad.inference.v1.UpdateLessonConversationRequest
-	40, // 49: edad.inference.v1.InferenceService.SubmitTurn:input_type -> edad.inference.v1.SubmitTurnRequest
-	42, // 50: edad.inference.v1.InferenceService.AskStudyItem:input_type -> edad.inference.v1.AskStudyItemRequest
-	14, // 51: edad.inference.v1.InferenceService.GetJob:input_type -> edad.inference.v1.GetJobRequest
-	14, // 52: edad.inference.v1.InferenceService.WatchJob:input_type -> edad.inference.v1.GetJobRequest
-	5,  // 53: edad.inference.v1.InferenceService.CreateProgram:output_type -> edad.inference.v1.Program
-	8,  // 54: edad.inference.v1.InferenceService.GetProgram:output_type -> edad.inference.v1.ProgramView
-	7,  // 55: edad.inference.v1.InferenceService.ListPrograms:output_type -> edad.inference.v1.ListProgramsResponse
-	15, // 56: edad.inference.v1.InferenceService.StartKnowledgeCheck:output_type -> edad.inference.v1.Job
-	19, // 57: edad.inference.v1.InferenceService.GetKnowledgeCheck:output_type -> edad.inference.v1.KnowledgeCheck
-	21, // 58: edad.inference.v1.InferenceService.SubmitCheckAnswer:output_type -> edad.inference.v1.CheckAnswerResult
-	15, // 59: edad.inference.v1.InferenceService.StartDiagnosis:output_type -> edad.inference.v1.Job
-	15, // 60: edad.inference.v1.InferenceService.StartPath:output_type -> edad.inference.v1.Job
-	23, // 61: edad.inference.v1.InferenceService.GetPath:output_type -> edad.inference.v1.Path
-	15, // 62: edad.inference.v1.InferenceService.StartLesson:output_type -> edad.inference.v1.Job
-	26, // 63: edad.inference.v1.InferenceService.GetLesson:output_type -> edad.inference.v1.Lesson
-	39, // 64: edad.inference.v1.InferenceService.GradeCheck:output_type -> edad.inference.v1.GradeCheckResponse
-	26, // 65: edad.inference.v1.InferenceService.CompleteLesson:output_type -> edad.inference.v1.Lesson
-	28, // 66: edad.inference.v1.InferenceService.CreateLessonAssessment:output_type -> edad.inference.v1.LessonAssessment
-	28, // 67: edad.inference.v1.InferenceService.GetLessonAssessment:output_type -> edad.inference.v1.LessonAssessment
-	28, // 68: edad.inference.v1.InferenceService.SubmitLessonAssessment:output_type -> edad.inference.v1.LessonAssessment
-	34, // 69: edad.inference.v1.InferenceService.ListLessonConversations:output_type -> edad.inference.v1.ConversationList
-	33, // 70: edad.inference.v1.InferenceService.CreateLessonConversation:output_type -> edad.inference.v1.Conversation
-	33, // 71: edad.inference.v1.InferenceService.GetLessonConversation:output_type -> edad.inference.v1.Conversation
-	33, // 72: edad.inference.v1.InferenceService.UpdateLessonConversation:output_type -> edad.inference.v1.Conversation
-	41, // 73: edad.inference.v1.InferenceService.SubmitTurn:output_type -> edad.inference.v1.TurnEvent
-	46, // 74: edad.inference.v1.InferenceService.AskStudyItem:output_type -> edad.inference.v1.AskStudyItemEvent
-	15, // 75: edad.inference.v1.InferenceService.GetJob:output_type -> edad.inference.v1.Job
-	15, // 76: edad.inference.v1.InferenceService.WatchJob:output_type -> edad.inference.v1.Job
-	53, // [53:77] is the sub-list for method output_type
-	29, // [29:53] is the sub-list for method input_type
-	29, // [29:29] is the sub-list for extension type_name
-	29, // [29:29] is the sub-list for extension extendee
-	0,  // [0:29] is the sub-list for field type_name
+	34, // 22: edad.inference.v1.Conversation.subject:type_name -> edad.inference.v1.ConversationSubject
+	33, // 23: edad.inference.v1.ConversationList.conversations:type_name -> edad.inference.v1.Conversation
+	25, // 24: edad.inference.v1.TurnEvent.message:type_name -> edad.inference.v1.Message
+	17, // 25: edad.inference.v1.TurnEvent.check:type_name -> edad.inference.v1.Question
+	34, // 26: edad.inference.v1.AskStudyItemRequest.subject:type_name -> edad.inference.v1.ConversationSubject
+	46, // 27: edad.inference.v1.AskStudyItemRequest.quiz_question:type_name -> edad.inference.v1.QuizQuestionItem
+	47, // 28: edad.inference.v1.AskStudyItemRequest.flashcard:type_name -> edad.inference.v1.FlashcardItem
+	48, // 29: edad.inference.v1.AskStudyItemRequest.manual_excerpt:type_name -> edad.inference.v1.ManualExcerptItem
+	50, // 30: edad.inference.v1.AskStudyItemEvent.done:type_name -> edad.inference.v1.AskStudyItemDone
+	25, // 31: edad.inference.v1.AskStudyItemDone.user_message:type_name -> edad.inference.v1.Message
+	25, // 32: edad.inference.v1.AskStudyItemDone.assistant_message:type_name -> edad.inference.v1.Message
+	1,  // 33: edad.inference.v1.InferenceService.CreateProgram:input_type -> edad.inference.v1.CreateProgramRequest
+	4,  // 34: edad.inference.v1.InferenceService.GetProgram:input_type -> edad.inference.v1.GetProgramRequest
+	6,  // 35: edad.inference.v1.InferenceService.ListPrograms:input_type -> edad.inference.v1.ListProgramsRequest
+	9,  // 36: edad.inference.v1.InferenceService.StartKnowledgeCheck:input_type -> edad.inference.v1.StartJobRequest
+	11, // 37: edad.inference.v1.InferenceService.GetKnowledgeCheck:input_type -> edad.inference.v1.GetKnowledgeCheckRequest
+	20, // 38: edad.inference.v1.InferenceService.SubmitCheckAnswer:input_type -> edad.inference.v1.SubmitCheckAnswerRequest
+	9,  // 39: edad.inference.v1.InferenceService.StartDiagnosis:input_type -> edad.inference.v1.StartJobRequest
+	9,  // 40: edad.inference.v1.InferenceService.StartPath:input_type -> edad.inference.v1.StartJobRequest
+	12, // 41: edad.inference.v1.InferenceService.GetPath:input_type -> edad.inference.v1.GetPathRequest
+	10, // 42: edad.inference.v1.InferenceService.StartLesson:input_type -> edad.inference.v1.StartLessonRequest
+	13, // 43: edad.inference.v1.InferenceService.GetLesson:input_type -> edad.inference.v1.GetLessonRequest
+	41, // 44: edad.inference.v1.InferenceService.GradeCheck:input_type -> edad.inference.v1.GradeCheckRequest
+	13, // 45: edad.inference.v1.InferenceService.CompleteLesson:input_type -> edad.inference.v1.GetLessonRequest
+	29, // 46: edad.inference.v1.InferenceService.CreateLessonAssessment:input_type -> edad.inference.v1.CreateLessonAssessmentRequest
+	30, // 47: edad.inference.v1.InferenceService.GetLessonAssessment:input_type -> edad.inference.v1.GetLessonAssessmentRequest
+	32, // 48: edad.inference.v1.InferenceService.SubmitLessonAssessment:input_type -> edad.inference.v1.SubmitLessonAssessmentRequest
+	13, // 49: edad.inference.v1.InferenceService.ListLessonConversations:input_type -> edad.inference.v1.GetLessonRequest
+	38, // 50: edad.inference.v1.InferenceService.CreateLessonConversation:input_type -> edad.inference.v1.CreateLessonConversationRequest
+	39, // 51: edad.inference.v1.InferenceService.GetLessonConversation:input_type -> edad.inference.v1.GetLessonConversationRequest
+	40, // 52: edad.inference.v1.InferenceService.UpdateLessonConversation:input_type -> edad.inference.v1.UpdateLessonConversationRequest
+	43, // 53: edad.inference.v1.InferenceService.SubmitTurn:input_type -> edad.inference.v1.SubmitTurnRequest
+	35, // 54: edad.inference.v1.InferenceService.ListConversations:input_type -> edad.inference.v1.ListConversationsRequest
+	36, // 55: edad.inference.v1.InferenceService.GetConversation:input_type -> edad.inference.v1.GetConversationRequest
+	36, // 56: edad.inference.v1.InferenceService.ArchiveConversation:input_type -> edad.inference.v1.GetConversationRequest
+	45, // 57: edad.inference.v1.InferenceService.AskStudyItem:input_type -> edad.inference.v1.AskStudyItemRequest
+	14, // 58: edad.inference.v1.InferenceService.GetJob:input_type -> edad.inference.v1.GetJobRequest
+	14, // 59: edad.inference.v1.InferenceService.WatchJob:input_type -> edad.inference.v1.GetJobRequest
+	5,  // 60: edad.inference.v1.InferenceService.CreateProgram:output_type -> edad.inference.v1.Program
+	8,  // 61: edad.inference.v1.InferenceService.GetProgram:output_type -> edad.inference.v1.ProgramView
+	7,  // 62: edad.inference.v1.InferenceService.ListPrograms:output_type -> edad.inference.v1.ListProgramsResponse
+	15, // 63: edad.inference.v1.InferenceService.StartKnowledgeCheck:output_type -> edad.inference.v1.Job
+	19, // 64: edad.inference.v1.InferenceService.GetKnowledgeCheck:output_type -> edad.inference.v1.KnowledgeCheck
+	21, // 65: edad.inference.v1.InferenceService.SubmitCheckAnswer:output_type -> edad.inference.v1.CheckAnswerResult
+	15, // 66: edad.inference.v1.InferenceService.StartDiagnosis:output_type -> edad.inference.v1.Job
+	15, // 67: edad.inference.v1.InferenceService.StartPath:output_type -> edad.inference.v1.Job
+	23, // 68: edad.inference.v1.InferenceService.GetPath:output_type -> edad.inference.v1.Path
+	15, // 69: edad.inference.v1.InferenceService.StartLesson:output_type -> edad.inference.v1.Job
+	26, // 70: edad.inference.v1.InferenceService.GetLesson:output_type -> edad.inference.v1.Lesson
+	42, // 71: edad.inference.v1.InferenceService.GradeCheck:output_type -> edad.inference.v1.GradeCheckResponse
+	26, // 72: edad.inference.v1.InferenceService.CompleteLesson:output_type -> edad.inference.v1.Lesson
+	28, // 73: edad.inference.v1.InferenceService.CreateLessonAssessment:output_type -> edad.inference.v1.LessonAssessment
+	28, // 74: edad.inference.v1.InferenceService.GetLessonAssessment:output_type -> edad.inference.v1.LessonAssessment
+	28, // 75: edad.inference.v1.InferenceService.SubmitLessonAssessment:output_type -> edad.inference.v1.LessonAssessment
+	37, // 76: edad.inference.v1.InferenceService.ListLessonConversations:output_type -> edad.inference.v1.ConversationList
+	33, // 77: edad.inference.v1.InferenceService.CreateLessonConversation:output_type -> edad.inference.v1.Conversation
+	33, // 78: edad.inference.v1.InferenceService.GetLessonConversation:output_type -> edad.inference.v1.Conversation
+	33, // 79: edad.inference.v1.InferenceService.UpdateLessonConversation:output_type -> edad.inference.v1.Conversation
+	44, // 80: edad.inference.v1.InferenceService.SubmitTurn:output_type -> edad.inference.v1.TurnEvent
+	37, // 81: edad.inference.v1.InferenceService.ListConversations:output_type -> edad.inference.v1.ConversationList
+	33, // 82: edad.inference.v1.InferenceService.GetConversation:output_type -> edad.inference.v1.Conversation
+	33, // 83: edad.inference.v1.InferenceService.ArchiveConversation:output_type -> edad.inference.v1.Conversation
+	49, // 84: edad.inference.v1.InferenceService.AskStudyItem:output_type -> edad.inference.v1.AskStudyItemEvent
+	15, // 85: edad.inference.v1.InferenceService.GetJob:output_type -> edad.inference.v1.Job
+	15, // 86: edad.inference.v1.InferenceService.WatchJob:output_type -> edad.inference.v1.Job
+	60, // [60:87] is the sub-list for method output_type
+	33, // [33:60] is the sub-list for method input_type
+	33, // [33:33] is the sub-list for extension type_name
+	33, // [33:33] is the sub-list for extension extendee
+	0,  // [0:33] is the sub-list for field type_name
 }
 
 func init() { file_inference_v1_inference_proto_init() }
@@ -4234,12 +4528,13 @@ func file_inference_v1_inference_proto_init() {
 	if File_inference_v1_inference_proto != nil {
 		return
 	}
-	file_inference_v1_inference_proto_msgTypes[37].OneofWrappers = []any{}
-	file_inference_v1_inference_proto_msgTypes[42].OneofWrappers = []any{
+	file_inference_v1_inference_proto_msgTypes[40].OneofWrappers = []any{}
+	file_inference_v1_inference_proto_msgTypes[45].OneofWrappers = []any{
 		(*AskStudyItemRequest_QuizQuestion)(nil),
 		(*AskStudyItemRequest_Flashcard)(nil),
+		(*AskStudyItemRequest_ManualExcerpt)(nil),
 	}
-	file_inference_v1_inference_proto_msgTypes[46].OneofWrappers = []any{
+	file_inference_v1_inference_proto_msgTypes[49].OneofWrappers = []any{
 		(*AskStudyItemEvent_Token)(nil),
 		(*AskStudyItemEvent_Done)(nil),
 	}
@@ -4249,7 +4544,7 @@ func file_inference_v1_inference_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_inference_v1_inference_proto_rawDesc), len(file_inference_v1_inference_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   48,
+			NumMessages:   51,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

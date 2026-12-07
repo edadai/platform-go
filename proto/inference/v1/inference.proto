@@ -30,9 +30,9 @@ service InferenceService {
   rpc GetLessonConversation(GetLessonConversationRequest) returns (Conversation);
   rpc UpdateLessonConversation(UpdateLessonConversationRequest) returns (Conversation);
   rpc SubmitTurn(SubmitTurnRequest) returns (stream TurnEvent);
-  // AskStudyItem answers a learner's hint, explain, or free-form question about
-  // one study item (a practice quiz question or a flashcard). Stateless: the
-  // caller sends recent turns in history. The api loads and redacts the item.
+  rpc ListConversations(ListConversationsRequest) returns (ConversationList);
+  rpc GetConversation(GetConversationRequest) returns (Conversation);
+  rpc ArchiveConversation(GetConversationRequest) returns (Conversation);
   rpc AskStudyItem(AskStudyItemRequest) returns (stream AskStudyItemEvent);
 
   rpc GetJob(GetJobRequest) returns (Job);
@@ -325,6 +325,27 @@ message Conversation {
   repeated Message messages = 9;
   string created_at = 10;
   string updated_at = 11;
+  string study_kit_id = 12;
+  ConversationSubject subject = 13;
+  string context_json = 14;
+}
+
+message ConversationSubject {
+  string type = 1;
+  string id = 2;
+  string key = 3;
+}
+
+message ListConversationsRequest {
+  string user_id = 1;
+  string subject_type = 2;
+  string subject_id = 3;
+  string subject_key = 4;
+}
+
+message GetConversationRequest {
+  string user_id = 1;
+  string conversation_id = 2;
 }
 
 message ConversationList {
@@ -385,24 +406,22 @@ message TurnEvent {
 message AskStudyItemRequest {
   string user_id = 1;
   string study_kit_id = 2;
-  // "hint" | "explain" | "ask".
   string intent = 3;
-  // The learner's own question; required when intent is "ask".
   string question = 4;
-  repeated StudyItemTurn history = 5;
-  // Sources to ground the reply in; empty means the whole kit.
+  reserved 5;
+  reserved "history";
   repeated string source_version_ids = 6;
+  ConversationSubject subject = 7;
   oneof item {
     QuizQuestionItem quiz_question = 10;
     FlashcardItem flashcard = 11;
-    // Reserved for a highlighted study manual excerpt: ManualExcerptItem manual_excerpt = 12;
+    ManualExcerptItem manual_excerpt = 12;
   }
 }
 
 message QuizQuestionItem {
   string prompt = 1;
   repeated string options = 2;
-  // Empty unless the caller decided the learner may see the answer.
   string correct_answer = 3;
   string explanation = 4;
   string learner_answer = 5;
@@ -410,14 +429,14 @@ message QuizQuestionItem {
 
 message FlashcardItem {
   string front = 1;
-  // Empty for a hint on a card the learner has not flipped.
   string back = 2;
 }
 
-message StudyItemTurn {
-  // "user" | "assistant".
-  string role = 1;
-  string content = 2;
+message ManualExcerptItem {
+  string manual_title = 1;
+  string section_title = 2;
+  string section_text = 3;
+  string highlighted_text = 4;
 }
 
 message AskStudyItemEvent {
@@ -430,4 +449,7 @@ message AskStudyItemEvent {
 message AskStudyItemDone {
   repeated string citation_ids = 1;
   bool retrieval_unavailable = 2;
+  string conversation_id = 3;
+  Message user_message = 4;
+  Message assistant_message = 5;
 }
