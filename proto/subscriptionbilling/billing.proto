@@ -92,6 +92,7 @@ service SubscriptionBillingApi {
   rpc ListLedgerTransactions (ListLedgerTransactionsRequest) returns (ListLedgerTransactionsResponse);
 
   rpc CreateCheckout (CreateCheckoutRequest) returns (CheckoutResponse);
+  rpc ResolveCheckoutLaunch (ResolveCheckoutLaunchRequest) returns (ResolveCheckoutLaunchResponse);
   rpc GetPaymentStatusByReference (PaymentReferenceRequest) returns (PaymentResponse);
   rpc VerifyPaymentReference (PaymentReferenceRequest) returns (PaymentResponse);
 
@@ -1153,3 +1154,16 @@ message ListAppleNotificationsRequest {
 }
 message AppleNotificationResponse { string id = 1; string notification_uuid = 2; string notification_type = 3; string subtype = 4; string processing_status = 5; string environment = 6; string bundle_id = 7; string original_transaction_id = 8; string apple_subscription_lineage_id = 9; string auto_renew_product_id = 10; bool auto_renew_enabled = 11; bool auto_renew_status_known = 12; int32 retry_count = 13; string last_processing_error = 14; string received_at_utc = 15; string processed_at_utc = 16; string last_successful_reconciliation_at_utc = 17; string next_processing_at_utc = 18; }
 message ListAppleNotificationsResponse { repeated AppleNotificationResponse notifications = 1; }
+
+message ResolveCheckoutLaunchRequest {
+  string payment_intent_id = 1;
+  string customer_id = 2;
+}
+
+message ResolveCheckoutLaunchResponse {
+  string checkout_url = 1;
+  string provider = 2;
+  string provider_reference = 3;
+  int64 expires_at_unix_seconds = 4;
+  string paystack_access_code = 5;
+}
