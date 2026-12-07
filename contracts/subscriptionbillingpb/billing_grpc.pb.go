@@ -94,6 +94,7 @@ const (
 	SubscriptionBillingApi_ListLedgerAccounts_FullMethodName                  = "/subscriptionbilling.SubscriptionBillingApi/ListLedgerAccounts"
 	SubscriptionBillingApi_ListLedgerTransactions_FullMethodName              = "/subscriptionbilling.SubscriptionBillingApi/ListLedgerTransactions"
 	SubscriptionBillingApi_CreateCheckout_FullMethodName                      = "/subscriptionbilling.SubscriptionBillingApi/CreateCheckout"
+	SubscriptionBillingApi_ResolveCheckoutLaunch_FullMethodName               = "/subscriptionbilling.SubscriptionBillingApi/ResolveCheckoutLaunch"
 	SubscriptionBillingApi_GetPaymentStatusByReference_FullMethodName         = "/subscriptionbilling.SubscriptionBillingApi/GetPaymentStatusByReference"
 	SubscriptionBillingApi_VerifyPaymentReference_FullMethodName              = "/subscriptionbilling.SubscriptionBillingApi/VerifyPaymentReference"
 	SubscriptionBillingApi_ReceivePaystackWebhook_FullMethodName              = "/subscriptionbilling.SubscriptionBillingApi/ReceivePaystackWebhook"
@@ -195,6 +196,7 @@ type SubscriptionBillingApiClient interface {
 	ListLedgerAccounts(ctx context.Context, in *ListLedgerAccountsRequest, opts ...grpc.CallOption) (*ListLedgerAccountsResponse, error)
 	ListLedgerTransactions(ctx context.Context, in *ListLedgerTransactionsRequest, opts ...grpc.CallOption) (*ListLedgerTransactionsResponse, error)
 	CreateCheckout(ctx context.Context, in *CreateCheckoutRequest, opts ...grpc.CallOption) (*CheckoutResponse, error)
+	ResolveCheckoutLaunch(ctx context.Context, in *ResolveCheckoutLaunchRequest, opts ...grpc.CallOption) (*ResolveCheckoutLaunchResponse, error)
 	GetPaymentStatusByReference(ctx context.Context, in *PaymentReferenceRequest, opts ...grpc.CallOption) (*PaymentResponse, error)
 	VerifyPaymentReference(ctx context.Context, in *PaymentReferenceRequest, opts ...grpc.CallOption) (*PaymentResponse, error)
 	ReceivePaystackWebhook(ctx context.Context, in *ReceivePaystackWebhookRequest, opts ...grpc.CallOption) (*StatusResponse, error)
@@ -968,6 +970,16 @@ func (c *subscriptionBillingApiClient) CreateCheckout(ctx context.Context, in *C
 	return out, nil
 }
 
+func (c *subscriptionBillingApiClient) ResolveCheckoutLaunch(ctx context.Context, in *ResolveCheckoutLaunchRequest, opts ...grpc.CallOption) (*ResolveCheckoutLaunchResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ResolveCheckoutLaunchResponse)
+	err := c.cc.Invoke(ctx, SubscriptionBillingApi_ResolveCheckoutLaunch_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *subscriptionBillingApiClient) GetPaymentStatusByReference(ctx context.Context, in *PaymentReferenceRequest, opts ...grpc.CallOption) (*PaymentResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(PaymentResponse)
@@ -1184,6 +1196,7 @@ type SubscriptionBillingApiServer interface {
 	ListLedgerAccounts(context.Context, *ListLedgerAccountsRequest) (*ListLedgerAccountsResponse, error)
 	ListLedgerTransactions(context.Context, *ListLedgerTransactionsRequest) (*ListLedgerTransactionsResponse, error)
 	CreateCheckout(context.Context, *CreateCheckoutRequest) (*CheckoutResponse, error)
+	ResolveCheckoutLaunch(context.Context, *ResolveCheckoutLaunchRequest) (*ResolveCheckoutLaunchResponse, error)
 	GetPaymentStatusByReference(context.Context, *PaymentReferenceRequest) (*PaymentResponse, error)
 	VerifyPaymentReference(context.Context, *PaymentReferenceRequest) (*PaymentResponse, error)
 	ReceivePaystackWebhook(context.Context, *ReceivePaystackWebhookRequest) (*StatusResponse, error)
@@ -1431,6 +1444,9 @@ func (UnimplementedSubscriptionBillingApiServer) ListLedgerTransactions(context.
 }
 func (UnimplementedSubscriptionBillingApiServer) CreateCheckout(context.Context, *CreateCheckoutRequest) (*CheckoutResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method CreateCheckout not implemented")
+}
+func (UnimplementedSubscriptionBillingApiServer) ResolveCheckoutLaunch(context.Context, *ResolveCheckoutLaunchRequest) (*ResolveCheckoutLaunchResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ResolveCheckoutLaunch not implemented")
 }
 func (UnimplementedSubscriptionBillingApiServer) GetPaymentStatusByReference(context.Context, *PaymentReferenceRequest) (*PaymentResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetPaymentStatusByReference not implemented")
@@ -2843,6 +2859,24 @@ func _SubscriptionBillingApi_CreateCheckout_Handler(srv interface{}, ctx context
 	return interceptor(ctx, in, info, handler)
 }
 
+func _SubscriptionBillingApi_ResolveCheckoutLaunch_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ResolveCheckoutLaunchRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SubscriptionBillingApiServer).ResolveCheckoutLaunch(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SubscriptionBillingApi_ResolveCheckoutLaunch_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SubscriptionBillingApiServer).ResolveCheckoutLaunch(ctx, req.(*ResolveCheckoutLaunchRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _SubscriptionBillingApi_GetPaymentStatusByReference_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(PaymentReferenceRequest)
 	if err := dec(in); err != nil {
@@ -3383,6 +3417,10 @@ var SubscriptionBillingApi_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "CreateCheckout",
 			Handler:    _SubscriptionBillingApi_CreateCheckout_Handler,
+		},
+		{
+			MethodName: "ResolveCheckoutLaunch",
+			Handler:    _SubscriptionBillingApi_ResolveCheckoutLaunch_Handler,
 		},
 		{
 			MethodName: "GetPaymentStatusByReference",
