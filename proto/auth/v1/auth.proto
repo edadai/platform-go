@@ -64,6 +64,7 @@ message RequestContext {
   string ip_address = 4;
   string user_agent = 5;
   string country_code = 6;
+  string registration_platform = 7;
 }
 
 message GenericMessageResponse {
@@ -98,6 +99,7 @@ message UserMessage {
   repeated string oauth_providers = 11;
   bool has_password = 12;
   string registration_country_code = 13;
+  optional string registration_platform = 14;
 }
 
 message SessionMessage {
@@ -239,6 +241,8 @@ message ListUsersRequest {
   bool admin_only = 8;
   repeated string ids = 9;
   repeated string exclude_ids = 10;
+  string registration_platform = 11;
+  string registration_country_code = 12;
 }
 
 message ListUsersResponse {
@@ -277,10 +281,16 @@ message GetUserStatsResponse {
   int64 verified_total = 10;
   string time_zone = 11;
   repeated UserRegistrationCountry registration_by_country = 12;
+  repeated RegistrationPlatformCount registration_by_platform = 13;
 }
 
 message UserRegistrationCountry {
   string country_code = 1;
+  int64 count = 2;
+}
+
+message RegistrationPlatformCount {
+  string registration_platform = 1;
   int64 count = 2;
 }
 
