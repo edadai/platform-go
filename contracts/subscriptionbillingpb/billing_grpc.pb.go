@@ -99,6 +99,7 @@ const (
 	SubscriptionBillingApi_VerifyPaymentReference_FullMethodName              = "/subscriptionbilling.SubscriptionBillingApi/VerifyPaymentReference"
 	SubscriptionBillingApi_ReceivePaystackWebhook_FullMethodName              = "/subscriptionbilling.SubscriptionBillingApi/ReceivePaystackWebhook"
 	SubscriptionBillingApi_ReceiveFlutterwaveWebhook_FullMethodName           = "/subscriptionbilling.SubscriptionBillingApi/ReceiveFlutterwaveWebhook"
+	SubscriptionBillingApi_ReceiveBachsWebhook_FullMethodName                 = "/subscriptionbilling.SubscriptionBillingApi/ReceiveBachsWebhook"
 	SubscriptionBillingApi_ConfigureAppleProductMapping_FullMethodName        = "/subscriptionbilling.SubscriptionBillingApi/ConfigureAppleProductMapping"
 	SubscriptionBillingApi_ListAppleProductMappings_FullMethodName            = "/subscriptionbilling.SubscriptionBillingApi/ListAppleProductMappings"
 	SubscriptionBillingApi_GetApplePurchaseContext_FullMethodName             = "/subscriptionbilling.SubscriptionBillingApi/GetApplePurchaseContext"
@@ -201,6 +202,7 @@ type SubscriptionBillingApiClient interface {
 	VerifyPaymentReference(ctx context.Context, in *PaymentReferenceRequest, opts ...grpc.CallOption) (*PaymentResponse, error)
 	ReceivePaystackWebhook(ctx context.Context, in *ReceivePaystackWebhookRequest, opts ...grpc.CallOption) (*StatusResponse, error)
 	ReceiveFlutterwaveWebhook(ctx context.Context, in *ReceiveFlutterwaveWebhookRequest, opts ...grpc.CallOption) (*StatusResponse, error)
+	ReceiveBachsWebhook(ctx context.Context, in *ReceiveBachsWebhookRequest, opts ...grpc.CallOption) (*StatusResponse, error)
 	ConfigureAppleProductMapping(ctx context.Context, in *ConfigureAppleProductMappingRequest, opts ...grpc.CallOption) (*AppleProductMappingResponse, error)
 	ListAppleProductMappings(ctx context.Context, in *ListAppleProductMappingsRequest, opts ...grpc.CallOption) (*ListAppleProductMappingsResponse, error)
 	GetApplePurchaseContext(ctx context.Context, in *ApplePurchaseContextRequest, opts ...grpc.CallOption) (*ApplePurchaseContextResponse, error)
@@ -1020,6 +1022,16 @@ func (c *subscriptionBillingApiClient) ReceiveFlutterwaveWebhook(ctx context.Con
 	return out, nil
 }
 
+func (c *subscriptionBillingApiClient) ReceiveBachsWebhook(ctx context.Context, in *ReceiveBachsWebhookRequest, opts ...grpc.CallOption) (*StatusResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(StatusResponse)
+	err := c.cc.Invoke(ctx, SubscriptionBillingApi_ReceiveBachsWebhook_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *subscriptionBillingApiClient) ConfigureAppleProductMapping(ctx context.Context, in *ConfigureAppleProductMappingRequest, opts ...grpc.CallOption) (*AppleProductMappingResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(AppleProductMappingResponse)
@@ -1201,6 +1213,7 @@ type SubscriptionBillingApiServer interface {
 	VerifyPaymentReference(context.Context, *PaymentReferenceRequest) (*PaymentResponse, error)
 	ReceivePaystackWebhook(context.Context, *ReceivePaystackWebhookRequest) (*StatusResponse, error)
 	ReceiveFlutterwaveWebhook(context.Context, *ReceiveFlutterwaveWebhookRequest) (*StatusResponse, error)
+	ReceiveBachsWebhook(context.Context, *ReceiveBachsWebhookRequest) (*StatusResponse, error)
 	ConfigureAppleProductMapping(context.Context, *ConfigureAppleProductMappingRequest) (*AppleProductMappingResponse, error)
 	ListAppleProductMappings(context.Context, *ListAppleProductMappingsRequest) (*ListAppleProductMappingsResponse, error)
 	GetApplePurchaseContext(context.Context, *ApplePurchaseContextRequest) (*ApplePurchaseContextResponse, error)
@@ -1459,6 +1472,9 @@ func (UnimplementedSubscriptionBillingApiServer) ReceivePaystackWebhook(context.
 }
 func (UnimplementedSubscriptionBillingApiServer) ReceiveFlutterwaveWebhook(context.Context, *ReceiveFlutterwaveWebhookRequest) (*StatusResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method ReceiveFlutterwaveWebhook not implemented")
+}
+func (UnimplementedSubscriptionBillingApiServer) ReceiveBachsWebhook(context.Context, *ReceiveBachsWebhookRequest) (*StatusResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ReceiveBachsWebhook not implemented")
 }
 func (UnimplementedSubscriptionBillingApiServer) ConfigureAppleProductMapping(context.Context, *ConfigureAppleProductMappingRequest) (*AppleProductMappingResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method ConfigureAppleProductMapping not implemented")
@@ -2949,6 +2965,24 @@ func _SubscriptionBillingApi_ReceiveFlutterwaveWebhook_Handler(srv interface{}, 
 	return interceptor(ctx, in, info, handler)
 }
 
+func _SubscriptionBillingApi_ReceiveBachsWebhook_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ReceiveBachsWebhookRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SubscriptionBillingApiServer).ReceiveBachsWebhook(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SubscriptionBillingApi_ReceiveBachsWebhook_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SubscriptionBillingApiServer).ReceiveBachsWebhook(ctx, req.(*ReceiveBachsWebhookRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _SubscriptionBillingApi_ConfigureAppleProductMapping_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(ConfigureAppleProductMappingRequest)
 	if err := dec(in); err != nil {
@@ -3437,6 +3471,10 @@ var SubscriptionBillingApi_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ReceiveFlutterwaveWebhook",
 			Handler:    _SubscriptionBillingApi_ReceiveFlutterwaveWebhook_Handler,
+		},
+		{
+			MethodName: "ReceiveBachsWebhook",
+			Handler:    _SubscriptionBillingApi_ReceiveBachsWebhook_Handler,
 		},
 		{
 			MethodName: "ConfigureAppleProductMapping",
