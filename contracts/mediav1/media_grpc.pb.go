@@ -19,23 +19,22 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	MediaService_CreateUpload_FullMethodName                = "/media.v1.MediaService/CreateUpload"
-	MediaService_CompleteUpload_FullMethodName              = "/media.v1.MediaService/CompleteUpload"
-	MediaService_ListAssets_FullMethodName                  = "/media.v1.MediaService/ListAssets"
-	MediaService_GetAsset_FullMethodName                    = "/media.v1.MediaService/GetAsset"
-	MediaService_BatchGetAssets_FullMethodName              = "/media.v1.MediaService/BatchGetAssets"
-	MediaService_UpdateAsset_FullMethodName                 = "/media.v1.MediaService/UpdateAsset"
-	MediaService_RetryAsset_FullMethodName                  = "/media.v1.MediaService/RetryAsset"
-	MediaService_DeleteAsset_FullMethodName                 = "/media.v1.MediaService/DeleteAsset"
-	MediaService_ReserveReferences_FullMethodName           = "/media.v1.MediaService/ReserveReferences"
-	MediaService_ReferenceCandidates_FullMethodName         = "/media.v1.MediaService/ReferenceCandidates"
-	MediaService_ReconcileReference_FullMethodName          = "/media.v1.MediaService/ReconcileReference"
-	MediaService_CreateOriginalDownload_FullMethodName      = "/media.v1.MediaService/CreateOriginalDownload"
-	MediaService_GetDocumentRendition_FullMethodName        = "/media.v1.MediaService/GetDocumentRendition"
-	MediaService_ClaimDocumentRender_FullMethodName         = "/media.v1.MediaService/ClaimDocumentRender"
-	MediaService_PrepareDocumentRenderUpload_FullMethodName = "/media.v1.MediaService/PrepareDocumentRenderUpload"
-	MediaService_FinishDocumentRender_FullMethodName        = "/media.v1.MediaService/FinishDocumentRender"
-	MediaService_RequestSocialRendition_FullMethodName      = "/media.v1.MediaService/RequestSocialRendition"
+	MediaService_CreateUpload_FullMethodName                   = "/media.v1.MediaService/CreateUpload"
+	MediaService_CompleteUpload_FullMethodName                 = "/media.v1.MediaService/CompleteUpload"
+	MediaService_ListAssets_FullMethodName                     = "/media.v1.MediaService/ListAssets"
+	MediaService_GetAsset_FullMethodName                       = "/media.v1.MediaService/GetAsset"
+	MediaService_BatchGetAssets_FullMethodName                 = "/media.v1.MediaService/BatchGetAssets"
+	MediaService_UpdateAsset_FullMethodName                    = "/media.v1.MediaService/UpdateAsset"
+	MediaService_RetryAsset_FullMethodName                     = "/media.v1.MediaService/RetryAsset"
+	MediaService_DeleteAsset_FullMethodName                    = "/media.v1.MediaService/DeleteAsset"
+	MediaService_ReserveReferences_FullMethodName              = "/media.v1.MediaService/ReserveReferences"
+	MediaService_ReferenceCandidates_FullMethodName            = "/media.v1.MediaService/ReferenceCandidates"
+	MediaService_ReconcileReference_FullMethodName             = "/media.v1.MediaService/ReconcileReference"
+	MediaService_CreateOriginalDownload_FullMethodName         = "/media.v1.MediaService/CreateOriginalDownload"
+	MediaService_GetPrivateRendition_FullMethodName            = "/media.v1.MediaService/GetPrivateRendition"
+	MediaService_PreparePrivateRenditionUpload_FullMethodName  = "/media.v1.MediaService/PreparePrivateRenditionUpload"
+	MediaService_CompletePrivateRenditionUpload_FullMethodName = "/media.v1.MediaService/CompletePrivateRenditionUpload"
+	MediaService_RequestSocialRendition_FullMethodName         = "/media.v1.MediaService/RequestSocialRendition"
 )
 
 // MediaServiceClient is the client API for MediaService service.
@@ -54,10 +53,9 @@ type MediaServiceClient interface {
 	ReferenceCandidates(ctx context.Context, in *ReferenceCandidatesRequest, opts ...grpc.CallOption) (*ReferenceCandidatesResponse, error)
 	ReconcileReference(ctx context.Context, in *ReconcileReferenceRequest, opts ...grpc.CallOption) (*ReconcileReferenceResponse, error)
 	CreateOriginalDownload(ctx context.Context, in *CreateOriginalDownloadRequest, opts ...grpc.CallOption) (*CreateOriginalDownloadResponse, error)
-	GetDocumentRendition(ctx context.Context, in *DocumentRenditionRequest, opts ...grpc.CallOption) (*DocumentRendition, error)
-	ClaimDocumentRender(ctx context.Context, in *ClaimDocumentRenderRequest, opts ...grpc.CallOption) (*ClaimDocumentRenderResponse, error)
-	PrepareDocumentRenderUpload(ctx context.Context, in *DocumentRenderUploadRequest, opts ...grpc.CallOption) (*CreateUploadResponse, error)
-	FinishDocumentRender(ctx context.Context, in *FinishDocumentRenderRequest, opts ...grpc.CallOption) (*FinishDocumentRenderResponse, error)
+	GetPrivateRendition(ctx context.Context, in *PrivateRenditionRequest, opts ...grpc.CallOption) (*PrivateRendition, error)
+	PreparePrivateRenditionUpload(ctx context.Context, in *PreparePrivateRenditionRequest, opts ...grpc.CallOption) (*CreateUploadResponse, error)
+	CompletePrivateRenditionUpload(ctx context.Context, in *CompletePrivateRenditionRequest, opts ...grpc.CallOption) (*CompletePrivateRenditionResponse, error)
 	RequestSocialRendition(ctx context.Context, in *RequestSocialRenditionRequest, opts ...grpc.CallOption) (*RequestSocialRenditionResponse, error)
 }
 
@@ -189,40 +187,30 @@ func (c *mediaServiceClient) CreateOriginalDownload(ctx context.Context, in *Cre
 	return out, nil
 }
 
-func (c *mediaServiceClient) GetDocumentRendition(ctx context.Context, in *DocumentRenditionRequest, opts ...grpc.CallOption) (*DocumentRendition, error) {
+func (c *mediaServiceClient) GetPrivateRendition(ctx context.Context, in *PrivateRenditionRequest, opts ...grpc.CallOption) (*PrivateRendition, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(DocumentRendition)
-	err := c.cc.Invoke(ctx, MediaService_GetDocumentRendition_FullMethodName, in, out, cOpts...)
+	out := new(PrivateRendition)
+	err := c.cc.Invoke(ctx, MediaService_GetPrivateRendition_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
 	return out, nil
 }
 
-func (c *mediaServiceClient) ClaimDocumentRender(ctx context.Context, in *ClaimDocumentRenderRequest, opts ...grpc.CallOption) (*ClaimDocumentRenderResponse, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(ClaimDocumentRenderResponse)
-	err := c.cc.Invoke(ctx, MediaService_ClaimDocumentRender_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *mediaServiceClient) PrepareDocumentRenderUpload(ctx context.Context, in *DocumentRenderUploadRequest, opts ...grpc.CallOption) (*CreateUploadResponse, error) {
+func (c *mediaServiceClient) PreparePrivateRenditionUpload(ctx context.Context, in *PreparePrivateRenditionRequest, opts ...grpc.CallOption) (*CreateUploadResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(CreateUploadResponse)
-	err := c.cc.Invoke(ctx, MediaService_PrepareDocumentRenderUpload_FullMethodName, in, out, cOpts...)
+	err := c.cc.Invoke(ctx, MediaService_PreparePrivateRenditionUpload_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
 	return out, nil
 }
 
-func (c *mediaServiceClient) FinishDocumentRender(ctx context.Context, in *FinishDocumentRenderRequest, opts ...grpc.CallOption) (*FinishDocumentRenderResponse, error) {
+func (c *mediaServiceClient) CompletePrivateRenditionUpload(ctx context.Context, in *CompletePrivateRenditionRequest, opts ...grpc.CallOption) (*CompletePrivateRenditionResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(FinishDocumentRenderResponse)
-	err := c.cc.Invoke(ctx, MediaService_FinishDocumentRender_FullMethodName, in, out, cOpts...)
+	out := new(CompletePrivateRenditionResponse)
+	err := c.cc.Invoke(ctx, MediaService_CompletePrivateRenditionUpload_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -255,10 +243,9 @@ type MediaServiceServer interface {
 	ReferenceCandidates(context.Context, *ReferenceCandidatesRequest) (*ReferenceCandidatesResponse, error)
 	ReconcileReference(context.Context, *ReconcileReferenceRequest) (*ReconcileReferenceResponse, error)
 	CreateOriginalDownload(context.Context, *CreateOriginalDownloadRequest) (*CreateOriginalDownloadResponse, error)
-	GetDocumentRendition(context.Context, *DocumentRenditionRequest) (*DocumentRendition, error)
-	ClaimDocumentRender(context.Context, *ClaimDocumentRenderRequest) (*ClaimDocumentRenderResponse, error)
-	PrepareDocumentRenderUpload(context.Context, *DocumentRenderUploadRequest) (*CreateUploadResponse, error)
-	FinishDocumentRender(context.Context, *FinishDocumentRenderRequest) (*FinishDocumentRenderResponse, error)
+	GetPrivateRendition(context.Context, *PrivateRenditionRequest) (*PrivateRendition, error)
+	PreparePrivateRenditionUpload(context.Context, *PreparePrivateRenditionRequest) (*CreateUploadResponse, error)
+	CompletePrivateRenditionUpload(context.Context, *CompletePrivateRenditionRequest) (*CompletePrivateRenditionResponse, error)
 	RequestSocialRendition(context.Context, *RequestSocialRenditionRequest) (*RequestSocialRenditionResponse, error)
 	mustEmbedUnimplementedMediaServiceServer()
 }
@@ -306,17 +293,14 @@ func (UnimplementedMediaServiceServer) ReconcileReference(context.Context, *Reco
 func (UnimplementedMediaServiceServer) CreateOriginalDownload(context.Context, *CreateOriginalDownloadRequest) (*CreateOriginalDownloadResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method CreateOriginalDownload not implemented")
 }
-func (UnimplementedMediaServiceServer) GetDocumentRendition(context.Context, *DocumentRenditionRequest) (*DocumentRendition, error) {
-	return nil, status.Error(codes.Unimplemented, "method GetDocumentRendition not implemented")
+func (UnimplementedMediaServiceServer) GetPrivateRendition(context.Context, *PrivateRenditionRequest) (*PrivateRendition, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetPrivateRendition not implemented")
 }
-func (UnimplementedMediaServiceServer) ClaimDocumentRender(context.Context, *ClaimDocumentRenderRequest) (*ClaimDocumentRenderResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method ClaimDocumentRender not implemented")
+func (UnimplementedMediaServiceServer) PreparePrivateRenditionUpload(context.Context, *PreparePrivateRenditionRequest) (*CreateUploadResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method PreparePrivateRenditionUpload not implemented")
 }
-func (UnimplementedMediaServiceServer) PrepareDocumentRenderUpload(context.Context, *DocumentRenderUploadRequest) (*CreateUploadResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method PrepareDocumentRenderUpload not implemented")
-}
-func (UnimplementedMediaServiceServer) FinishDocumentRender(context.Context, *FinishDocumentRenderRequest) (*FinishDocumentRenderResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method FinishDocumentRender not implemented")
+func (UnimplementedMediaServiceServer) CompletePrivateRenditionUpload(context.Context, *CompletePrivateRenditionRequest) (*CompletePrivateRenditionResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method CompletePrivateRenditionUpload not implemented")
 }
 func (UnimplementedMediaServiceServer) RequestSocialRendition(context.Context, *RequestSocialRenditionRequest) (*RequestSocialRenditionResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method RequestSocialRendition not implemented")
@@ -558,74 +542,56 @@ func _MediaService_CreateOriginalDownload_Handler(srv interface{}, ctx context.C
 	return interceptor(ctx, in, info, handler)
 }
 
-func _MediaService_GetDocumentRendition_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(DocumentRenditionRequest)
+func _MediaService_GetPrivateRendition_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(PrivateRenditionRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(MediaServiceServer).GetDocumentRendition(ctx, in)
+		return srv.(MediaServiceServer).GetPrivateRendition(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: MediaService_GetDocumentRendition_FullMethodName,
+		FullMethod: MediaService_GetPrivateRendition_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(MediaServiceServer).GetDocumentRendition(ctx, req.(*DocumentRenditionRequest))
+		return srv.(MediaServiceServer).GetPrivateRendition(ctx, req.(*PrivateRenditionRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _MediaService_ClaimDocumentRender_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(ClaimDocumentRenderRequest)
+func _MediaService_PreparePrivateRenditionUpload_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(PreparePrivateRenditionRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(MediaServiceServer).ClaimDocumentRender(ctx, in)
+		return srv.(MediaServiceServer).PreparePrivateRenditionUpload(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: MediaService_ClaimDocumentRender_FullMethodName,
+		FullMethod: MediaService_PreparePrivateRenditionUpload_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(MediaServiceServer).ClaimDocumentRender(ctx, req.(*ClaimDocumentRenderRequest))
+		return srv.(MediaServiceServer).PreparePrivateRenditionUpload(ctx, req.(*PreparePrivateRenditionRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _MediaService_PrepareDocumentRenderUpload_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(DocumentRenderUploadRequest)
+func _MediaService_CompletePrivateRenditionUpload_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CompletePrivateRenditionRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(MediaServiceServer).PrepareDocumentRenderUpload(ctx, in)
+		return srv.(MediaServiceServer).CompletePrivateRenditionUpload(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: MediaService_PrepareDocumentRenderUpload_FullMethodName,
+		FullMethod: MediaService_CompletePrivateRenditionUpload_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(MediaServiceServer).PrepareDocumentRenderUpload(ctx, req.(*DocumentRenderUploadRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _MediaService_FinishDocumentRender_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(FinishDocumentRenderRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(MediaServiceServer).FinishDocumentRender(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: MediaService_FinishDocumentRender_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(MediaServiceServer).FinishDocumentRender(ctx, req.(*FinishDocumentRenderRequest))
+		return srv.(MediaServiceServer).CompletePrivateRenditionUpload(ctx, req.(*CompletePrivateRenditionRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -704,20 +670,16 @@ var MediaService_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _MediaService_CreateOriginalDownload_Handler,
 		},
 		{
-			MethodName: "GetDocumentRendition",
-			Handler:    _MediaService_GetDocumentRendition_Handler,
+			MethodName: "GetPrivateRendition",
+			Handler:    _MediaService_GetPrivateRendition_Handler,
 		},
 		{
-			MethodName: "ClaimDocumentRender",
-			Handler:    _MediaService_ClaimDocumentRender_Handler,
+			MethodName: "PreparePrivateRenditionUpload",
+			Handler:    _MediaService_PreparePrivateRenditionUpload_Handler,
 		},
 		{
-			MethodName: "PrepareDocumentRenderUpload",
-			Handler:    _MediaService_PrepareDocumentRenderUpload_Handler,
-		},
-		{
-			MethodName: "FinishDocumentRender",
-			Handler:    _MediaService_FinishDocumentRender_Handler,
+			MethodName: "CompletePrivateRenditionUpload",
+			Handler:    _MediaService_CompletePrivateRenditionUpload_Handler,
 		},
 		{
 			MethodName: "RequestSocialRendition",
