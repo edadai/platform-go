@@ -30,6 +30,12 @@ service InferenceService {
   rpc GetLessonConversation(GetLessonConversationRequest) returns (Conversation);
   rpc UpdateLessonConversation(UpdateLessonConversationRequest) returns (Conversation);
   rpc SubmitTurn(SubmitTurnRequest) returns (stream TurnEvent);
+  rpc ListConversations(ListConversationsRequest) returns (ConversationList);
+  rpc GetConversation(GetConversationRequest) returns (Conversation);
+  rpc ArchiveConversation(GetConversationRequest) returns (Conversation);
+  rpc CreateConversation(CreateConversationRequest) returns (Conversation);
+  rpc UpdateConversation(UpdateConversationRequest) returns (Conversation);
+  rpc AskStudyItem(AskStudyItemRequest) returns (stream AskStudyItemEvent);
 
   rpc GetJob(GetJobRequest) returns (Job);
   rpc WatchJob(GetJobRequest) returns (stream Job);
@@ -321,6 +327,41 @@ message Conversation {
   repeated Message messages = 9;
   string created_at = 10;
   string updated_at = 11;
+  string study_kit_id = 12;
+  ConversationSubject subject = 13;
+  string context_json = 14;
+  int32 message_count = 15;
+}
+
+message ConversationSubject {
+  string type = 1;
+  string id = 2;
+  string key = 3;
+}
+
+message ListConversationsRequest {
+  string user_id = 1;
+  string subject_type = 2;
+  string subject_id = 3;
+  string subject_key = 4;
+}
+
+message GetConversationRequest {
+  string user_id = 1;
+  string conversation_id = 2;
+}
+
+message CreateConversationRequest {
+  string user_id = 1;
+  string subject_type = 2;
+  string subject_id = 3;
+  string title = 4;
+}
+
+message UpdateConversationRequest {
+  string user_id = 1;
+  string conversation_id = 2;
+  string title = 3;
 }
 
 message ConversationList {
@@ -376,4 +417,55 @@ message TurnEvent {
   string token = 1;
   Message message = 2;
   Question check = 3;
+}
+
+message AskStudyItemRequest {
+  string user_id = 1;
+  string study_kit_id = 2;
+  string intent = 3;
+  string question = 4;
+  reserved 5;
+  reserved "history";
+  repeated string source_version_ids = 6;
+  ConversationSubject subject = 7;
+  oneof item {
+    QuizQuestionItem quiz_question = 10;
+    FlashcardItem flashcard = 11;
+    ManualExcerptItem manual_excerpt = 12;
+  }
+}
+
+message QuizQuestionItem {
+  string prompt = 1;
+  repeated string options = 2;
+  string correct_answer = 3;
+  string explanation = 4;
+  string learner_answer = 5;
+}
+
+message FlashcardItem {
+  string front = 1;
+  string back = 2;
+}
+
+message ManualExcerptItem {
+  string manual_title = 1;
+  string section_title = 2;
+  string section_text = 3;
+  string highlighted_text = 4;
+}
+
+message AskStudyItemEvent {
+  oneof event {
+    string token = 1;
+    AskStudyItemDone done = 2;
+  }
+}
+
+message AskStudyItemDone {
+  repeated string citation_ids = 1;
+  bool retrieval_unavailable = 2;
+  string conversation_id = 3;
+  Message user_message = 4;
+  Message assistant_message = 5;
 }
