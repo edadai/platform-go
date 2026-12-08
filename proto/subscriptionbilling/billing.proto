@@ -98,6 +98,7 @@ service SubscriptionBillingApi {
 
   rpc ReceivePaystackWebhook (ReceivePaystackWebhookRequest) returns (StatusResponse);
   rpc ReceiveFlutterwaveWebhook (ReceiveFlutterwaveWebhookRequest) returns (StatusResponse);
+  rpc ReceiveBachsWebhook (ReceiveBachsWebhookRequest) returns (StatusResponse);
   rpc ConfigureAppleProductMapping (ConfigureAppleProductMappingRequest) returns (AppleProductMappingResponse);
   rpc ListAppleProductMappings (ListAppleProductMappingsRequest) returns (ListAppleProductMappingsResponse);
   rpc GetApplePurchaseContext (ApplePurchaseContextRequest) returns (ApplePurchaseContextResponse);
@@ -911,6 +912,11 @@ message ReceivePaystackWebhookRequest {
 }
 
 message ReceiveFlutterwaveWebhookRequest {
+  string payload = 1;
+  RequestContext context = 2;
+}
+
+message ReceiveBachsWebhookRequest {
   string payload = 1;
   RequestContext context = 2;
 }
