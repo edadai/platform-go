@@ -87,6 +87,8 @@ const (
 	SubscriptionBillingApi_ListPaymentReviewCases_FullMethodName              = "/subscriptionbilling.SubscriptionBillingApi/ListPaymentReviewCases"
 	SubscriptionBillingApi_ResolvePaymentReviewCase_FullMethodName            = "/subscriptionbilling.SubscriptionBillingApi/ResolvePaymentReviewCase"
 	SubscriptionBillingApi_RecordPaymentReviewRefund_FullMethodName           = "/subscriptionbilling.SubscriptionBillingApi/RecordPaymentReviewRefund"
+	SubscriptionBillingApi_ListPausedPaymentReconciliations_FullMethodName    = "/subscriptionbilling.SubscriptionBillingApi/ListPausedPaymentReconciliations"
+	SubscriptionBillingApi_RecheckPaymentReconciliation_FullMethodName        = "/subscriptionbilling.SubscriptionBillingApi/RecheckPaymentReconciliation"
 	SubscriptionBillingApi_PreviewSubscriptionReconciliation_FullMethodName   = "/subscriptionbilling.SubscriptionBillingApi/PreviewSubscriptionReconciliation"
 	SubscriptionBillingApi_ApplySubscriptionReconciliation_FullMethodName     = "/subscriptionbilling.SubscriptionBillingApi/ApplySubscriptionReconciliation"
 	SubscriptionBillingApi_PreviewRenewalPaymentReconciliation_FullMethodName = "/subscriptionbilling.SubscriptionBillingApi/PreviewRenewalPaymentReconciliation"
@@ -190,6 +192,8 @@ type SubscriptionBillingApiClient interface {
 	ListPaymentReviewCases(ctx context.Context, in *ListPaymentReviewCasesRequest, opts ...grpc.CallOption) (*ListPaymentReviewCasesResponse, error)
 	ResolvePaymentReviewCase(ctx context.Context, in *ResolvePaymentReviewCaseRequest, opts ...grpc.CallOption) (*PaymentReviewCaseResponse, error)
 	RecordPaymentReviewRefund(ctx context.Context, in *RecordPaymentReviewRefundRequest, opts ...grpc.CallOption) (*PaymentReviewCaseResponse, error)
+	ListPausedPaymentReconciliations(ctx context.Context, in *ListPausedPaymentReconciliationsRequest, opts ...grpc.CallOption) (*ListPausedPaymentReconciliationsResponse, error)
+	RecheckPaymentReconciliation(ctx context.Context, in *RecheckPaymentReconciliationRequest, opts ...grpc.CallOption) (*RecheckPaymentReconciliationResponse, error)
 	PreviewSubscriptionReconciliation(ctx context.Context, in *SubscriptionReconciliationPreviewRequest, opts ...grpc.CallOption) (*SubscriptionReconciliationReportResponse, error)
 	ApplySubscriptionReconciliation(ctx context.Context, in *ApplySubscriptionReconciliationRequest, opts ...grpc.CallOption) (*SubscriptionReconciliationReportResponse, error)
 	PreviewRenewalPaymentReconciliation(ctx context.Context, in *RenewalPaymentReconciliationPreviewRequest, opts ...grpc.CallOption) (*RenewalPaymentReconciliationReportResponse, error)
@@ -902,6 +906,26 @@ func (c *subscriptionBillingApiClient) RecordPaymentReviewRefund(ctx context.Con
 	return out, nil
 }
 
+func (c *subscriptionBillingApiClient) ListPausedPaymentReconciliations(ctx context.Context, in *ListPausedPaymentReconciliationsRequest, opts ...grpc.CallOption) (*ListPausedPaymentReconciliationsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListPausedPaymentReconciliationsResponse)
+	err := c.cc.Invoke(ctx, SubscriptionBillingApi_ListPausedPaymentReconciliations_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *subscriptionBillingApiClient) RecheckPaymentReconciliation(ctx context.Context, in *RecheckPaymentReconciliationRequest, opts ...grpc.CallOption) (*RecheckPaymentReconciliationResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(RecheckPaymentReconciliationResponse)
+	err := c.cc.Invoke(ctx, SubscriptionBillingApi_RecheckPaymentReconciliation_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *subscriptionBillingApiClient) PreviewSubscriptionReconciliation(ctx context.Context, in *SubscriptionReconciliationPreviewRequest, opts ...grpc.CallOption) (*SubscriptionReconciliationReportResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(SubscriptionReconciliationReportResponse)
@@ -1201,6 +1225,8 @@ type SubscriptionBillingApiServer interface {
 	ListPaymentReviewCases(context.Context, *ListPaymentReviewCasesRequest) (*ListPaymentReviewCasesResponse, error)
 	ResolvePaymentReviewCase(context.Context, *ResolvePaymentReviewCaseRequest) (*PaymentReviewCaseResponse, error)
 	RecordPaymentReviewRefund(context.Context, *RecordPaymentReviewRefundRequest) (*PaymentReviewCaseResponse, error)
+	ListPausedPaymentReconciliations(context.Context, *ListPausedPaymentReconciliationsRequest) (*ListPausedPaymentReconciliationsResponse, error)
+	RecheckPaymentReconciliation(context.Context, *RecheckPaymentReconciliationRequest) (*RecheckPaymentReconciliationResponse, error)
 	PreviewSubscriptionReconciliation(context.Context, *SubscriptionReconciliationPreviewRequest) (*SubscriptionReconciliationReportResponse, error)
 	ApplySubscriptionReconciliation(context.Context, *ApplySubscriptionReconciliationRequest) (*SubscriptionReconciliationReportResponse, error)
 	PreviewRenewalPaymentReconciliation(context.Context, *RenewalPaymentReconciliationPreviewRequest) (*RenewalPaymentReconciliationReportResponse, error)
@@ -1436,6 +1462,12 @@ func (UnimplementedSubscriptionBillingApiServer) ResolvePaymentReviewCase(contex
 }
 func (UnimplementedSubscriptionBillingApiServer) RecordPaymentReviewRefund(context.Context, *RecordPaymentReviewRefundRequest) (*PaymentReviewCaseResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method RecordPaymentReviewRefund not implemented")
+}
+func (UnimplementedSubscriptionBillingApiServer) ListPausedPaymentReconciliations(context.Context, *ListPausedPaymentReconciliationsRequest) (*ListPausedPaymentReconciliationsResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ListPausedPaymentReconciliations not implemented")
+}
+func (UnimplementedSubscriptionBillingApiServer) RecheckPaymentReconciliation(context.Context, *RecheckPaymentReconciliationRequest) (*RecheckPaymentReconciliationResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method RecheckPaymentReconciliation not implemented")
 }
 func (UnimplementedSubscriptionBillingApiServer) PreviewSubscriptionReconciliation(context.Context, *SubscriptionReconciliationPreviewRequest) (*SubscriptionReconciliationReportResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method PreviewSubscriptionReconciliation not implemented")
@@ -2749,6 +2781,42 @@ func _SubscriptionBillingApi_RecordPaymentReviewRefund_Handler(srv interface{}, 
 	return interceptor(ctx, in, info, handler)
 }
 
+func _SubscriptionBillingApi_ListPausedPaymentReconciliations_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListPausedPaymentReconciliationsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SubscriptionBillingApiServer).ListPausedPaymentReconciliations(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SubscriptionBillingApi_ListPausedPaymentReconciliations_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SubscriptionBillingApiServer).ListPausedPaymentReconciliations(ctx, req.(*ListPausedPaymentReconciliationsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SubscriptionBillingApi_RecheckPaymentReconciliation_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(RecheckPaymentReconciliationRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SubscriptionBillingApiServer).RecheckPaymentReconciliation(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SubscriptionBillingApi_RecheckPaymentReconciliation_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SubscriptionBillingApiServer).RecheckPaymentReconciliation(ctx, req.(*RecheckPaymentReconciliationRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _SubscriptionBillingApi_PreviewSubscriptionReconciliation_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(SubscriptionReconciliationPreviewRequest)
 	if err := dec(in); err != nil {
@@ -3423,6 +3491,14 @@ var SubscriptionBillingApi_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "RecordPaymentReviewRefund",
 			Handler:    _SubscriptionBillingApi_RecordPaymentReviewRefund_Handler,
+		},
+		{
+			MethodName: "ListPausedPaymentReconciliations",
+			Handler:    _SubscriptionBillingApi_ListPausedPaymentReconciliations_Handler,
+		},
+		{
+			MethodName: "RecheckPaymentReconciliation",
+			Handler:    _SubscriptionBillingApi_RecheckPaymentReconciliation_Handler,
 		},
 		{
 			MethodName: "PreviewSubscriptionReconciliation",

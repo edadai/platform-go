@@ -84,6 +84,8 @@ service SubscriptionBillingApi {
   rpc ListPaymentReviewCases (ListPaymentReviewCasesRequest) returns (ListPaymentReviewCasesResponse);
   rpc ResolvePaymentReviewCase (ResolvePaymentReviewCaseRequest) returns (PaymentReviewCaseResponse);
   rpc RecordPaymentReviewRefund (RecordPaymentReviewRefundRequest) returns (PaymentReviewCaseResponse);
+  rpc ListPausedPaymentReconciliations (ListPausedPaymentReconciliationsRequest) returns (ListPausedPaymentReconciliationsResponse);
+  rpc RecheckPaymentReconciliation (RecheckPaymentReconciliationRequest) returns (RecheckPaymentReconciliationResponse);
   rpc PreviewSubscriptionReconciliation (SubscriptionReconciliationPreviewRequest) returns (SubscriptionReconciliationReportResponse);
   rpc ApplySubscriptionReconciliation (ApplySubscriptionReconciliationRequest) returns (SubscriptionReconciliationReportResponse);
   rpc PreviewRenewalPaymentReconciliation (RenewalPaymentReconciliationPreviewRequest) returns (RenewalPaymentReconciliationReportResponse);
@@ -1172,4 +1174,32 @@ message ResolveCheckoutLaunchResponse {
   string provider_reference = 3;
   int64 expires_at_unix_seconds = 4;
   string paystack_access_code = 5;
+}
+
+message ListPausedPaymentReconciliationsRequest {
+  int32 limit = 1;
+  RequestContext context = 2;
+}
+
+message RecheckPaymentReconciliationRequest {
+  string id = 1;
+  bool is_attempt = 2;
+  RequestContext context = 3;
+}
+
+message PaymentReconciliation {
+  string id = 1;
+  string invoice_id = 2;
+  bool is_attempt = 3;
+  string provider = 4;
+  string status = 5;
+  string paused_at_utc = 6;
+}
+
+message ListPausedPaymentReconciliationsResponse {
+  repeated PaymentReconciliation payments = 1;
+}
+
+message RecheckPaymentReconciliationResponse {
+  PaymentReconciliation payment = 1;
 }
