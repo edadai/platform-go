@@ -1,0 +1,29 @@
+syntax = "proto3";
+package edad.inference.v1;
+option go_package = "github.com/edadai/platform-go/contracts/inferencev1;inferencev1";
+service QuizGradingService {
+  rpc JudgeShortAnswers(JudgeShortAnswersRequest) returns (JudgeShortAnswersResponse);
+}
+message ShortAnswerToJudge {
+  string id = 1;
+  string question = 2;
+  string correct_answer = 3;
+  repeated string accepted_answers = 4;
+  string key_idea = 5;
+  string explanation = 6;
+  string answer = 7;
+}
+message JudgeShortAnswersRequest {
+  string user_id = 1;
+  string language = 2;
+  repeated ShortAnswerToJudge answers = 3;
+}
+message ShortAnswerVerdict {
+  string id = 1;
+  bool correct = 2;
+  string reason = 3;
+}
+message JudgeShortAnswersResponse {
+  repeated ShortAnswerVerdict verdicts = 1;
+  string grader_version = 2;
+}
