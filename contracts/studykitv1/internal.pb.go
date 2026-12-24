@@ -1989,6 +1989,7 @@ type ExtractionChunk struct {
 	TokenCount    *int32                 `protobuf:"varint,8,opt,name=token_count,json=tokenCount,proto3,oneof" json:"token_count,omitempty"`
 	SectionRef    string                 `protobuf:"bytes,9,opt,name=section_ref,json=sectionRef,proto3" json:"section_ref,omitempty"`
 	MetadataJson  string                 `protobuf:"bytes,10,opt,name=metadata_json,json=metadataJson,proto3" json:"metadata_json,omitempty"`
+	Layout        *ExtractionPageLayout  `protobuf:"bytes,11,opt,name=layout,proto3" json:"layout,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -2093,6 +2094,165 @@ func (x *ExtractionChunk) GetMetadataJson() string {
 	return ""
 }
 
+func (x *ExtractionChunk) GetLayout() *ExtractionPageLayout {
+	if x != nil {
+		return x.Layout
+	}
+	return nil
+}
+
+type ExtractionPageLayout struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Width         float32                `protobuf:"fixed32,1,opt,name=width,proto3" json:"width,omitempty"`
+	Height        float32                `protobuf:"fixed32,2,opt,name=height,proto3" json:"height,omitempty"`
+	Words         []*ExtractionWord      `protobuf:"bytes,3,rep,name=words,proto3" json:"words,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ExtractionPageLayout) Reset() {
+	*x = ExtractionPageLayout{}
+	mi := &file_studykit_v1_internal_proto_msgTypes[26]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ExtractionPageLayout) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ExtractionPageLayout) ProtoMessage() {}
+
+func (x *ExtractionPageLayout) ProtoReflect() protoreflect.Message {
+	mi := &file_studykit_v1_internal_proto_msgTypes[26]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ExtractionPageLayout.ProtoReflect.Descriptor instead.
+func (*ExtractionPageLayout) Descriptor() ([]byte, []int) {
+	return file_studykit_v1_internal_proto_rawDescGZIP(), []int{26}
+}
+
+func (x *ExtractionPageLayout) GetWidth() float32 {
+	if x != nil {
+		return x.Width
+	}
+	return 0
+}
+
+func (x *ExtractionPageLayout) GetHeight() float32 {
+	if x != nil {
+		return x.Height
+	}
+	return 0
+}
+
+func (x *ExtractionPageLayout) GetWords() []*ExtractionWord {
+	if x != nil {
+		return x.Words
+	}
+	return nil
+}
+
+type ExtractionWord struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Text          string                 `protobuf:"bytes,1,opt,name=text,proto3" json:"text,omitempty"`
+	Confidence    float32                `protobuf:"fixed32,2,opt,name=confidence,proto3" json:"confidence,omitempty"`
+	X             float32                `protobuf:"fixed32,3,opt,name=x,proto3" json:"x,omitempty"`
+	Y             float32                `protobuf:"fixed32,4,opt,name=y,proto3" json:"y,omitempty"`
+	Width         float32                `protobuf:"fixed32,5,opt,name=width,proto3" json:"width,omitempty"`
+	Height        float32                `protobuf:"fixed32,6,opt,name=height,proto3" json:"height,omitempty"`
+	Line          int32                  `protobuf:"varint,7,opt,name=line,proto3" json:"line,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ExtractionWord) Reset() {
+	*x = ExtractionWord{}
+	mi := &file_studykit_v1_internal_proto_msgTypes[27]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ExtractionWord) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ExtractionWord) ProtoMessage() {}
+
+func (x *ExtractionWord) ProtoReflect() protoreflect.Message {
+	mi := &file_studykit_v1_internal_proto_msgTypes[27]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ExtractionWord.ProtoReflect.Descriptor instead.
+func (*ExtractionWord) Descriptor() ([]byte, []int) {
+	return file_studykit_v1_internal_proto_rawDescGZIP(), []int{27}
+}
+
+func (x *ExtractionWord) GetText() string {
+	if x != nil {
+		return x.Text
+	}
+	return ""
+}
+
+func (x *ExtractionWord) GetConfidence() float32 {
+	if x != nil {
+		return x.Confidence
+	}
+	return 0
+}
+
+func (x *ExtractionWord) GetX() float32 {
+	if x != nil {
+		return x.X
+	}
+	return 0
+}
+
+func (x *ExtractionWord) GetY() float32 {
+	if x != nil {
+		return x.Y
+	}
+	return 0
+}
+
+func (x *ExtractionWord) GetWidth() float32 {
+	if x != nil {
+		return x.Width
+	}
+	return 0
+}
+
+func (x *ExtractionWord) GetHeight() float32 {
+	if x != nil {
+		return x.Height
+	}
+	return 0
+}
+
+func (x *ExtractionWord) GetLine() int32 {
+	if x != nil {
+		return x.Line
+	}
+	return 0
+}
+
 type PersistExtractionRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Types that are valid to be assigned to Payload:
@@ -2106,7 +2266,7 @@ type PersistExtractionRequest struct {
 
 func (x *PersistExtractionRequest) Reset() {
 	*x = PersistExtractionRequest{}
-	mi := &file_studykit_v1_internal_proto_msgTypes[26]
+	mi := &file_studykit_v1_internal_proto_msgTypes[28]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2118,7 +2278,7 @@ func (x *PersistExtractionRequest) String() string {
 func (*PersistExtractionRequest) ProtoMessage() {}
 
 func (x *PersistExtractionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_studykit_v1_internal_proto_msgTypes[26]
+	mi := &file_studykit_v1_internal_proto_msgTypes[28]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2131,7 +2291,7 @@ func (x *PersistExtractionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PersistExtractionRequest.ProtoReflect.Descriptor instead.
 func (*PersistExtractionRequest) Descriptor() ([]byte, []int) {
-	return file_studykit_v1_internal_proto_rawDescGZIP(), []int{26}
+	return file_studykit_v1_internal_proto_rawDescGZIP(), []int{28}
 }
 
 func (x *PersistExtractionRequest) GetPayload() isPersistExtractionRequest_Payload {
@@ -2185,7 +2345,7 @@ type PersistExtractionResponse struct {
 
 func (x *PersistExtractionResponse) Reset() {
 	*x = PersistExtractionResponse{}
-	mi := &file_studykit_v1_internal_proto_msgTypes[27]
+	mi := &file_studykit_v1_internal_proto_msgTypes[29]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2197,7 +2357,7 @@ func (x *PersistExtractionResponse) String() string {
 func (*PersistExtractionResponse) ProtoMessage() {}
 
 func (x *PersistExtractionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_studykit_v1_internal_proto_msgTypes[27]
+	mi := &file_studykit_v1_internal_proto_msgTypes[29]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2210,7 +2370,7 @@ func (x *PersistExtractionResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PersistExtractionResponse.ProtoReflect.Descriptor instead.
 func (*PersistExtractionResponse) Descriptor() ([]byte, []int) {
-	return file_studykit_v1_internal_proto_rawDescGZIP(), []int{27}
+	return file_studykit_v1_internal_proto_rawDescGZIP(), []int{29}
 }
 
 func (x *PersistExtractionResponse) GetExtractionId() string {
@@ -2237,7 +2397,7 @@ type ReadExtractionRequest struct {
 
 func (x *ReadExtractionRequest) Reset() {
 	*x = ReadExtractionRequest{}
-	mi := &file_studykit_v1_internal_proto_msgTypes[28]
+	mi := &file_studykit_v1_internal_proto_msgTypes[30]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2249,7 +2409,7 @@ func (x *ReadExtractionRequest) String() string {
 func (*ReadExtractionRequest) ProtoMessage() {}
 
 func (x *ReadExtractionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_studykit_v1_internal_proto_msgTypes[28]
+	mi := &file_studykit_v1_internal_proto_msgTypes[30]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2262,7 +2422,7 @@ func (x *ReadExtractionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReadExtractionRequest.ProtoReflect.Descriptor instead.
 func (*ReadExtractionRequest) Descriptor() ([]byte, []int) {
-	return file_studykit_v1_internal_proto_rawDescGZIP(), []int{28}
+	return file_studykit_v1_internal_proto_rawDescGZIP(), []int{30}
 }
 
 func (x *ReadExtractionRequest) GetExtractionId() string {
@@ -2292,7 +2452,7 @@ type ReadExtractionResponse struct {
 
 func (x *ReadExtractionResponse) Reset() {
 	*x = ReadExtractionResponse{}
-	mi := &file_studykit_v1_internal_proto_msgTypes[29]
+	mi := &file_studykit_v1_internal_proto_msgTypes[31]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2304,7 +2464,7 @@ func (x *ReadExtractionResponse) String() string {
 func (*ReadExtractionResponse) ProtoMessage() {}
 
 func (x *ReadExtractionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_studykit_v1_internal_proto_msgTypes[29]
+	mi := &file_studykit_v1_internal_proto_msgTypes[31]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2317,7 +2477,7 @@ func (x *ReadExtractionResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReadExtractionResponse.ProtoReflect.Descriptor instead.
 func (*ReadExtractionResponse) Descriptor() ([]byte, []int) {
-	return file_studykit_v1_internal_proto_rawDescGZIP(), []int{29}
+	return file_studykit_v1_internal_proto_rawDescGZIP(), []int{31}
 }
 
 func (x *ReadExtractionResponse) GetPayload() isReadExtractionResponse_Payload {
@@ -2555,7 +2715,7 @@ const file_studykit_v1_internal_proto_rawDesc = "" +
 	"page_count\x18\x0e \x01(\x05R\tpageCount\x12\x1a\n" +
 	"\bwarnings\x18\x0f \x03(\tR\bwarnings\x12#\n" +
 	"\rmetadata_json\x18\x10 \x01(\tR\fmetadataJson\x12%\n" +
-	"\x0econtent_sha256\x18\x11 \x01(\tR\rcontentSha256\"\xdd\x02\n" +
+	"\x0econtent_sha256\x18\x11 \x01(\tR\rcontentSha256\"\x98\x03\n" +
 	"\x0fExtractionChunk\x12\x1f\n" +
 	"\vchunk_index\x18\x01 \x01(\x05R\n" +
 	"chunkIndex\x12\x18\n" +
@@ -2573,8 +2733,23 @@ const file_studykit_v1_internal_proto_rawDesc = "" +
 	"\vsection_ref\x18\t \x01(\tR\n" +
 	"sectionRef\x12#\n" +
 	"\rmetadata_json\x18\n" +
-	" \x01(\tR\fmetadataJsonB\x0e\n" +
-	"\f_token_count\"\x94\x01\n" +
+	" \x01(\tR\fmetadataJson\x129\n" +
+	"\x06layout\x18\v \x01(\v2!.studykit.v1.ExtractionPageLayoutR\x06layoutB\x0e\n" +
+	"\f_token_count\"w\n" +
+	"\x14ExtractionPageLayout\x12\x14\n" +
+	"\x05width\x18\x01 \x01(\x02R\x05width\x12\x16\n" +
+	"\x06height\x18\x02 \x01(\x02R\x06height\x121\n" +
+	"\x05words\x18\x03 \x03(\v2\x1b.studykit.v1.ExtractionWordR\x05words\"\xa2\x01\n" +
+	"\x0eExtractionWord\x12\x12\n" +
+	"\x04text\x18\x01 \x01(\tR\x04text\x12\x1e\n" +
+	"\n" +
+	"confidence\x18\x02 \x01(\x02R\n" +
+	"confidence\x12\f\n" +
+	"\x01x\x18\x03 \x01(\x02R\x01x\x12\f\n" +
+	"\x01y\x18\x04 \x01(\x02R\x01y\x12\x14\n" +
+	"\x05width\x18\x05 \x01(\x02R\x05width\x12\x16\n" +
+	"\x06height\x18\x06 \x01(\x02R\x06height\x12\x12\n" +
+	"\x04line\x18\a \x01(\x05R\x04line\"\x94\x01\n" +
 	"\x18PersistExtractionRequest\x127\n" +
 	"\x06header\x18\x01 \x01(\v2\x1d.studykit.v1.ExtractionHeaderH\x00R\x06header\x124\n" +
 	"\x05chunk\x18\x02 \x01(\v2\x1c.studykit.v1.ExtractionChunkH\x00R\x05chunkB\t\n" +
@@ -2631,7 +2806,7 @@ func file_studykit_v1_internal_proto_rawDescGZIP() []byte {
 	return file_studykit_v1_internal_proto_rawDescData
 }
 
-var file_studykit_v1_internal_proto_msgTypes = make([]protoimpl.MessageInfo, 30)
+var file_studykit_v1_internal_proto_msgTypes = make([]protoimpl.MessageInfo, 32)
 var file_studykit_v1_internal_proto_goTypes = []any{
 	(*GetSourceMediaRequest)(nil),                   // 0: studykit.v1.GetSourceMediaRequest
 	(*GetSourceMediaResponse)(nil),                  // 1: studykit.v1.GetSourceMediaResponse
@@ -2659,76 +2834,80 @@ var file_studykit_v1_internal_proto_goTypes = []any{
 	(*FinalizeExtractionResponse)(nil),              // 23: studykit.v1.FinalizeExtractionResponse
 	(*ExtractionHeader)(nil),                        // 24: studykit.v1.ExtractionHeader
 	(*ExtractionChunk)(nil),                         // 25: studykit.v1.ExtractionChunk
-	(*PersistExtractionRequest)(nil),                // 26: studykit.v1.PersistExtractionRequest
-	(*PersistExtractionResponse)(nil),               // 27: studykit.v1.PersistExtractionResponse
-	(*ReadExtractionRequest)(nil),                   // 28: studykit.v1.ReadExtractionRequest
-	(*ReadExtractionResponse)(nil),                  // 29: studykit.v1.ReadExtractionResponse
+	(*ExtractionPageLayout)(nil),                    // 26: studykit.v1.ExtractionPageLayout
+	(*ExtractionWord)(nil),                          // 27: studykit.v1.ExtractionWord
+	(*PersistExtractionRequest)(nil),                // 28: studykit.v1.PersistExtractionRequest
+	(*PersistExtractionResponse)(nil),               // 29: studykit.v1.PersistExtractionResponse
+	(*ReadExtractionRequest)(nil),                   // 30: studykit.v1.ReadExtractionRequest
+	(*ReadExtractionResponse)(nil),                  // 31: studykit.v1.ReadExtractionResponse
 }
 var file_studykit_v1_internal_proto_depIdxs = []int32{
 	6,  // 0: studykit.v1.PersistAudioTranscriptRequest.chunks:type_name -> studykit.v1.AudioTranscriptChunk
 	25, // 1: studykit.v1.PersistExtractionBatchRequest.chunks:type_name -> studykit.v1.ExtractionChunk
 	22, // 2: studykit.v1.FinalizeExtractionRequest.structure_hints:type_name -> studykit.v1.ExtractionStructureHint
-	24, // 3: studykit.v1.PersistExtractionRequest.header:type_name -> studykit.v1.ExtractionHeader
-	25, // 4: studykit.v1.PersistExtractionRequest.chunk:type_name -> studykit.v1.ExtractionChunk
-	24, // 5: studykit.v1.ReadExtractionResponse.header:type_name -> studykit.v1.ExtractionHeader
-	25, // 6: studykit.v1.ReadExtractionResponse.chunk:type_name -> studykit.v1.ExtractionChunk
-	15, // 7: studykit.v1.StudyMaterialsInternalService.GetExtractionSource:input_type -> studykit.v1.GetExtractionSourceRequest
-	17, // 8: studykit.v1.StudyMaterialsInternalService.BeginExtraction:input_type -> studykit.v1.BeginExtractionRequest
-	19, // 9: studykit.v1.StudyMaterialsInternalService.PersistExtractionBatch:input_type -> studykit.v1.PersistExtractionBatchRequest
-	21, // 10: studykit.v1.StudyMaterialsInternalService.FinalizeExtraction:input_type -> studykit.v1.FinalizeExtractionRequest
-	26, // 11: studykit.v1.StudyMaterialsInternalService.PersistExtraction:input_type -> studykit.v1.PersistExtractionRequest
-	28, // 12: studykit.v1.StudyMaterialsInternalService.ReadExtraction:input_type -> studykit.v1.ReadExtractionRequest
-	0,  // 13: studykit.v1.StudyMaterialsInternalService.GetSourceMedia:input_type -> studykit.v1.GetSourceMediaRequest
-	2,  // 14: studykit.v1.StudyMaterialsInternalService.AuthorizeAudioTranscription:input_type -> studykit.v1.AuthorizeAudioTranscriptionRequest
-	4,  // 15: studykit.v1.StudyMaterialsInternalService.RegisterAudioTranscription:input_type -> studykit.v1.RegisterAudioTranscriptionRequest
-	7,  // 16: studykit.v1.StudyMaterialsInternalService.PersistAudioTranscript:input_type -> studykit.v1.PersistAudioTranscriptRequest
-	9,  // 17: studykit.v1.StudyMaterialsInternalService.ReportAudioTranscriptionFailure:input_type -> studykit.v1.ReportAudioTranscriptionFailureRequest
-	11, // 18: studykit.v1.StudyMaterialsInternalService.GetStudyKitTitleContext:input_type -> studykit.v1.GetStudyKitTitleContextRequest
-	13, // 19: studykit.v1.StudyMaterialsInternalService.GetGenerationControl:input_type -> studykit.v1.GetGenerationControlRequest
-	15, // 20: studykit.v1.StudyKitInternalService.GetExtractionSource:input_type -> studykit.v1.GetExtractionSourceRequest
-	17, // 21: studykit.v1.StudyKitInternalService.BeginExtraction:input_type -> studykit.v1.BeginExtractionRequest
-	19, // 22: studykit.v1.StudyKitInternalService.PersistExtractionBatch:input_type -> studykit.v1.PersistExtractionBatchRequest
-	21, // 23: studykit.v1.StudyKitInternalService.FinalizeExtraction:input_type -> studykit.v1.FinalizeExtractionRequest
-	26, // 24: studykit.v1.StudyKitInternalService.PersistExtraction:input_type -> studykit.v1.PersistExtractionRequest
-	28, // 25: studykit.v1.StudyKitInternalService.ReadExtraction:input_type -> studykit.v1.ReadExtractionRequest
-	0,  // 26: studykit.v1.StudyKitInternalService.GetSourceMedia:input_type -> studykit.v1.GetSourceMediaRequest
-	2,  // 27: studykit.v1.StudyKitInternalService.AuthorizeAudioTranscription:input_type -> studykit.v1.AuthorizeAudioTranscriptionRequest
-	4,  // 28: studykit.v1.StudyKitInternalService.RegisterAudioTranscription:input_type -> studykit.v1.RegisterAudioTranscriptionRequest
-	7,  // 29: studykit.v1.StudyKitInternalService.PersistAudioTranscript:input_type -> studykit.v1.PersistAudioTranscriptRequest
-	9,  // 30: studykit.v1.StudyKitInternalService.ReportAudioTranscriptionFailure:input_type -> studykit.v1.ReportAudioTranscriptionFailureRequest
-	11, // 31: studykit.v1.StudyKitInternalService.GetStudyKitTitleContext:input_type -> studykit.v1.GetStudyKitTitleContextRequest
-	13, // 32: studykit.v1.StudyKitInternalService.GetGenerationControl:input_type -> studykit.v1.GetGenerationControlRequest
-	16, // 33: studykit.v1.StudyMaterialsInternalService.GetExtractionSource:output_type -> studykit.v1.GetExtractionSourceResponse
-	18, // 34: studykit.v1.StudyMaterialsInternalService.BeginExtraction:output_type -> studykit.v1.BeginExtractionResponse
-	20, // 35: studykit.v1.StudyMaterialsInternalService.PersistExtractionBatch:output_type -> studykit.v1.PersistExtractionBatchResponse
-	23, // 36: studykit.v1.StudyMaterialsInternalService.FinalizeExtraction:output_type -> studykit.v1.FinalizeExtractionResponse
-	27, // 37: studykit.v1.StudyMaterialsInternalService.PersistExtraction:output_type -> studykit.v1.PersistExtractionResponse
-	29, // 38: studykit.v1.StudyMaterialsInternalService.ReadExtraction:output_type -> studykit.v1.ReadExtractionResponse
-	1,  // 39: studykit.v1.StudyMaterialsInternalService.GetSourceMedia:output_type -> studykit.v1.GetSourceMediaResponse
-	3,  // 40: studykit.v1.StudyMaterialsInternalService.AuthorizeAudioTranscription:output_type -> studykit.v1.AuthorizeAudioTranscriptionResponse
-	5,  // 41: studykit.v1.StudyMaterialsInternalService.RegisterAudioTranscription:output_type -> studykit.v1.RegisterAudioTranscriptionResponse
-	8,  // 42: studykit.v1.StudyMaterialsInternalService.PersistAudioTranscript:output_type -> studykit.v1.PersistAudioTranscriptResponse
-	10, // 43: studykit.v1.StudyMaterialsInternalService.ReportAudioTranscriptionFailure:output_type -> studykit.v1.ReportAudioTranscriptionFailureResponse
-	12, // 44: studykit.v1.StudyMaterialsInternalService.GetStudyKitTitleContext:output_type -> studykit.v1.GetStudyKitTitleContextResponse
-	14, // 45: studykit.v1.StudyMaterialsInternalService.GetGenerationControl:output_type -> studykit.v1.GetGenerationControlResponse
-	16, // 46: studykit.v1.StudyKitInternalService.GetExtractionSource:output_type -> studykit.v1.GetExtractionSourceResponse
-	18, // 47: studykit.v1.StudyKitInternalService.BeginExtraction:output_type -> studykit.v1.BeginExtractionResponse
-	20, // 48: studykit.v1.StudyKitInternalService.PersistExtractionBatch:output_type -> studykit.v1.PersistExtractionBatchResponse
-	23, // 49: studykit.v1.StudyKitInternalService.FinalizeExtraction:output_type -> studykit.v1.FinalizeExtractionResponse
-	27, // 50: studykit.v1.StudyKitInternalService.PersistExtraction:output_type -> studykit.v1.PersistExtractionResponse
-	29, // 51: studykit.v1.StudyKitInternalService.ReadExtraction:output_type -> studykit.v1.ReadExtractionResponse
-	1,  // 52: studykit.v1.StudyKitInternalService.GetSourceMedia:output_type -> studykit.v1.GetSourceMediaResponse
-	3,  // 53: studykit.v1.StudyKitInternalService.AuthorizeAudioTranscription:output_type -> studykit.v1.AuthorizeAudioTranscriptionResponse
-	5,  // 54: studykit.v1.StudyKitInternalService.RegisterAudioTranscription:output_type -> studykit.v1.RegisterAudioTranscriptionResponse
-	8,  // 55: studykit.v1.StudyKitInternalService.PersistAudioTranscript:output_type -> studykit.v1.PersistAudioTranscriptResponse
-	10, // 56: studykit.v1.StudyKitInternalService.ReportAudioTranscriptionFailure:output_type -> studykit.v1.ReportAudioTranscriptionFailureResponse
-	12, // 57: studykit.v1.StudyKitInternalService.GetStudyKitTitleContext:output_type -> studykit.v1.GetStudyKitTitleContextResponse
-	14, // 58: studykit.v1.StudyKitInternalService.GetGenerationControl:output_type -> studykit.v1.GetGenerationControlResponse
-	33, // [33:59] is the sub-list for method output_type
-	7,  // [7:33] is the sub-list for method input_type
-	7,  // [7:7] is the sub-list for extension type_name
-	7,  // [7:7] is the sub-list for extension extendee
-	0,  // [0:7] is the sub-list for field type_name
+	26, // 3: studykit.v1.ExtractionChunk.layout:type_name -> studykit.v1.ExtractionPageLayout
+	27, // 4: studykit.v1.ExtractionPageLayout.words:type_name -> studykit.v1.ExtractionWord
+	24, // 5: studykit.v1.PersistExtractionRequest.header:type_name -> studykit.v1.ExtractionHeader
+	25, // 6: studykit.v1.PersistExtractionRequest.chunk:type_name -> studykit.v1.ExtractionChunk
+	24, // 7: studykit.v1.ReadExtractionResponse.header:type_name -> studykit.v1.ExtractionHeader
+	25, // 8: studykit.v1.ReadExtractionResponse.chunk:type_name -> studykit.v1.ExtractionChunk
+	15, // 9: studykit.v1.StudyMaterialsInternalService.GetExtractionSource:input_type -> studykit.v1.GetExtractionSourceRequest
+	17, // 10: studykit.v1.StudyMaterialsInternalService.BeginExtraction:input_type -> studykit.v1.BeginExtractionRequest
+	19, // 11: studykit.v1.StudyMaterialsInternalService.PersistExtractionBatch:input_type -> studykit.v1.PersistExtractionBatchRequest
+	21, // 12: studykit.v1.StudyMaterialsInternalService.FinalizeExtraction:input_type -> studykit.v1.FinalizeExtractionRequest
+	28, // 13: studykit.v1.StudyMaterialsInternalService.PersistExtraction:input_type -> studykit.v1.PersistExtractionRequest
+	30, // 14: studykit.v1.StudyMaterialsInternalService.ReadExtraction:input_type -> studykit.v1.ReadExtractionRequest
+	0,  // 15: studykit.v1.StudyMaterialsInternalService.GetSourceMedia:input_type -> studykit.v1.GetSourceMediaRequest
+	2,  // 16: studykit.v1.StudyMaterialsInternalService.AuthorizeAudioTranscription:input_type -> studykit.v1.AuthorizeAudioTranscriptionRequest
+	4,  // 17: studykit.v1.StudyMaterialsInternalService.RegisterAudioTranscription:input_type -> studykit.v1.RegisterAudioTranscriptionRequest
+	7,  // 18: studykit.v1.StudyMaterialsInternalService.PersistAudioTranscript:input_type -> studykit.v1.PersistAudioTranscriptRequest
+	9,  // 19: studykit.v1.StudyMaterialsInternalService.ReportAudioTranscriptionFailure:input_type -> studykit.v1.ReportAudioTranscriptionFailureRequest
+	11, // 20: studykit.v1.StudyMaterialsInternalService.GetStudyKitTitleContext:input_type -> studykit.v1.GetStudyKitTitleContextRequest
+	13, // 21: studykit.v1.StudyMaterialsInternalService.GetGenerationControl:input_type -> studykit.v1.GetGenerationControlRequest
+	15, // 22: studykit.v1.StudyKitInternalService.GetExtractionSource:input_type -> studykit.v1.GetExtractionSourceRequest
+	17, // 23: studykit.v1.StudyKitInternalService.BeginExtraction:input_type -> studykit.v1.BeginExtractionRequest
+	19, // 24: studykit.v1.StudyKitInternalService.PersistExtractionBatch:input_type -> studykit.v1.PersistExtractionBatchRequest
+	21, // 25: studykit.v1.StudyKitInternalService.FinalizeExtraction:input_type -> studykit.v1.FinalizeExtractionRequest
+	28, // 26: studykit.v1.StudyKitInternalService.PersistExtraction:input_type -> studykit.v1.PersistExtractionRequest
+	30, // 27: studykit.v1.StudyKitInternalService.ReadExtraction:input_type -> studykit.v1.ReadExtractionRequest
+	0,  // 28: studykit.v1.StudyKitInternalService.GetSourceMedia:input_type -> studykit.v1.GetSourceMediaRequest
+	2,  // 29: studykit.v1.StudyKitInternalService.AuthorizeAudioTranscription:input_type -> studykit.v1.AuthorizeAudioTranscriptionRequest
+	4,  // 30: studykit.v1.StudyKitInternalService.RegisterAudioTranscription:input_type -> studykit.v1.RegisterAudioTranscriptionRequest
+	7,  // 31: studykit.v1.StudyKitInternalService.PersistAudioTranscript:input_type -> studykit.v1.PersistAudioTranscriptRequest
+	9,  // 32: studykit.v1.StudyKitInternalService.ReportAudioTranscriptionFailure:input_type -> studykit.v1.ReportAudioTranscriptionFailureRequest
+	11, // 33: studykit.v1.StudyKitInternalService.GetStudyKitTitleContext:input_type -> studykit.v1.GetStudyKitTitleContextRequest
+	13, // 34: studykit.v1.StudyKitInternalService.GetGenerationControl:input_type -> studykit.v1.GetGenerationControlRequest
+	16, // 35: studykit.v1.StudyMaterialsInternalService.GetExtractionSource:output_type -> studykit.v1.GetExtractionSourceResponse
+	18, // 36: studykit.v1.StudyMaterialsInternalService.BeginExtraction:output_type -> studykit.v1.BeginExtractionResponse
+	20, // 37: studykit.v1.StudyMaterialsInternalService.PersistExtractionBatch:output_type -> studykit.v1.PersistExtractionBatchResponse
+	23, // 38: studykit.v1.StudyMaterialsInternalService.FinalizeExtraction:output_type -> studykit.v1.FinalizeExtractionResponse
+	29, // 39: studykit.v1.StudyMaterialsInternalService.PersistExtraction:output_type -> studykit.v1.PersistExtractionResponse
+	31, // 40: studykit.v1.StudyMaterialsInternalService.ReadExtraction:output_type -> studykit.v1.ReadExtractionResponse
+	1,  // 41: studykit.v1.StudyMaterialsInternalService.GetSourceMedia:output_type -> studykit.v1.GetSourceMediaResponse
+	3,  // 42: studykit.v1.StudyMaterialsInternalService.AuthorizeAudioTranscription:output_type -> studykit.v1.AuthorizeAudioTranscriptionResponse
+	5,  // 43: studykit.v1.StudyMaterialsInternalService.RegisterAudioTranscription:output_type -> studykit.v1.RegisterAudioTranscriptionResponse
+	8,  // 44: studykit.v1.StudyMaterialsInternalService.PersistAudioTranscript:output_type -> studykit.v1.PersistAudioTranscriptResponse
+	10, // 45: studykit.v1.StudyMaterialsInternalService.ReportAudioTranscriptionFailure:output_type -> studykit.v1.ReportAudioTranscriptionFailureResponse
+	12, // 46: studykit.v1.StudyMaterialsInternalService.GetStudyKitTitleContext:output_type -> studykit.v1.GetStudyKitTitleContextResponse
+	14, // 47: studykit.v1.StudyMaterialsInternalService.GetGenerationControl:output_type -> studykit.v1.GetGenerationControlResponse
+	16, // 48: studykit.v1.StudyKitInternalService.GetExtractionSource:output_type -> studykit.v1.GetExtractionSourceResponse
+	18, // 49: studykit.v1.StudyKitInternalService.BeginExtraction:output_type -> studykit.v1.BeginExtractionResponse
+	20, // 50: studykit.v1.StudyKitInternalService.PersistExtractionBatch:output_type -> studykit.v1.PersistExtractionBatchResponse
+	23, // 51: studykit.v1.StudyKitInternalService.FinalizeExtraction:output_type -> studykit.v1.FinalizeExtractionResponse
+	29, // 52: studykit.v1.StudyKitInternalService.PersistExtraction:output_type -> studykit.v1.PersistExtractionResponse
+	31, // 53: studykit.v1.StudyKitInternalService.ReadExtraction:output_type -> studykit.v1.ReadExtractionResponse
+	1,  // 54: studykit.v1.StudyKitInternalService.GetSourceMedia:output_type -> studykit.v1.GetSourceMediaResponse
+	3,  // 55: studykit.v1.StudyKitInternalService.AuthorizeAudioTranscription:output_type -> studykit.v1.AuthorizeAudioTranscriptionResponse
+	5,  // 56: studykit.v1.StudyKitInternalService.RegisterAudioTranscription:output_type -> studykit.v1.RegisterAudioTranscriptionResponse
+	8,  // 57: studykit.v1.StudyKitInternalService.PersistAudioTranscript:output_type -> studykit.v1.PersistAudioTranscriptResponse
+	10, // 58: studykit.v1.StudyKitInternalService.ReportAudioTranscriptionFailure:output_type -> studykit.v1.ReportAudioTranscriptionFailureResponse
+	12, // 59: studykit.v1.StudyKitInternalService.GetStudyKitTitleContext:output_type -> studykit.v1.GetStudyKitTitleContextResponse
+	14, // 60: studykit.v1.StudyKitInternalService.GetGenerationControl:output_type -> studykit.v1.GetGenerationControlResponse
+	35, // [35:61] is the sub-list for method output_type
+	9,  // [9:35] is the sub-list for method input_type
+	9,  // [9:9] is the sub-list for extension type_name
+	9,  // [9:9] is the sub-list for extension extendee
+	0,  // [0:9] is the sub-list for field type_name
 }
 
 func init() { file_studykit_v1_internal_proto_init() }
@@ -2737,11 +2916,11 @@ func file_studykit_v1_internal_proto_init() {
 		return
 	}
 	file_studykit_v1_internal_proto_msgTypes[25].OneofWrappers = []any{}
-	file_studykit_v1_internal_proto_msgTypes[26].OneofWrappers = []any{
+	file_studykit_v1_internal_proto_msgTypes[28].OneofWrappers = []any{
 		(*PersistExtractionRequest_Header)(nil),
 		(*PersistExtractionRequest_Chunk)(nil),
 	}
-	file_studykit_v1_internal_proto_msgTypes[29].OneofWrappers = []any{
+	file_studykit_v1_internal_proto_msgTypes[31].OneofWrappers = []any{
 		(*ReadExtractionResponse_Header)(nil),
 		(*ReadExtractionResponse_Chunk)(nil),
 	}
@@ -2751,7 +2930,7 @@ func file_studykit_v1_internal_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_studykit_v1_internal_proto_rawDesc), len(file_studykit_v1_internal_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   30,
+			NumMessages:   32,
 			NumExtensions: 0,
 			NumServices:   2,
 		},

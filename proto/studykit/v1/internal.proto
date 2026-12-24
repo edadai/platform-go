@@ -255,6 +255,23 @@ message ExtractionChunk {
   optional int32 token_count = 8;
   string section_ref = 9;
   string metadata_json = 10;
+  ExtractionPageLayout layout = 11;
+}
+
+message ExtractionPageLayout {
+  float width = 1;
+  float height = 2;
+  repeated ExtractionWord words = 3;
+}
+
+message ExtractionWord {
+  string text = 1;
+  float confidence = 2;
+  float x = 3;
+  float y = 4;
+  float width = 5;
+  float height = 6;
+  int32 line = 7;
 }
 
 message PersistExtractionRequest {
