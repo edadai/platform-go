@@ -110,6 +110,12 @@ service SubscriptionBillingApi {
   rpc ListAppleTransactions (ListAppleTransactionsRequest) returns (ListAppleTransactionsResponse);
   rpc ReceiveAppleNotification (ReceiveAppleNotificationRequest) returns (AppleNotificationReceiptResponse);
   rpc ListAppleNotifications (ListAppleNotificationsRequest) returns (ListAppleNotificationsResponse);
+  rpc ConfigureGooglePlayProductMapping (ConfigureGooglePlayProductMappingRequest) returns (GooglePlayProductMappingResponse);
+  rpc ListGooglePlayProductMappings (ListGooglePlayProductMappingsRequest) returns (ListGooglePlayProductMappingsResponse);
+  rpc GetGooglePlayPurchaseContext (GooglePlayPurchaseContextRequest) returns (GooglePlayPurchaseContextResponse);
+  rpc CreateGooglePlayPurchaseReservation (CreateGooglePlayPurchaseReservationRequest) returns (GooglePlayPurchaseReservationResponse);
+  rpc SynchronizeGooglePlayPurchase (SynchronizeGooglePlayPurchaseRequest) returns (GooglePlayPurchaseSyncResponse);
+  rpc ReceiveGooglePlayNotification (ReceiveGooglePlayNotificationRequest) returns (StatusResponse);
 }
 
 message ListPlansRequest {
@@ -126,6 +132,7 @@ message ListPlansRequest {
   // Internal eligibility lookup: public visibility rules, without currency/gateway filtering.
   // Never forwarded from public HTTP query parameters.
   bool eligibility_only = 11;
+  bool google_play_storefront = 12;
 }
 message BillingSummaryRequest {}
 message BillingSummaryResponse {
@@ -324,6 +331,7 @@ message ListPlansResponse {
   FxSuggestion fx_suggestion = 4;
   repeated GatewayCurrencyRoute gateway_routes = 5;
   repeated string ios_external_storefronts = 6;
+  repeated string android_external_storefronts = 7;
 }
 
 message GatewayCurrencyRoute {
@@ -1202,4 +1210,72 @@ message ListPausedPaymentReconciliationsResponse {
 
 message RecheckPaymentReconciliationResponse {
   PaymentReconciliation payment = 1;
+}
+
+message ConfigureGooglePlayProductMappingRequest {
+  string id = 1;
+  string price_id = 2;
+  string package_name = 3;
+  string product_id = 4;
+  string base_plan_id = 5;
+  bool is_enabled = 6;
+  RequestContext context = 7;
+}
+message GooglePlayProductMappingResponse {
+  string id = 1;
+  string plan_id = 2;
+  string price_id = 3;
+  string package_name = 4;
+  string product_id = 5;
+  string base_plan_id = 6;
+  bool is_enabled = 7;
+  string plan_code = 8;
+  string plan_name = 9;
+  string price_code = 10;
+  double price_amount = 11;
+  string price_currency = 12;
+  string price_interval_unit = 13;
+  int32 price_interval_count = 14;
+  bool price_is_active = 15;
+}
+message ListGooglePlayProductMappingsRequest { bool enabled_only = 1; }
+message ListGooglePlayProductMappingsResponse { repeated GooglePlayProductMappingResponse products = 1; }
+message GooglePlayPurchaseContextRequest {
+  string customer_id = 1;
+  RequestContext context = 2;
+  // Edadai product IDs from the authenticated customer's personalization.
+  repeated string eligible_product_ids = 3;
+}
+message GooglePlayPurchaseContextResponse {
+  string obfuscated_account_id = 1;
+  bool eligible = 2;
+  string ineligibility_reason = 3;
+  repeated GooglePlayProductMappingResponse products = 4;
+}
+message CreateGooglePlayPurchaseReservationRequest {
+  string customer_id = 1;
+  string mapping_id = 2;
+  RequestContext context = 3;
+  repeated string eligible_product_ids = 4;
+}
+message GooglePlayPurchaseReservationResponse {
+  string id = 1;
+  string expires_at_utc = 2;
+}
+message SynchronizeGooglePlayPurchaseRequest {
+  string customer_id = 1;
+  string purchase_token = 2;
+  string reservation_id = 3;
+  RequestContext context = 4;
+}
+message GooglePlayPurchaseSyncResponse {
+  string state = 1;
+  bool pending = 2;
+  string message = 3;
+}
+message ReceiveGooglePlayNotificationRequest {
+  string message_id = 1;
+  // The decoded DeveloperNotification JSON from an authenticated Pub/Sub push.
+  string payload_json = 2;
+  RequestContext context = 3;
 }
