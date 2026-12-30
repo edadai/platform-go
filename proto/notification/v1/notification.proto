@@ -1,0 +1,219 @@
+syntax = "proto3";
+
+package edad.notification.v1;
+
+option go_package = "github.com/edadai/platform-go/contracts/notificationv1";
+
+import "google/protobuf/empty.proto";
+import "google/protobuf/timestamp.proto";
+
+// Private interface for the API. Public user IDs and admin permissions come
+// from the authenticated API session, never from client-supplied identities.
+service NotificationService {
+  rpc ListInbox(ListInboxRequest) returns (Inbox);
+  rpc MarkSeen(ItemKey) returns (google.protobuf.Empty);
+  rpc MarkRead(ItemKey) returns (google.protobuf.Empty);
+  rpc MarkAllRead(UserKey) returns (ReadCount);
+  rpc MarkPushOpened(OpenRequest) returns (google.protobuf.Empty);
+  rpc RegisterDevice(Registration) returns (Device);
+  rpc UnregisterDevice(DeviceKey) returns (google.protobuf.Empty);
+  rpc RevokeDevice(Revocation) returns (google.protobuf.Empty);
+  rpc DisableDevices(UserKey) returns (google.protobuf.Empty);
+  rpc RecordActivity(Activity) returns (google.protobuf.Empty);
+  rpc SaveBroadcast(SaveRequest) returns (Broadcast);
+  rpc GetBroadcast(BroadcastKey) returns (Broadcast);
+  rpc ListBroadcasts(google.protobuf.Empty) returns (BroadcastList);
+  rpc ScheduleBroadcast(ScheduleRequest) returns (google.protobuf.Empty);
+  rpc BroadcastReport(BroadcastKey) returns (Report);
+  rpc Estimate(BroadcastContent) returns (EstimateResult);
+  rpc Preview(BroadcastContent) returns (PreviewResult);
+  rpc TestBroadcast(TestRequest) returns (TestResult);
+  rpc ResolveIdentifier(Link) returns (Subscription);
+  rpc Unsubscribe(Link) returns (Subscription);
+  rpc ClickCommunity(CommunityLink) returns (Redirect);
+}
+
+// Only Notifications may call this API-hosted service.
+service NotificationDataService {
+  rpc ListRecipients(AudienceRequest) returns (RecipientPage);
+  rpc UpcomingSessions(SessionRequest) returns (SessionPage);
+  rpc StudyFacts(UserBatch) returns (StudyBatch);
+  rpc ReserveImages(ImageRequest) returns (google.protobuf.Empty);
+}
+
+message UserKey { string user_id = 1; }
+message ItemKey { string user_id = 1; string notification_id = 2; }
+message OpenRequest {
+  string user_id = 1;
+  string notification_id = 2;
+  string delivery_id = 3;
+  string installation_id = 4;
+}
+message ListInboxRequest {
+  string user_id = 1;
+  optional int32 limit = 2;
+  google.protobuf.Timestamp before = 3;
+}
+message InboxItem {
+  string id = 1;
+  string type = 2;
+  string title = 3;
+  string body = 4;
+  string action_path = 5;
+  bytes payload_json = 6;
+  google.protobuf.Timestamp seen_at = 7;
+  google.protobuf.Timestamp read_at = 8;
+  google.protobuf.Timestamp expires_at = 9;
+  google.protobuf.Timestamp created_at = 10;
+  google.protobuf.Timestamp updated_at = 11;
+}
+message Inbox { repeated InboxItem items = 1; int64 unread_count = 2; }
+message ReadCount { int64 updated = 1; }
+message Registration {
+  string user_id = 1;
+  string firebase_installation_id = 2;
+  string installation_id = 3;
+  string platform = 4;
+  string revocation_token = 5;
+}
+message DeviceKey { string user_id = 1; string firebase_installation_id = 2; }
+message Revocation { string revocation_token = 1; }
+message Device {
+  string id = 1;
+  string installation_id = 2;
+  string platform = 3;
+  bool enabled = 4;
+  string revocation_token = 5;
+  google.protobuf.Timestamp last_seen_at = 6;
+  google.protobuf.Timestamp created_at = 7;
+  google.protobuf.Timestamp updated_at = 8;
+}
+message Activity {
+  string user_id = 1;
+  string event_id = 2;
+  string installation_id = 3;
+  string session_id = 4;
+  string kind = 5;
+  google.protobuf.Timestamp occurred_at = 6;
+}
+message BroadcastKey { string id = 1; }
+// The editor document and audience definition are versioned JSON stored as
+// supplied. The service validates the document before scheduling or sending.
+message BroadcastContent { bytes input_json = 1; }
+message SaveRequest { string id = 1; string actor = 2; BroadcastContent content = 3; }
+message Broadcast {
+  string id = 1;
+  BroadcastContent content = 2;
+  string state = 3;
+  google.protobuf.Timestamp scheduled_at = 4;
+  string created_by = 5;
+  google.protobuf.Timestamp created_at = 6;
+  google.protobuf.Timestamp updated_at = 7;
+  string last_error = 8;
+  bool is_schedule = 9;
+  string series_id = 10;
+  int32 occurrence = 11;
+  string schedule_date = 12;
+}
+message BroadcastList { repeated Broadcast items = 1; }
+message ScheduleRequest { string id = 1; google.protobuf.Timestamp at = 2; bool cancel = 3; }
+message DeliveryCount { string channel = 1; string status = 2; int64 count = 3; }
+message Report {
+  int64 recipients = 1;
+  int64 processed = 2;
+  repeated DeliveryCount deliveries = 3;
+  int64 push_open_users = 4;
+  int64 push_open_devices = 5;
+  map<string,int64> destinations = 6;
+  map<string,int64> schedule_skips = 7;
+}
+message EstimateResult { map<string,int64> counts = 1; }
+message PreviewResult { string html = 1; }
+message TestRequest { BroadcastContent content = 1; string user_id = 2; }
+message TestResult { string message_id = 1; string status = 2; }
+message Link { string id = 1; string source = 2; }
+message Subscription { string email = 1; string scope = 2; }
+message CommunityLink { string token = 1; string destination = 2; }
+message Redirect { string url = 1; }
+
+message AudienceRequest {
+  repeated string user_ids = 1;
+  string account_status = 2;
+  string subscription_status = 3;
+  string after_id = 4;
+  int32 page_size = 5;
+  bool include_current_access = 6;
+}
+message Recipient {
+  string user_id = 1;
+  string status = 2;
+  string email = 3;
+  bool email_verified = 4;
+  string first_name = 5;
+  bool has_access = 6;
+  string checkout_state = 7;
+  google.protobuf.Timestamp latest_checkout_at = 8;
+  google.protobuf.Timestamp last_paid_at = 9;
+}
+message RecipientPage { repeated Recipient recipients = 1; string next_id = 2; }
+message SessionRequest {
+  google.protobuf.Timestamp after = 1;
+  google.protobuf.Timestamp through = 2;
+  string after_id = 3;
+}
+message Session {
+  string session_id = 1;
+  string user_id = 2;
+  string plan_id = 3;
+  string plan_title = 4;
+  string activity_type = 5;
+  google.protobuf.Timestamp starts_at = 6;
+}
+message SessionPage { repeated Session sessions = 1; bool has_more = 2; }
+message UserBatch { repeated string user_ids = 1; string study_kit_id = 2; string study_plan_id = 3; bool focus_only = 4; }
+message StudyFact {
+  string user_id = 1;
+  bool pending_deletion = 2;
+  string time_zone = 3;
+  bool in_focus = 4;
+  int32 streak = 5;
+  google.protobuf.Timestamp last_activity = 6;
+  string latest_kit_id = 7;
+  string latest_plan_id = 8;
+  optional int32 preferred_study_time_minutes = 9;
+  bool reminders_enabled = 10;
+  repeated google.protobuf.Timestamp recent_activity_days = 11;
+  bool completed_target_today = 12;
+  string latest_kit_title = 13;
+  google.protobuf.Timestamp exam_date = 14;
+  google.protobuf.Timestamp missed_session_at = 15;
+  string latest_quiz_id = 16;
+  string latest_flashcard_id = 17;
+  bool owns_study_kit = 18;
+  bool owns_study_plan = 19;
+  bool onboarding_completed = 20;
+  bool has_used_focus = 21;
+  bool has_used_tutor = 22;
+  bool has_past_questions = 23;
+  bool quiz_in_progress = 24;
+  bool kit_unfinished = 25;
+  int32 active_minutes_today = 26;
+  google.protobuf.Timestamp last_upload = 27;
+  int32 sessions_today = 28;
+  int32 completed_sessions_today = 29;
+  int32 missed_sessions_3d = 30;
+  int32 total_focus_minutes_today = 31;
+  optional int32 kit_progress_percent = 32;
+  bool all_kits_complete = 33;
+  int32 total_focus_minutes_week = 34;
+  google.protobuf.Timestamp last_focus_at = 35;
+  int32 previous_streak = 36;
+  google.protobuf.Timestamp latest_kit_completed_at = 37;
+  optional int32 last_score_percent = 38;
+  google.protobuf.Timestamp last_quiz_at = 39;
+  bool last_quiz_personal_best = 40;
+  int32 score_improvement = 41; // percentage points since the previous attempt on this quiz
+  string last_attempted_quiz_id = 42;
+}
+message StudyBatch { repeated StudyFact facts = 1; }
+message ImageRequest { string broadcast_id = 1; repeated string urls = 2; }

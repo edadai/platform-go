@@ -29,6 +29,8 @@ service AuthService {
   rpc UpdateProfile(UpdateProfileRequest) returns (GetMeResponse);
   rpc GetUser(GetUserRequest) returns (GetMeResponse);
   rpc ListUsers(ListUsersRequest) returns (ListUsersResponse);
+  // Private, cursor-paged projection for notification eligibility.
+  rpc ListNotificationRecipients(ListNotificationRecipientsRequest) returns (ListNotificationRecipientsResponse);
   rpc GetUserStats(GetUserStatsRequest) returns (GetUserStatsResponse);
   rpc InviteUser(InviteUserRequest) returns (GetMeResponse);
   rpc ResendUserInvite(ResendUserInviteRequest) returns (GenericMessageResponse);
@@ -476,4 +478,25 @@ message UpdateProfileRequest {
   string first_name = 2;
   string last_name = 3;
   RequestContext context = 4;
+}
+
+message ListNotificationRecipientsRequest {
+  // Empty selects the full audience. Explicit lookups accept at most 500 IDs.
+  repeated string user_ids = 1;
+  string account_status = 2;
+  string after_id = 3;
+  int32 page_size = 4;
+}
+
+message NotificationRecipient {
+  string user_id = 1;
+  string first_name = 2;
+  string status = 3;
+  string email = 4;
+  bool email_verified = 5;
+}
+
+message ListNotificationRecipientsResponse {
+  repeated NotificationRecipient recipients = 1;
+  string next_id = 2;
 }
