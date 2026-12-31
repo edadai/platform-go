@@ -117,6 +117,7 @@ const (
 	SubscriptionBillingApi_CreateGooglePlayPurchaseReservation_FullMethodName = "/subscriptionbilling.SubscriptionBillingApi/CreateGooglePlayPurchaseReservation"
 	SubscriptionBillingApi_SynchronizeGooglePlayPurchase_FullMethodName       = "/subscriptionbilling.SubscriptionBillingApi/SynchronizeGooglePlayPurchase"
 	SubscriptionBillingApi_ReceiveGooglePlayNotification_FullMethodName       = "/subscriptionbilling.SubscriptionBillingApi/ReceiveGooglePlayNotification"
+	SubscriptionBillingApi_ListGooglePlayActivity_FullMethodName              = "/subscriptionbilling.SubscriptionBillingApi/ListGooglePlayActivity"
 )
 
 // SubscriptionBillingApiClient is the client API for SubscriptionBillingApi service.
@@ -228,6 +229,7 @@ type SubscriptionBillingApiClient interface {
 	CreateGooglePlayPurchaseReservation(ctx context.Context, in *CreateGooglePlayPurchaseReservationRequest, opts ...grpc.CallOption) (*GooglePlayPurchaseReservationResponse, error)
 	SynchronizeGooglePlayPurchase(ctx context.Context, in *SynchronizeGooglePlayPurchaseRequest, opts ...grpc.CallOption) (*GooglePlayPurchaseSyncResponse, error)
 	ReceiveGooglePlayNotification(ctx context.Context, in *ReceiveGooglePlayNotificationRequest, opts ...grpc.CallOption) (*StatusResponse, error)
+	ListGooglePlayActivity(ctx context.Context, in *ListGooglePlayActivityRequest, opts ...grpc.CallOption) (*ListGooglePlayActivityResponse, error)
 }
 
 type subscriptionBillingApiClient struct {
@@ -1218,6 +1220,16 @@ func (c *subscriptionBillingApiClient) ReceiveGooglePlayNotification(ctx context
 	return out, nil
 }
 
+func (c *subscriptionBillingApiClient) ListGooglePlayActivity(ctx context.Context, in *ListGooglePlayActivityRequest, opts ...grpc.CallOption) (*ListGooglePlayActivityResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListGooglePlayActivityResponse)
+	err := c.cc.Invoke(ctx, SubscriptionBillingApi_ListGooglePlayActivity_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // SubscriptionBillingApiServer is the server API for SubscriptionBillingApi service.
 // All implementations must embed UnimplementedSubscriptionBillingApiServer
 // for forward compatibility.
@@ -1327,6 +1339,7 @@ type SubscriptionBillingApiServer interface {
 	CreateGooglePlayPurchaseReservation(context.Context, *CreateGooglePlayPurchaseReservationRequest) (*GooglePlayPurchaseReservationResponse, error)
 	SynchronizeGooglePlayPurchase(context.Context, *SynchronizeGooglePlayPurchaseRequest) (*GooglePlayPurchaseSyncResponse, error)
 	ReceiveGooglePlayNotification(context.Context, *ReceiveGooglePlayNotificationRequest) (*StatusResponse, error)
+	ListGooglePlayActivity(context.Context, *ListGooglePlayActivityRequest) (*ListGooglePlayActivityResponse, error)
 	mustEmbedUnimplementedSubscriptionBillingApiServer()
 }
 
@@ -1630,6 +1643,9 @@ func (UnimplementedSubscriptionBillingApiServer) SynchronizeGooglePlayPurchase(c
 }
 func (UnimplementedSubscriptionBillingApiServer) ReceiveGooglePlayNotification(context.Context, *ReceiveGooglePlayNotificationRequest) (*StatusResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method ReceiveGooglePlayNotification not implemented")
+}
+func (UnimplementedSubscriptionBillingApiServer) ListGooglePlayActivity(context.Context, *ListGooglePlayActivityRequest) (*ListGooglePlayActivityResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ListGooglePlayActivity not implemented")
 }
 func (UnimplementedSubscriptionBillingApiServer) mustEmbedUnimplementedSubscriptionBillingApiServer() {
 }
@@ -3417,6 +3433,24 @@ func _SubscriptionBillingApi_ReceiveGooglePlayNotification_Handler(srv interface
 	return interceptor(ctx, in, info, handler)
 }
 
+func _SubscriptionBillingApi_ListGooglePlayActivity_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListGooglePlayActivityRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SubscriptionBillingApiServer).ListGooglePlayActivity(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SubscriptionBillingApi_ListGooglePlayActivity_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SubscriptionBillingApiServer).ListGooglePlayActivity(ctx, req.(*ListGooglePlayActivityRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // SubscriptionBillingApi_ServiceDesc is the grpc.ServiceDesc for SubscriptionBillingApi service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -3815,6 +3849,10 @@ var SubscriptionBillingApi_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ReceiveGooglePlayNotification",
 			Handler:    _SubscriptionBillingApi_ReceiveGooglePlayNotification_Handler,
+		},
+		{
+			MethodName: "ListGooglePlayActivity",
+			Handler:    _SubscriptionBillingApi_ListGooglePlayActivity_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

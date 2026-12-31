@@ -116,6 +116,7 @@ service SubscriptionBillingApi {
   rpc CreateGooglePlayPurchaseReservation (CreateGooglePlayPurchaseReservationRequest) returns (GooglePlayPurchaseReservationResponse);
   rpc SynchronizeGooglePlayPurchase (SynchronizeGooglePlayPurchaseRequest) returns (GooglePlayPurchaseSyncResponse);
   rpc ReceiveGooglePlayNotification (ReceiveGooglePlayNotificationRequest) returns (StatusResponse);
+  rpc ListGooglePlayActivity (ListGooglePlayActivityRequest) returns (ListGooglePlayActivityResponse);
 }
 
 message ListPlansRequest {
@@ -1278,4 +1279,24 @@ message ReceiveGooglePlayNotificationRequest {
   // The decoded DeveloperNotification JSON from an authenticated Pub/Sub push.
   string payload_json = 2;
   RequestContext context = 3;
+}
+message ListGooglePlayActivityRequest { int32 limit = 1; }
+message ListGooglePlayActivityResponse { repeated GooglePlayActivityResponse activities = 1; }
+// Admin-safe activity only. Never expose purchase tokens or raw notification payloads.
+message GooglePlayActivityResponse {
+  string id = 1;
+  string customer_id = 2;
+  string product_id = 3;
+  string base_plan_id = 4;
+  string state = 5;
+  string environment = 6;
+  string order_id = 7;
+  bool acknowledged = 8;
+  string subscription_id = 9;
+  string failure_code = 10;
+  string created_at_utc = 11;
+  string updated_at_utc = 12;
+  string expiry_time_utc = 13;
+  string last_notification_at_utc = 14;
+  int32 failure_count = 15;
 }
