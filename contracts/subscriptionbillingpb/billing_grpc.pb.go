@@ -58,6 +58,7 @@ const (
 	SubscriptionBillingApi_ChangePlan_FullMethodName                          = "/subscriptionbilling.SubscriptionBillingApi/ChangePlan"
 	SubscriptionBillingApi_GetSubscriptionStatus_FullMethodName               = "/subscriptionbilling.SubscriptionBillingApi/GetSubscriptionStatus"
 	SubscriptionBillingApi_GetCurrentSubscription_FullMethodName              = "/subscriptionbilling.SubscriptionBillingApi/GetCurrentSubscription"
+	SubscriptionBillingApi_GetCurrentSubscriptionsBatch_FullMethodName        = "/subscriptionbilling.SubscriptionBillingApi/GetCurrentSubscriptionsBatch"
 	SubscriptionBillingApi_CreateComplimentaryAccess_FullMethodName           = "/subscriptionbilling.SubscriptionBillingApi/CreateComplimentaryAccess"
 	SubscriptionBillingApi_ListComplimentaryAccess_FullMethodName             = "/subscriptionbilling.SubscriptionBillingApi/ListComplimentaryAccess"
 	SubscriptionBillingApi_GetCurrentComplimentaryAccess_FullMethodName       = "/subscriptionbilling.SubscriptionBillingApi/GetCurrentComplimentaryAccess"
@@ -167,6 +168,8 @@ type SubscriptionBillingApiClient interface {
 	ChangePlan(ctx context.Context, in *ChangePlanRequest, opts ...grpc.CallOption) (*PlanChangeResponse, error)
 	GetSubscriptionStatus(ctx context.Context, in *EntityIdRequest, opts ...grpc.CallOption) (*SubscriptionStatusResponse, error)
 	GetCurrentSubscription(ctx context.Context, in *CustomerRequest, opts ...grpc.CallOption) (*SubscriptionResponse, error)
+	// One result per distinct requested customer, including those without current access.
+	GetCurrentSubscriptionsBatch(ctx context.Context, in *GetCurrentSubscriptionsBatchRequest, opts ...grpc.CallOption) (*GetCurrentSubscriptionsBatchResponse, error)
 	CreateComplimentaryAccess(ctx context.Context, in *CreateComplimentaryAccessRequest, opts ...grpc.CallOption) (*ComplimentaryAccessResponse, error)
 	ListComplimentaryAccess(ctx context.Context, in *ListComplimentaryAccessRequest, opts ...grpc.CallOption) (*ListComplimentaryAccessResponse, error)
 	GetCurrentComplimentaryAccess(ctx context.Context, in *CustomerRequest, opts ...grpc.CallOption) (*ComplimentaryAccessResponse, error)
@@ -628,6 +631,16 @@ func (c *subscriptionBillingApiClient) GetCurrentSubscription(ctx context.Contex
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(SubscriptionResponse)
 	err := c.cc.Invoke(ctx, SubscriptionBillingApi_GetCurrentSubscription_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *subscriptionBillingApiClient) GetCurrentSubscriptionsBatch(ctx context.Context, in *GetCurrentSubscriptionsBatchRequest, opts ...grpc.CallOption) (*GetCurrentSubscriptionsBatchResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetCurrentSubscriptionsBatchResponse)
+	err := c.cc.Invoke(ctx, SubscriptionBillingApi_GetCurrentSubscriptionsBatch_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -1299,6 +1312,8 @@ type SubscriptionBillingApiServer interface {
 	ChangePlan(context.Context, *ChangePlanRequest) (*PlanChangeResponse, error)
 	GetSubscriptionStatus(context.Context, *EntityIdRequest) (*SubscriptionStatusResponse, error)
 	GetCurrentSubscription(context.Context, *CustomerRequest) (*SubscriptionResponse, error)
+	// One result per distinct requested customer, including those without current access.
+	GetCurrentSubscriptionsBatch(context.Context, *GetCurrentSubscriptionsBatchRequest) (*GetCurrentSubscriptionsBatchResponse, error)
 	CreateComplimentaryAccess(context.Context, *CreateComplimentaryAccessRequest) (*ComplimentaryAccessResponse, error)
 	ListComplimentaryAccess(context.Context, *ListComplimentaryAccessRequest) (*ListComplimentaryAccessResponse, error)
 	GetCurrentComplimentaryAccess(context.Context, *CustomerRequest) (*ComplimentaryAccessResponse, error)
@@ -1492,6 +1507,9 @@ func (UnimplementedSubscriptionBillingApiServer) GetSubscriptionStatus(context.C
 }
 func (UnimplementedSubscriptionBillingApiServer) GetCurrentSubscription(context.Context, *CustomerRequest) (*SubscriptionResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetCurrentSubscription not implemented")
+}
+func (UnimplementedSubscriptionBillingApiServer) GetCurrentSubscriptionsBatch(context.Context, *GetCurrentSubscriptionsBatchRequest) (*GetCurrentSubscriptionsBatchResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetCurrentSubscriptionsBatch not implemented")
 }
 func (UnimplementedSubscriptionBillingApiServer) CreateComplimentaryAccess(context.Context, *CreateComplimentaryAccessRequest) (*ComplimentaryAccessResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method CreateComplimentaryAccess not implemented")
@@ -2399,6 +2417,24 @@ func _SubscriptionBillingApi_GetCurrentSubscription_Handler(srv interface{}, ctx
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(SubscriptionBillingApiServer).GetCurrentSubscription(ctx, req.(*CustomerRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SubscriptionBillingApi_GetCurrentSubscriptionsBatch_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetCurrentSubscriptionsBatchRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SubscriptionBillingApiServer).GetCurrentSubscriptionsBatch(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SubscriptionBillingApi_GetCurrentSubscriptionsBatch_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SubscriptionBillingApiServer).GetCurrentSubscriptionsBatch(ctx, req.(*GetCurrentSubscriptionsBatchRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -3681,6 +3717,10 @@ var SubscriptionBillingApi_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetCurrentSubscription",
 			Handler:    _SubscriptionBillingApi_GetCurrentSubscription_Handler,
+		},
+		{
+			MethodName: "GetCurrentSubscriptionsBatch",
+			Handler:    _SubscriptionBillingApi_GetCurrentSubscriptionsBatch_Handler,
 		},
 		{
 			MethodName: "CreateComplimentaryAccess",

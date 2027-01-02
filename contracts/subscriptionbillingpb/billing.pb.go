@@ -13387,6 +13387,172 @@ func (x *GooglePlayOrderLookupResponse) GetWarning() string {
 	return ""
 }
 
+type GetCurrentSubscriptionsBatchRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	CustomerIds   []string               `protobuf:"bytes,1,rep,name=customer_ids,json=customerIds,proto3" json:"customer_ids,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetCurrentSubscriptionsBatchRequest) Reset() {
+	*x = GetCurrentSubscriptionsBatchRequest{}
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[165]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetCurrentSubscriptionsBatchRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetCurrentSubscriptionsBatchRequest) ProtoMessage() {}
+
+func (x *GetCurrentSubscriptionsBatchRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[165]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetCurrentSubscriptionsBatchRequest.ProtoReflect.Descriptor instead.
+func (*GetCurrentSubscriptionsBatchRequest) Descriptor() ([]byte, []int) {
+	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{165}
+}
+
+func (x *GetCurrentSubscriptionsBatchRequest) GetCustomerIds() []string {
+	if x != nil {
+		return x.CustomerIds
+	}
+	return nil
+}
+
+type CurrentSubscriptionStatus struct {
+	state      protoimpl.MessageState `protogen:"open.v1"`
+	CustomerId string                 `protobuf:"bytes,1,opt,name=customer_id,json=customerId,proto3" json:"customer_id,omitempty"`
+	// Mirrors GetCurrentSubscription. Empty means no current subscription.
+	Status string `protobuf:"bytes,2,opt,name=status,proto3" json:"status,omitempty"`
+	// One of paid, pending, unpaid, unknown. Empty is not a negative result.
+	CheckoutState       string `protobuf:"bytes,3,opt,name=checkout_state,json=checkoutState,proto3" json:"checkout_state,omitempty"`
+	LatestCheckoutAtUtc string `protobuf:"bytes,4,opt,name=latest_checkout_at_utc,json=latestCheckoutAtUtc,proto3" json:"latest_checkout_at_utc,omitempty"`
+	LastPaidAtUtc       string `protobuf:"bytes,5,opt,name=last_paid_at_utc,json=lastPaidAtUtc,proto3" json:"last_paid_at_utc,omitempty"`
+	unknownFields       protoimpl.UnknownFields
+	sizeCache           protoimpl.SizeCache
+}
+
+func (x *CurrentSubscriptionStatus) Reset() {
+	*x = CurrentSubscriptionStatus{}
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[166]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CurrentSubscriptionStatus) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CurrentSubscriptionStatus) ProtoMessage() {}
+
+func (x *CurrentSubscriptionStatus) ProtoReflect() protoreflect.Message {
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[166]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CurrentSubscriptionStatus.ProtoReflect.Descriptor instead.
+func (*CurrentSubscriptionStatus) Descriptor() ([]byte, []int) {
+	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{166}
+}
+
+func (x *CurrentSubscriptionStatus) GetCustomerId() string {
+	if x != nil {
+		return x.CustomerId
+	}
+	return ""
+}
+
+func (x *CurrentSubscriptionStatus) GetStatus() string {
+	if x != nil {
+		return x.Status
+	}
+	return ""
+}
+
+func (x *CurrentSubscriptionStatus) GetCheckoutState() string {
+	if x != nil {
+		return x.CheckoutState
+	}
+	return ""
+}
+
+func (x *CurrentSubscriptionStatus) GetLatestCheckoutAtUtc() string {
+	if x != nil {
+		return x.LatestCheckoutAtUtc
+	}
+	return ""
+}
+
+func (x *CurrentSubscriptionStatus) GetLastPaidAtUtc() string {
+	if x != nil {
+		return x.LastPaidAtUtc
+	}
+	return ""
+}
+
+type GetCurrentSubscriptionsBatchResponse struct {
+	state         protoimpl.MessageState       `protogen:"open.v1"`
+	Subscriptions []*CurrentSubscriptionStatus `protobuf:"bytes,1,rep,name=subscriptions,proto3" json:"subscriptions,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetCurrentSubscriptionsBatchResponse) Reset() {
+	*x = GetCurrentSubscriptionsBatchResponse{}
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[167]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetCurrentSubscriptionsBatchResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetCurrentSubscriptionsBatchResponse) ProtoMessage() {}
+
+func (x *GetCurrentSubscriptionsBatchResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_subscriptionbilling_billing_proto_msgTypes[167]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetCurrentSubscriptionsBatchResponse.ProtoReflect.Descriptor instead.
+func (*GetCurrentSubscriptionsBatchResponse) Descriptor() ([]byte, []int) {
+	return file_subscriptionbilling_billing_proto_rawDescGZIP(), []int{167}
+}
+
+func (x *GetCurrentSubscriptionsBatchResponse) GetSubscriptions() []*CurrentSubscriptionStatus {
+	if x != nil {
+		return x.Subscriptions
+	}
+	return nil
+}
+
 var File_subscriptionbilling_billing_proto protoreflect.FileDescriptor
 
 const file_subscriptionbilling_billing_proto_rawDesc = "" +
@@ -14661,7 +14827,18 @@ const file_subscriptionbilling_billing_proto_rawDesc = "" +
 	"\x0eexpires_at_utc\x18\x0e \x01(\tR\fexpiresAtUtc\x12\x16\n" +
 	"\x06access\x18\x0f \x01(\tR\x06access\x12&\n" +
 	"\x0flatest_order_id\x18\x10 \x01(\tR\rlatestOrderId\x12\x18\n" +
-	"\awarning\x18\x11 \x01(\tR\awarning2\xe0\\\n" +
+	"\awarning\x18\x11 \x01(\tR\awarning\"H\n" +
+	"#GetCurrentSubscriptionsBatchRequest\x12!\n" +
+	"\fcustomer_ids\x18\x01 \x03(\tR\vcustomerIds\"\xd9\x01\n" +
+	"\x19CurrentSubscriptionStatus\x12\x1f\n" +
+	"\vcustomer_id\x18\x01 \x01(\tR\n" +
+	"customerId\x12\x16\n" +
+	"\x06status\x18\x02 \x01(\tR\x06status\x12%\n" +
+	"\x0echeckout_state\x18\x03 \x01(\tR\rcheckoutState\x123\n" +
+	"\x16latest_checkout_at_utc\x18\x04 \x01(\tR\x13latestCheckoutAtUtc\x12'\n" +
+	"\x10last_paid_at_utc\x18\x05 \x01(\tR\rlastPaidAtUtc\"|\n" +
+	"$GetCurrentSubscriptionsBatchResponse\x12T\n" +
+	"\rsubscriptions\x18\x01 \x03(\v2..subscriptionbilling.CurrentSubscriptionStatusR\rsubscriptions2\xf6]\n" +
 	"\x16SubscriptionBillingApi\x12_\n" +
 	"\rCreateProduct\x12).subscriptionbilling.CreateProductRequest\x1a#.subscriptionbilling.EntityResponse\x12`\n" +
 	"\rUpdateProduct\x12).subscriptionbilling.UpdateProductRequest\x1a$.subscriptionbilling.ProductResponse\x12]\n" +
@@ -14705,7 +14882,8 @@ const file_subscriptionbilling_billing_proto_rawDesc = "" +
 	"\n" +
 	"ChangePlan\x12&.subscriptionbilling.ChangePlanRequest\x1a'.subscriptionbilling.PlanChangeResponse\x12n\n" +
 	"\x15GetSubscriptionStatus\x12$.subscriptionbilling.EntityIdRequest\x1a/.subscriptionbilling.SubscriptionStatusResponse\x12i\n" +
-	"\x16GetCurrentSubscription\x12$.subscriptionbilling.CustomerRequest\x1a).subscriptionbilling.SubscriptionResponse\x12\x84\x01\n" +
+	"\x16GetCurrentSubscription\x12$.subscriptionbilling.CustomerRequest\x1a).subscriptionbilling.SubscriptionResponse\x12\x93\x01\n" +
+	"\x1cGetCurrentSubscriptionsBatch\x128.subscriptionbilling.GetCurrentSubscriptionsBatchRequest\x1a9.subscriptionbilling.GetCurrentSubscriptionsBatchResponse\x12\x84\x01\n" +
 	"\x19CreateComplimentaryAccess\x125.subscriptionbilling.CreateComplimentaryAccessRequest\x1a0.subscriptionbilling.ComplimentaryAccessResponse\x12\x84\x01\n" +
 	"\x17ListComplimentaryAccess\x123.subscriptionbilling.ListComplimentaryAccessRequest\x1a4.subscriptionbilling.ListComplimentaryAccessResponse\x12w\n" +
 	"\x1dGetCurrentComplimentaryAccess\x12$.subscriptionbilling.CustomerRequest\x1a0.subscriptionbilling.ComplimentaryAccessResponse\x12\x84\x01\n" +
@@ -14784,7 +14962,7 @@ func file_subscriptionbilling_billing_proto_rawDescGZIP() []byte {
 	return file_subscriptionbilling_billing_proto_rawDescData
 }
 
-var file_subscriptionbilling_billing_proto_msgTypes = make([]protoimpl.MessageInfo, 165)
+var file_subscriptionbilling_billing_proto_msgTypes = make([]protoimpl.MessageInfo, 168)
 var file_subscriptionbilling_billing_proto_goTypes = []any{
 	(*ListPlansRequest)(nil),                           // 0: subscriptionbilling.ListPlansRequest
 	(*BillingSummaryRequest)(nil),                      // 1: subscriptionbilling.BillingSummaryRequest
@@ -14951,6 +15129,9 @@ var file_subscriptionbilling_billing_proto_goTypes = []any{
 	(*StoreActivityItem)(nil),                          // 162: subscriptionbilling.StoreActivityItem
 	(*LookupGooglePlayOrderRequest)(nil),               // 163: subscriptionbilling.LookupGooglePlayOrderRequest
 	(*GooglePlayOrderLookupResponse)(nil),              // 164: subscriptionbilling.GooglePlayOrderLookupResponse
+	(*GetCurrentSubscriptionsBatchRequest)(nil),        // 165: subscriptionbilling.GetCurrentSubscriptionsBatchRequest
+	(*CurrentSubscriptionStatus)(nil),                  // 166: subscriptionbilling.CurrentSubscriptionStatus
+	(*GetCurrentSubscriptionsBatchResponse)(nil),       // 167: subscriptionbilling.GetCurrentSubscriptionsBatchResponse
 }
 var file_subscriptionbilling_billing_proto_depIdxs = []int32{
 	8,   // 0: subscriptionbilling.SubscriptionStatsResponse.plan_breakdown:type_name -> subscriptionbilling.SubscriptionPlanBreakdownRow
@@ -15066,213 +15247,216 @@ var file_subscriptionbilling_billing_proto_depIdxs = []int32{
 	37,  // 110: subscriptionbilling.ReceiveGooglePlayNotificationRequest.context:type_name -> subscriptionbilling.RequestContext
 	159, // 111: subscriptionbilling.ListGooglePlayActivityResponse.activities:type_name -> subscriptionbilling.GooglePlayActivityResponse
 	162, // 112: subscriptionbilling.ListStoreActivityResponse.items:type_name -> subscriptionbilling.StoreActivityItem
-	41,  // 113: subscriptionbilling.SubscriptionBillingApi.CreateProduct:input_type -> subscriptionbilling.CreateProductRequest
-	118, // 114: subscriptionbilling.SubscriptionBillingApi.UpdateProduct:input_type -> subscriptionbilling.UpdateProductRequest
-	38,  // 115: subscriptionbilling.SubscriptionBillingApi.ActivateProduct:input_type -> subscriptionbilling.EntityIdRequest
-	38,  // 116: subscriptionbilling.SubscriptionBillingApi.DeactivateProduct:input_type -> subscriptionbilling.EntityIdRequest
-	42,  // 117: subscriptionbilling.SubscriptionBillingApi.CreatePlan:input_type -> subscriptionbilling.CreatePlanRequest
-	43,  // 118: subscriptionbilling.SubscriptionBillingApi.CreatePrice:input_type -> subscriptionbilling.CreatePriceRequest
-	38,  // 119: subscriptionbilling.SubscriptionBillingApi.SetDefaultPrice:input_type -> subscriptionbilling.EntityIdRequest
-	38,  // 120: subscriptionbilling.SubscriptionBillingApi.DeactivatePrice:input_type -> subscriptionbilling.EntityIdRequest
-	44,  // 121: subscriptionbilling.SubscriptionBillingApi.CreateOffer:input_type -> subscriptionbilling.CreateOfferRequest
-	46,  // 122: subscriptionbilling.SubscriptionBillingApi.UpdateOffer:input_type -> subscriptionbilling.UpdateOfferRequest
-	47,  // 123: subscriptionbilling.SubscriptionBillingApi.ConfigureOfferPhase:input_type -> subscriptionbilling.ConfigureOfferPhaseRequest
-	48,  // 124: subscriptionbilling.SubscriptionBillingApi.ConfigureCatalogPresentation:input_type -> subscriptionbilling.ConfigureCatalogPresentationRequest
-	38,  // 125: subscriptionbilling.SubscriptionBillingApi.EnableOffer:input_type -> subscriptionbilling.EntityIdRequest
-	38,  // 126: subscriptionbilling.SubscriptionBillingApi.DisableOffer:input_type -> subscriptionbilling.EntityIdRequest
-	49,  // 127: subscriptionbilling.SubscriptionBillingApi.AttachEntitlementToPlan:input_type -> subscriptionbilling.AttachEntitlementToPlanRequest
-	50,  // 128: subscriptionbilling.SubscriptionBillingApi.UpsertPlanEntitlement:input_type -> subscriptionbilling.UpsertPlanEntitlementRequest
-	51,  // 129: subscriptionbilling.SubscriptionBillingApi.ConfigureOfferPolicy:input_type -> subscriptionbilling.ConfigureOfferPolicyRequest
-	52,  // 130: subscriptionbilling.SubscriptionBillingApi.ConfigureBillingPolicy:input_type -> subscriptionbilling.ConfigureBillingPolicyRequest
-	1,   // 131: subscriptionbilling.SubscriptionBillingApi.GetBillingSummary:input_type -> subscriptionbilling.BillingSummaryRequest
-	3,   // 132: subscriptionbilling.SubscriptionBillingApi.GetSubscriptionStats:input_type -> subscriptionbilling.SubscriptionStatsRequest
-	10,  // 133: subscriptionbilling.SubscriptionBillingApi.GetChurnStats:input_type -> subscriptionbilling.ChurnStatsRequest
-	14,  // 134: subscriptionbilling.SubscriptionBillingApi.GetPaymentStats:input_type -> subscriptionbilling.PaymentStatsRequest
-	16,  // 135: subscriptionbilling.SubscriptionBillingApi.ListProducts:input_type -> subscriptionbilling.ListProductsRequest
-	0,   // 136: subscriptionbilling.SubscriptionBillingApi.ListPlans:input_type -> subscriptionbilling.ListPlansRequest
-	38,  // 137: subscriptionbilling.SubscriptionBillingApi.GetPlan:input_type -> subscriptionbilling.EntityIdRequest
-	38,  // 138: subscriptionbilling.SubscriptionBillingApi.ListPlanPrices:input_type -> subscriptionbilling.EntityIdRequest
-	29,  // 139: subscriptionbilling.SubscriptionBillingApi.ListOffers:input_type -> subscriptionbilling.ListOffersRequest
-	34,  // 140: subscriptionbilling.SubscriptionBillingApi.ListBillingPolicies:input_type -> subscriptionbilling.ListPoliciesRequest
-	19,  // 141: subscriptionbilling.SubscriptionBillingApi.UpdatePlan:input_type -> subscriptionbilling.UpdatePlanRequest
-	38,  // 142: subscriptionbilling.SubscriptionBillingApi.PublishPlan:input_type -> subscriptionbilling.EntityIdRequest
-	38,  // 143: subscriptionbilling.SubscriptionBillingApi.ArchivePlan:input_type -> subscriptionbilling.EntityIdRequest
-	40,  // 144: subscriptionbilling.SubscriptionBillingApi.ListSubscriptions:input_type -> subscriptionbilling.ListSubscriptionsRequest
-	53,  // 145: subscriptionbilling.SubscriptionBillingApi.StartSubscription:input_type -> subscriptionbilling.StartSubscriptionRequest
-	38,  // 146: subscriptionbilling.SubscriptionBillingApi.CancelSubscription:input_type -> subscriptionbilling.EntityIdRequest
-	38,  // 147: subscriptionbilling.SubscriptionBillingApi.ScheduleSubscriptionCancellation:input_type -> subscriptionbilling.EntityIdRequest
-	38,  // 148: subscriptionbilling.SubscriptionBillingApi.ResumeSubscription:input_type -> subscriptionbilling.EntityIdRequest
-	58,  // 149: subscriptionbilling.SubscriptionBillingApi.ChangePlan:input_type -> subscriptionbilling.ChangePlanRequest
-	38,  // 150: subscriptionbilling.SubscriptionBillingApi.GetSubscriptionStatus:input_type -> subscriptionbilling.EntityIdRequest
-	39,  // 151: subscriptionbilling.SubscriptionBillingApi.GetCurrentSubscription:input_type -> subscriptionbilling.CustomerRequest
-	54,  // 152: subscriptionbilling.SubscriptionBillingApi.CreateComplimentaryAccess:input_type -> subscriptionbilling.CreateComplimentaryAccessRequest
-	55,  // 153: subscriptionbilling.SubscriptionBillingApi.ListComplimentaryAccess:input_type -> subscriptionbilling.ListComplimentaryAccessRequest
-	39,  // 154: subscriptionbilling.SubscriptionBillingApi.GetCurrentComplimentaryAccess:input_type -> subscriptionbilling.CustomerRequest
-	56,  // 155: subscriptionbilling.SubscriptionBillingApi.ExtendComplimentaryAccess:input_type -> subscriptionbilling.ExtendComplimentaryAccessRequest
-	57,  // 156: subscriptionbilling.SubscriptionBillingApi.RevokeComplimentaryAccess:input_type -> subscriptionbilling.RevokeComplimentaryAccessRequest
-	59,  // 157: subscriptionbilling.SubscriptionBillingApi.CheckEntitlement:input_type -> subscriptionbilling.CheckEntitlementRequest
-	38,  // 158: subscriptionbilling.SubscriptionBillingApi.GetEntitlementSnapshot:input_type -> subscriptionbilling.EntityIdRequest
-	38,  // 159: subscriptionbilling.SubscriptionBillingApi.RefreshEntitlementSnapshot:input_type -> subscriptionbilling.EntityIdRequest
-	60,  // 160: subscriptionbilling.SubscriptionBillingApi.RecordUsage:input_type -> subscriptionbilling.RecordUsageRequest
-	61,  // 161: subscriptionbilling.SubscriptionBillingApi.CreateInvoice:input_type -> subscriptionbilling.CreateInvoiceRequest
-	38,  // 162: subscriptionbilling.SubscriptionBillingApi.GetInvoice:input_type -> subscriptionbilling.EntityIdRequest
-	106, // 163: subscriptionbilling.SubscriptionBillingApi.ListAllInvoices:input_type -> subscriptionbilling.ListBillingDocumentsRequest
-	39,  // 164: subscriptionbilling.SubscriptionBillingApi.ListInvoices:input_type -> subscriptionbilling.CustomerRequest
-	38,  // 165: subscriptionbilling.SubscriptionBillingApi.MarkManualInvoicePaid:input_type -> subscriptionbilling.EntityIdRequest
-	62,  // 166: subscriptionbilling.SubscriptionBillingApi.VoidAbandonedCheckout:input_type -> subscriptionbilling.VoidAbandonedCheckoutRequest
-	65,  // 167: subscriptionbilling.SubscriptionBillingApi.PayInvoice:input_type -> subscriptionbilling.PayInvoiceRequest
-	66,  // 168: subscriptionbilling.SubscriptionBillingApi.CreateInvoiceCheckout:input_type -> subscriptionbilling.CreateInvoiceCheckoutRequest
-	68,  // 169: subscriptionbilling.SubscriptionBillingApi.CreateCardVerificationCheckout:input_type -> subscriptionbilling.CreateCardVerificationCheckoutRequest
-	67,  // 170: subscriptionbilling.SubscriptionBillingApi.CreateUpcomingCheckout:input_type -> subscriptionbilling.CreateUpcomingCheckoutRequest
-	38,  // 171: subscriptionbilling.SubscriptionBillingApi.GetPayment:input_type -> subscriptionbilling.EntityIdRequest
-	106, // 172: subscriptionbilling.SubscriptionBillingApi.ListPayments:input_type -> subscriptionbilling.ListBillingDocumentsRequest
-	63,  // 173: subscriptionbilling.SubscriptionBillingApi.RefundPayment:input_type -> subscriptionbilling.RefundPaymentRequest
-	64,  // 174: subscriptionbilling.SubscriptionBillingApi.RetryPayment:input_type -> subscriptionbilling.RetryPaymentRequest
-	69,  // 175: subscriptionbilling.SubscriptionBillingApi.ListPaymentRetryQueue:input_type -> subscriptionbilling.ListPaymentRetryQueueRequest
-	73,  // 176: subscriptionbilling.SubscriptionBillingApi.ProcessPaymentRetryQueue:input_type -> subscriptionbilling.ProcessPaymentRetryQueueRequest
-	75,  // 177: subscriptionbilling.SubscriptionBillingApi.CancelPaymentRetry:input_type -> subscriptionbilling.CancelPaymentRetryRequest
-	76,  // 178: subscriptionbilling.SubscriptionBillingApi.ListPaymentReviewCases:input_type -> subscriptionbilling.ListPaymentReviewCasesRequest
-	77,  // 179: subscriptionbilling.SubscriptionBillingApi.ResolvePaymentReviewCase:input_type -> subscriptionbilling.ResolvePaymentReviewCaseRequest
-	78,  // 180: subscriptionbilling.SubscriptionBillingApi.RecordPaymentReviewRefund:input_type -> subscriptionbilling.RecordPaymentReviewRefundRequest
-	141, // 181: subscriptionbilling.SubscriptionBillingApi.ListPausedPaymentReconciliations:input_type -> subscriptionbilling.ListPausedPaymentReconciliationsRequest
-	142, // 182: subscriptionbilling.SubscriptionBillingApi.RecheckPaymentReconciliation:input_type -> subscriptionbilling.RecheckPaymentReconciliationRequest
-	81,  // 183: subscriptionbilling.SubscriptionBillingApi.PreviewSubscriptionReconciliation:input_type -> subscriptionbilling.SubscriptionReconciliationPreviewRequest
-	82,  // 184: subscriptionbilling.SubscriptionBillingApi.ApplySubscriptionReconciliation:input_type -> subscriptionbilling.ApplySubscriptionReconciliationRequest
-	85,  // 185: subscriptionbilling.SubscriptionBillingApi.PreviewRenewalPaymentReconciliation:input_type -> subscriptionbilling.RenewalPaymentReconciliationPreviewRequest
-	86,  // 186: subscriptionbilling.SubscriptionBillingApi.ApplyRenewalPaymentReconciliation:input_type -> subscriptionbilling.ApplyRenewalPaymentReconciliationRequest
-	111, // 187: subscriptionbilling.SubscriptionBillingApi.ListLedgerAccounts:input_type -> subscriptionbilling.ListLedgerAccountsRequest
-	114, // 188: subscriptionbilling.SubscriptionBillingApi.ListLedgerTransactions:input_type -> subscriptionbilling.ListLedgerTransactionsRequest
-	89,  // 189: subscriptionbilling.SubscriptionBillingApi.CreateCheckout:input_type -> subscriptionbilling.CreateCheckoutRequest
-	139, // 190: subscriptionbilling.SubscriptionBillingApi.ResolveCheckoutLaunch:input_type -> subscriptionbilling.ResolveCheckoutLaunchRequest
-	90,  // 191: subscriptionbilling.SubscriptionBillingApi.GetPaymentStatusByReference:input_type -> subscriptionbilling.PaymentReferenceRequest
-	90,  // 192: subscriptionbilling.SubscriptionBillingApi.VerifyPaymentReference:input_type -> subscriptionbilling.PaymentReferenceRequest
-	91,  // 193: subscriptionbilling.SubscriptionBillingApi.ReceivePaystackWebhook:input_type -> subscriptionbilling.ReceivePaystackWebhookRequest
-	92,  // 194: subscriptionbilling.SubscriptionBillingApi.ReceiveFlutterwaveWebhook:input_type -> subscriptionbilling.ReceiveFlutterwaveWebhookRequest
-	93,  // 195: subscriptionbilling.SubscriptionBillingApi.ReceiveBachsWebhook:input_type -> subscriptionbilling.ReceiveBachsWebhookRequest
-	119, // 196: subscriptionbilling.SubscriptionBillingApi.ConfigureAppleProductMapping:input_type -> subscriptionbilling.ConfigureAppleProductMappingRequest
-	123, // 197: subscriptionbilling.SubscriptionBillingApi.ListAppleProductMappings:input_type -> subscriptionbilling.ListAppleProductMappingsRequest
-	125, // 198: subscriptionbilling.SubscriptionBillingApi.GetApplePurchaseContext:input_type -> subscriptionbilling.ApplePurchaseContextRequest
-	127, // 199: subscriptionbilling.SubscriptionBillingApi.CreateApplePurchaseReservation:input_type -> subscriptionbilling.CreateApplePurchaseReservationRequest
-	129, // 200: subscriptionbilling.SubscriptionBillingApi.SynchronizeAppleTransaction:input_type -> subscriptionbilling.SynchronizeAppleTransactionRequest
-	120, // 201: subscriptionbilling.SubscriptionBillingApi.ResolveAppleTransactionOwner:input_type -> subscriptionbilling.ResolveAppleTransactionOwnerRequest
-	132, // 202: subscriptionbilling.SubscriptionBillingApi.ListAppleTransactions:input_type -> subscriptionbilling.ListAppleTransactionsRequest
-	134, // 203: subscriptionbilling.SubscriptionBillingApi.ReceiveAppleNotification:input_type -> subscriptionbilling.ReceiveAppleNotificationRequest
-	136, // 204: subscriptionbilling.SubscriptionBillingApi.ListAppleNotifications:input_type -> subscriptionbilling.ListAppleNotificationsRequest
-	146, // 205: subscriptionbilling.SubscriptionBillingApi.ConfigureGooglePlayProductMapping:input_type -> subscriptionbilling.ConfigureGooglePlayProductMappingRequest
-	148, // 206: subscriptionbilling.SubscriptionBillingApi.ListGooglePlayProductMappings:input_type -> subscriptionbilling.ListGooglePlayProductMappingsRequest
-	150, // 207: subscriptionbilling.SubscriptionBillingApi.GetGooglePlayPurchaseContext:input_type -> subscriptionbilling.GooglePlayPurchaseContextRequest
-	152, // 208: subscriptionbilling.SubscriptionBillingApi.CreateGooglePlayPurchaseReservation:input_type -> subscriptionbilling.CreateGooglePlayPurchaseReservationRequest
-	154, // 209: subscriptionbilling.SubscriptionBillingApi.SynchronizeGooglePlayPurchase:input_type -> subscriptionbilling.SynchronizeGooglePlayPurchaseRequest
-	156, // 210: subscriptionbilling.SubscriptionBillingApi.ReceiveGooglePlayNotification:input_type -> subscriptionbilling.ReceiveGooglePlayNotificationRequest
-	157, // 211: subscriptionbilling.SubscriptionBillingApi.ListGooglePlayActivity:input_type -> subscriptionbilling.ListGooglePlayActivityRequest
-	160, // 212: subscriptionbilling.SubscriptionBillingApi.ListStoreActivity:input_type -> subscriptionbilling.ListStoreActivityRequest
-	163, // 213: subscriptionbilling.SubscriptionBillingApi.LookupGooglePlayOrder:input_type -> subscriptionbilling.LookupGooglePlayOrderRequest
-	94,  // 214: subscriptionbilling.SubscriptionBillingApi.CreateProduct:output_type -> subscriptionbilling.EntityResponse
-	17,  // 215: subscriptionbilling.SubscriptionBillingApi.UpdateProduct:output_type -> subscriptionbilling.ProductResponse
-	17,  // 216: subscriptionbilling.SubscriptionBillingApi.ActivateProduct:output_type -> subscriptionbilling.ProductResponse
-	17,  // 217: subscriptionbilling.SubscriptionBillingApi.DeactivateProduct:output_type -> subscriptionbilling.ProductResponse
-	94,  // 218: subscriptionbilling.SubscriptionBillingApi.CreatePlan:output_type -> subscriptionbilling.EntityResponse
-	94,  // 219: subscriptionbilling.SubscriptionBillingApi.CreatePrice:output_type -> subscriptionbilling.EntityResponse
-	24,  // 220: subscriptionbilling.SubscriptionBillingApi.SetDefaultPrice:output_type -> subscriptionbilling.PriceResponse
-	24,  // 221: subscriptionbilling.SubscriptionBillingApi.DeactivatePrice:output_type -> subscriptionbilling.PriceResponse
-	94,  // 222: subscriptionbilling.SubscriptionBillingApi.CreateOffer:output_type -> subscriptionbilling.EntityResponse
-	32,  // 223: subscriptionbilling.SubscriptionBillingApi.UpdateOffer:output_type -> subscriptionbilling.OfferResponse
-	94,  // 224: subscriptionbilling.SubscriptionBillingApi.ConfigureOfferPhase:output_type -> subscriptionbilling.EntityResponse
-	94,  // 225: subscriptionbilling.SubscriptionBillingApi.ConfigureCatalogPresentation:output_type -> subscriptionbilling.EntityResponse
-	94,  // 226: subscriptionbilling.SubscriptionBillingApi.EnableOffer:output_type -> subscriptionbilling.EntityResponse
-	94,  // 227: subscriptionbilling.SubscriptionBillingApi.DisableOffer:output_type -> subscriptionbilling.EntityResponse
-	94,  // 228: subscriptionbilling.SubscriptionBillingApi.AttachEntitlementToPlan:output_type -> subscriptionbilling.EntityResponse
-	26,  // 229: subscriptionbilling.SubscriptionBillingApi.UpsertPlanEntitlement:output_type -> subscriptionbilling.PlanEntitlementResponse
-	94,  // 230: subscriptionbilling.SubscriptionBillingApi.ConfigureOfferPolicy:output_type -> subscriptionbilling.EntityResponse
-	94,  // 231: subscriptionbilling.SubscriptionBillingApi.ConfigureBillingPolicy:output_type -> subscriptionbilling.EntityResponse
-	2,   // 232: subscriptionbilling.SubscriptionBillingApi.GetBillingSummary:output_type -> subscriptionbilling.BillingSummaryResponse
-	4,   // 233: subscriptionbilling.SubscriptionBillingApi.GetSubscriptionStats:output_type -> subscriptionbilling.SubscriptionStatsResponse
-	11,  // 234: subscriptionbilling.SubscriptionBillingApi.GetChurnStats:output_type -> subscriptionbilling.ChurnStatsResponse
-	15,  // 235: subscriptionbilling.SubscriptionBillingApi.GetPaymentStats:output_type -> subscriptionbilling.PaymentStatsResponse
-	18,  // 236: subscriptionbilling.SubscriptionBillingApi.ListProducts:output_type -> subscriptionbilling.ListProductsResponse
-	21,  // 237: subscriptionbilling.SubscriptionBillingApi.ListPlans:output_type -> subscriptionbilling.ListPlansResponse
-	28,  // 238: subscriptionbilling.SubscriptionBillingApi.GetPlan:output_type -> subscriptionbilling.PlanDetailResponse
-	25,  // 239: subscriptionbilling.SubscriptionBillingApi.ListPlanPrices:output_type -> subscriptionbilling.ListPricesResponse
-	33,  // 240: subscriptionbilling.SubscriptionBillingApi.ListOffers:output_type -> subscriptionbilling.ListOffersResponse
-	36,  // 241: subscriptionbilling.SubscriptionBillingApi.ListBillingPolicies:output_type -> subscriptionbilling.ListBillingPoliciesResponse
-	20,  // 242: subscriptionbilling.SubscriptionBillingApi.UpdatePlan:output_type -> subscriptionbilling.PlanResponse
-	20,  // 243: subscriptionbilling.SubscriptionBillingApi.PublishPlan:output_type -> subscriptionbilling.PlanResponse
-	20,  // 244: subscriptionbilling.SubscriptionBillingApi.ArchivePlan:output_type -> subscriptionbilling.PlanResponse
-	101, // 245: subscriptionbilling.SubscriptionBillingApi.ListSubscriptions:output_type -> subscriptionbilling.ListSubscriptionsResponse
-	97,  // 246: subscriptionbilling.SubscriptionBillingApi.StartSubscription:output_type -> subscriptionbilling.SubscriptionResponse
-	97,  // 247: subscriptionbilling.SubscriptionBillingApi.CancelSubscription:output_type -> subscriptionbilling.SubscriptionResponse
-	97,  // 248: subscriptionbilling.SubscriptionBillingApi.ScheduleSubscriptionCancellation:output_type -> subscriptionbilling.SubscriptionResponse
-	97,  // 249: subscriptionbilling.SubscriptionBillingApi.ResumeSubscription:output_type -> subscriptionbilling.SubscriptionResponse
-	100, // 250: subscriptionbilling.SubscriptionBillingApi.ChangePlan:output_type -> subscriptionbilling.PlanChangeResponse
-	96,  // 251: subscriptionbilling.SubscriptionBillingApi.GetSubscriptionStatus:output_type -> subscriptionbilling.SubscriptionStatusResponse
-	97,  // 252: subscriptionbilling.SubscriptionBillingApi.GetCurrentSubscription:output_type -> subscriptionbilling.SubscriptionResponse
-	98,  // 253: subscriptionbilling.SubscriptionBillingApi.CreateComplimentaryAccess:output_type -> subscriptionbilling.ComplimentaryAccessResponse
-	99,  // 254: subscriptionbilling.SubscriptionBillingApi.ListComplimentaryAccess:output_type -> subscriptionbilling.ListComplimentaryAccessResponse
-	98,  // 255: subscriptionbilling.SubscriptionBillingApi.GetCurrentComplimentaryAccess:output_type -> subscriptionbilling.ComplimentaryAccessResponse
-	98,  // 256: subscriptionbilling.SubscriptionBillingApi.ExtendComplimentaryAccess:output_type -> subscriptionbilling.ComplimentaryAccessResponse
-	98,  // 257: subscriptionbilling.SubscriptionBillingApi.RevokeComplimentaryAccess:output_type -> subscriptionbilling.ComplimentaryAccessResponse
-	102, // 258: subscriptionbilling.SubscriptionBillingApi.CheckEntitlement:output_type -> subscriptionbilling.CheckEntitlementResponse
-	103, // 259: subscriptionbilling.SubscriptionBillingApi.GetEntitlementSnapshot:output_type -> subscriptionbilling.EntitlementSnapshotResponse
-	103, // 260: subscriptionbilling.SubscriptionBillingApi.RefreshEntitlementSnapshot:output_type -> subscriptionbilling.EntitlementSnapshotResponse
-	94,  // 261: subscriptionbilling.SubscriptionBillingApi.RecordUsage:output_type -> subscriptionbilling.EntityResponse
-	104, // 262: subscriptionbilling.SubscriptionBillingApi.CreateInvoice:output_type -> subscriptionbilling.InvoiceResponse
-	104, // 263: subscriptionbilling.SubscriptionBillingApi.GetInvoice:output_type -> subscriptionbilling.InvoiceResponse
-	105, // 264: subscriptionbilling.SubscriptionBillingApi.ListAllInvoices:output_type -> subscriptionbilling.ListInvoicesResponse
-	105, // 265: subscriptionbilling.SubscriptionBillingApi.ListInvoices:output_type -> subscriptionbilling.ListInvoicesResponse
-	104, // 266: subscriptionbilling.SubscriptionBillingApi.MarkManualInvoicePaid:output_type -> subscriptionbilling.InvoiceResponse
-	104, // 267: subscriptionbilling.SubscriptionBillingApi.VoidAbandonedCheckout:output_type -> subscriptionbilling.InvoiceResponse
-	109, // 268: subscriptionbilling.SubscriptionBillingApi.PayInvoice:output_type -> subscriptionbilling.PaymentResponse
-	107, // 269: subscriptionbilling.SubscriptionBillingApi.CreateInvoiceCheckout:output_type -> subscriptionbilling.PaymentIntentResponse
-	107, // 270: subscriptionbilling.SubscriptionBillingApi.CreateCardVerificationCheckout:output_type -> subscriptionbilling.PaymentIntentResponse
-	107, // 271: subscriptionbilling.SubscriptionBillingApi.CreateUpcomingCheckout:output_type -> subscriptionbilling.PaymentIntentResponse
-	109, // 272: subscriptionbilling.SubscriptionBillingApi.GetPayment:output_type -> subscriptionbilling.PaymentResponse
-	110, // 273: subscriptionbilling.SubscriptionBillingApi.ListPayments:output_type -> subscriptionbilling.ListPaymentsResponse
-	94,  // 274: subscriptionbilling.SubscriptionBillingApi.RefundPayment:output_type -> subscriptionbilling.EntityResponse
-	109, // 275: subscriptionbilling.SubscriptionBillingApi.RetryPayment:output_type -> subscriptionbilling.PaymentResponse
-	71,  // 276: subscriptionbilling.SubscriptionBillingApi.ListPaymentRetryQueue:output_type -> subscriptionbilling.ListPaymentRetryQueueResponse
-	74,  // 277: subscriptionbilling.SubscriptionBillingApi.ProcessPaymentRetryQueue:output_type -> subscriptionbilling.PaymentRetryBatchResponse
-	94,  // 278: subscriptionbilling.SubscriptionBillingApi.CancelPaymentRetry:output_type -> subscriptionbilling.EntityResponse
-	80,  // 279: subscriptionbilling.SubscriptionBillingApi.ListPaymentReviewCases:output_type -> subscriptionbilling.ListPaymentReviewCasesResponse
-	79,  // 280: subscriptionbilling.SubscriptionBillingApi.ResolvePaymentReviewCase:output_type -> subscriptionbilling.PaymentReviewCaseResponse
-	79,  // 281: subscriptionbilling.SubscriptionBillingApi.RecordPaymentReviewRefund:output_type -> subscriptionbilling.PaymentReviewCaseResponse
-	144, // 282: subscriptionbilling.SubscriptionBillingApi.ListPausedPaymentReconciliations:output_type -> subscriptionbilling.ListPausedPaymentReconciliationsResponse
-	145, // 283: subscriptionbilling.SubscriptionBillingApi.RecheckPaymentReconciliation:output_type -> subscriptionbilling.RecheckPaymentReconciliationResponse
-	84,  // 284: subscriptionbilling.SubscriptionBillingApi.PreviewSubscriptionReconciliation:output_type -> subscriptionbilling.SubscriptionReconciliationReportResponse
-	84,  // 285: subscriptionbilling.SubscriptionBillingApi.ApplySubscriptionReconciliation:output_type -> subscriptionbilling.SubscriptionReconciliationReportResponse
-	88,  // 286: subscriptionbilling.SubscriptionBillingApi.PreviewRenewalPaymentReconciliation:output_type -> subscriptionbilling.RenewalPaymentReconciliationReportResponse
-	88,  // 287: subscriptionbilling.SubscriptionBillingApi.ApplyRenewalPaymentReconciliation:output_type -> subscriptionbilling.RenewalPaymentReconciliationReportResponse
-	113, // 288: subscriptionbilling.SubscriptionBillingApi.ListLedgerAccounts:output_type -> subscriptionbilling.ListLedgerAccountsResponse
-	117, // 289: subscriptionbilling.SubscriptionBillingApi.ListLedgerTransactions:output_type -> subscriptionbilling.ListLedgerTransactionsResponse
-	108, // 290: subscriptionbilling.SubscriptionBillingApi.CreateCheckout:output_type -> subscriptionbilling.CheckoutResponse
-	140, // 291: subscriptionbilling.SubscriptionBillingApi.ResolveCheckoutLaunch:output_type -> subscriptionbilling.ResolveCheckoutLaunchResponse
-	109, // 292: subscriptionbilling.SubscriptionBillingApi.GetPaymentStatusByReference:output_type -> subscriptionbilling.PaymentResponse
-	109, // 293: subscriptionbilling.SubscriptionBillingApi.VerifyPaymentReference:output_type -> subscriptionbilling.PaymentResponse
-	95,  // 294: subscriptionbilling.SubscriptionBillingApi.ReceivePaystackWebhook:output_type -> subscriptionbilling.StatusResponse
-	95,  // 295: subscriptionbilling.SubscriptionBillingApi.ReceiveFlutterwaveWebhook:output_type -> subscriptionbilling.StatusResponse
-	95,  // 296: subscriptionbilling.SubscriptionBillingApi.ReceiveBachsWebhook:output_type -> subscriptionbilling.StatusResponse
-	122, // 297: subscriptionbilling.SubscriptionBillingApi.ConfigureAppleProductMapping:output_type -> subscriptionbilling.AppleProductMappingResponse
-	124, // 298: subscriptionbilling.SubscriptionBillingApi.ListAppleProductMappings:output_type -> subscriptionbilling.ListAppleProductMappingsResponse
-	126, // 299: subscriptionbilling.SubscriptionBillingApi.GetApplePurchaseContext:output_type -> subscriptionbilling.ApplePurchaseContextResponse
-	128, // 300: subscriptionbilling.SubscriptionBillingApi.CreateApplePurchaseReservation:output_type -> subscriptionbilling.ApplePurchaseReservationResponse
-	131, // 301: subscriptionbilling.SubscriptionBillingApi.SynchronizeAppleTransaction:output_type -> subscriptionbilling.AppleTransactionSyncResponse
-	121, // 302: subscriptionbilling.SubscriptionBillingApi.ResolveAppleTransactionOwner:output_type -> subscriptionbilling.ResolveAppleTransactionOwnerResponse
-	133, // 303: subscriptionbilling.SubscriptionBillingApi.ListAppleTransactions:output_type -> subscriptionbilling.ListAppleTransactionsResponse
-	135, // 304: subscriptionbilling.SubscriptionBillingApi.ReceiveAppleNotification:output_type -> subscriptionbilling.AppleNotificationReceiptResponse
-	138, // 305: subscriptionbilling.SubscriptionBillingApi.ListAppleNotifications:output_type -> subscriptionbilling.ListAppleNotificationsResponse
-	147, // 306: subscriptionbilling.SubscriptionBillingApi.ConfigureGooglePlayProductMapping:output_type -> subscriptionbilling.GooglePlayProductMappingResponse
-	149, // 307: subscriptionbilling.SubscriptionBillingApi.ListGooglePlayProductMappings:output_type -> subscriptionbilling.ListGooglePlayProductMappingsResponse
-	151, // 308: subscriptionbilling.SubscriptionBillingApi.GetGooglePlayPurchaseContext:output_type -> subscriptionbilling.GooglePlayPurchaseContextResponse
-	153, // 309: subscriptionbilling.SubscriptionBillingApi.CreateGooglePlayPurchaseReservation:output_type -> subscriptionbilling.GooglePlayPurchaseReservationResponse
-	155, // 310: subscriptionbilling.SubscriptionBillingApi.SynchronizeGooglePlayPurchase:output_type -> subscriptionbilling.GooglePlayPurchaseSyncResponse
-	95,  // 311: subscriptionbilling.SubscriptionBillingApi.ReceiveGooglePlayNotification:output_type -> subscriptionbilling.StatusResponse
-	158, // 312: subscriptionbilling.SubscriptionBillingApi.ListGooglePlayActivity:output_type -> subscriptionbilling.ListGooglePlayActivityResponse
-	161, // 313: subscriptionbilling.SubscriptionBillingApi.ListStoreActivity:output_type -> subscriptionbilling.ListStoreActivityResponse
-	164, // 314: subscriptionbilling.SubscriptionBillingApi.LookupGooglePlayOrder:output_type -> subscriptionbilling.GooglePlayOrderLookupResponse
-	214, // [214:315] is the sub-list for method output_type
-	113, // [113:214] is the sub-list for method input_type
-	113, // [113:113] is the sub-list for extension type_name
-	113, // [113:113] is the sub-list for extension extendee
-	0,   // [0:113] is the sub-list for field type_name
+	166, // 113: subscriptionbilling.GetCurrentSubscriptionsBatchResponse.subscriptions:type_name -> subscriptionbilling.CurrentSubscriptionStatus
+	41,  // 114: subscriptionbilling.SubscriptionBillingApi.CreateProduct:input_type -> subscriptionbilling.CreateProductRequest
+	118, // 115: subscriptionbilling.SubscriptionBillingApi.UpdateProduct:input_type -> subscriptionbilling.UpdateProductRequest
+	38,  // 116: subscriptionbilling.SubscriptionBillingApi.ActivateProduct:input_type -> subscriptionbilling.EntityIdRequest
+	38,  // 117: subscriptionbilling.SubscriptionBillingApi.DeactivateProduct:input_type -> subscriptionbilling.EntityIdRequest
+	42,  // 118: subscriptionbilling.SubscriptionBillingApi.CreatePlan:input_type -> subscriptionbilling.CreatePlanRequest
+	43,  // 119: subscriptionbilling.SubscriptionBillingApi.CreatePrice:input_type -> subscriptionbilling.CreatePriceRequest
+	38,  // 120: subscriptionbilling.SubscriptionBillingApi.SetDefaultPrice:input_type -> subscriptionbilling.EntityIdRequest
+	38,  // 121: subscriptionbilling.SubscriptionBillingApi.DeactivatePrice:input_type -> subscriptionbilling.EntityIdRequest
+	44,  // 122: subscriptionbilling.SubscriptionBillingApi.CreateOffer:input_type -> subscriptionbilling.CreateOfferRequest
+	46,  // 123: subscriptionbilling.SubscriptionBillingApi.UpdateOffer:input_type -> subscriptionbilling.UpdateOfferRequest
+	47,  // 124: subscriptionbilling.SubscriptionBillingApi.ConfigureOfferPhase:input_type -> subscriptionbilling.ConfigureOfferPhaseRequest
+	48,  // 125: subscriptionbilling.SubscriptionBillingApi.ConfigureCatalogPresentation:input_type -> subscriptionbilling.ConfigureCatalogPresentationRequest
+	38,  // 126: subscriptionbilling.SubscriptionBillingApi.EnableOffer:input_type -> subscriptionbilling.EntityIdRequest
+	38,  // 127: subscriptionbilling.SubscriptionBillingApi.DisableOffer:input_type -> subscriptionbilling.EntityIdRequest
+	49,  // 128: subscriptionbilling.SubscriptionBillingApi.AttachEntitlementToPlan:input_type -> subscriptionbilling.AttachEntitlementToPlanRequest
+	50,  // 129: subscriptionbilling.SubscriptionBillingApi.UpsertPlanEntitlement:input_type -> subscriptionbilling.UpsertPlanEntitlementRequest
+	51,  // 130: subscriptionbilling.SubscriptionBillingApi.ConfigureOfferPolicy:input_type -> subscriptionbilling.ConfigureOfferPolicyRequest
+	52,  // 131: subscriptionbilling.SubscriptionBillingApi.ConfigureBillingPolicy:input_type -> subscriptionbilling.ConfigureBillingPolicyRequest
+	1,   // 132: subscriptionbilling.SubscriptionBillingApi.GetBillingSummary:input_type -> subscriptionbilling.BillingSummaryRequest
+	3,   // 133: subscriptionbilling.SubscriptionBillingApi.GetSubscriptionStats:input_type -> subscriptionbilling.SubscriptionStatsRequest
+	10,  // 134: subscriptionbilling.SubscriptionBillingApi.GetChurnStats:input_type -> subscriptionbilling.ChurnStatsRequest
+	14,  // 135: subscriptionbilling.SubscriptionBillingApi.GetPaymentStats:input_type -> subscriptionbilling.PaymentStatsRequest
+	16,  // 136: subscriptionbilling.SubscriptionBillingApi.ListProducts:input_type -> subscriptionbilling.ListProductsRequest
+	0,   // 137: subscriptionbilling.SubscriptionBillingApi.ListPlans:input_type -> subscriptionbilling.ListPlansRequest
+	38,  // 138: subscriptionbilling.SubscriptionBillingApi.GetPlan:input_type -> subscriptionbilling.EntityIdRequest
+	38,  // 139: subscriptionbilling.SubscriptionBillingApi.ListPlanPrices:input_type -> subscriptionbilling.EntityIdRequest
+	29,  // 140: subscriptionbilling.SubscriptionBillingApi.ListOffers:input_type -> subscriptionbilling.ListOffersRequest
+	34,  // 141: subscriptionbilling.SubscriptionBillingApi.ListBillingPolicies:input_type -> subscriptionbilling.ListPoliciesRequest
+	19,  // 142: subscriptionbilling.SubscriptionBillingApi.UpdatePlan:input_type -> subscriptionbilling.UpdatePlanRequest
+	38,  // 143: subscriptionbilling.SubscriptionBillingApi.PublishPlan:input_type -> subscriptionbilling.EntityIdRequest
+	38,  // 144: subscriptionbilling.SubscriptionBillingApi.ArchivePlan:input_type -> subscriptionbilling.EntityIdRequest
+	40,  // 145: subscriptionbilling.SubscriptionBillingApi.ListSubscriptions:input_type -> subscriptionbilling.ListSubscriptionsRequest
+	53,  // 146: subscriptionbilling.SubscriptionBillingApi.StartSubscription:input_type -> subscriptionbilling.StartSubscriptionRequest
+	38,  // 147: subscriptionbilling.SubscriptionBillingApi.CancelSubscription:input_type -> subscriptionbilling.EntityIdRequest
+	38,  // 148: subscriptionbilling.SubscriptionBillingApi.ScheduleSubscriptionCancellation:input_type -> subscriptionbilling.EntityIdRequest
+	38,  // 149: subscriptionbilling.SubscriptionBillingApi.ResumeSubscription:input_type -> subscriptionbilling.EntityIdRequest
+	58,  // 150: subscriptionbilling.SubscriptionBillingApi.ChangePlan:input_type -> subscriptionbilling.ChangePlanRequest
+	38,  // 151: subscriptionbilling.SubscriptionBillingApi.GetSubscriptionStatus:input_type -> subscriptionbilling.EntityIdRequest
+	39,  // 152: subscriptionbilling.SubscriptionBillingApi.GetCurrentSubscription:input_type -> subscriptionbilling.CustomerRequest
+	165, // 153: subscriptionbilling.SubscriptionBillingApi.GetCurrentSubscriptionsBatch:input_type -> subscriptionbilling.GetCurrentSubscriptionsBatchRequest
+	54,  // 154: subscriptionbilling.SubscriptionBillingApi.CreateComplimentaryAccess:input_type -> subscriptionbilling.CreateComplimentaryAccessRequest
+	55,  // 155: subscriptionbilling.SubscriptionBillingApi.ListComplimentaryAccess:input_type -> subscriptionbilling.ListComplimentaryAccessRequest
+	39,  // 156: subscriptionbilling.SubscriptionBillingApi.GetCurrentComplimentaryAccess:input_type -> subscriptionbilling.CustomerRequest
+	56,  // 157: subscriptionbilling.SubscriptionBillingApi.ExtendComplimentaryAccess:input_type -> subscriptionbilling.ExtendComplimentaryAccessRequest
+	57,  // 158: subscriptionbilling.SubscriptionBillingApi.RevokeComplimentaryAccess:input_type -> subscriptionbilling.RevokeComplimentaryAccessRequest
+	59,  // 159: subscriptionbilling.SubscriptionBillingApi.CheckEntitlement:input_type -> subscriptionbilling.CheckEntitlementRequest
+	38,  // 160: subscriptionbilling.SubscriptionBillingApi.GetEntitlementSnapshot:input_type -> subscriptionbilling.EntityIdRequest
+	38,  // 161: subscriptionbilling.SubscriptionBillingApi.RefreshEntitlementSnapshot:input_type -> subscriptionbilling.EntityIdRequest
+	60,  // 162: subscriptionbilling.SubscriptionBillingApi.RecordUsage:input_type -> subscriptionbilling.RecordUsageRequest
+	61,  // 163: subscriptionbilling.SubscriptionBillingApi.CreateInvoice:input_type -> subscriptionbilling.CreateInvoiceRequest
+	38,  // 164: subscriptionbilling.SubscriptionBillingApi.GetInvoice:input_type -> subscriptionbilling.EntityIdRequest
+	106, // 165: subscriptionbilling.SubscriptionBillingApi.ListAllInvoices:input_type -> subscriptionbilling.ListBillingDocumentsRequest
+	39,  // 166: subscriptionbilling.SubscriptionBillingApi.ListInvoices:input_type -> subscriptionbilling.CustomerRequest
+	38,  // 167: subscriptionbilling.SubscriptionBillingApi.MarkManualInvoicePaid:input_type -> subscriptionbilling.EntityIdRequest
+	62,  // 168: subscriptionbilling.SubscriptionBillingApi.VoidAbandonedCheckout:input_type -> subscriptionbilling.VoidAbandonedCheckoutRequest
+	65,  // 169: subscriptionbilling.SubscriptionBillingApi.PayInvoice:input_type -> subscriptionbilling.PayInvoiceRequest
+	66,  // 170: subscriptionbilling.SubscriptionBillingApi.CreateInvoiceCheckout:input_type -> subscriptionbilling.CreateInvoiceCheckoutRequest
+	68,  // 171: subscriptionbilling.SubscriptionBillingApi.CreateCardVerificationCheckout:input_type -> subscriptionbilling.CreateCardVerificationCheckoutRequest
+	67,  // 172: subscriptionbilling.SubscriptionBillingApi.CreateUpcomingCheckout:input_type -> subscriptionbilling.CreateUpcomingCheckoutRequest
+	38,  // 173: subscriptionbilling.SubscriptionBillingApi.GetPayment:input_type -> subscriptionbilling.EntityIdRequest
+	106, // 174: subscriptionbilling.SubscriptionBillingApi.ListPayments:input_type -> subscriptionbilling.ListBillingDocumentsRequest
+	63,  // 175: subscriptionbilling.SubscriptionBillingApi.RefundPayment:input_type -> subscriptionbilling.RefundPaymentRequest
+	64,  // 176: subscriptionbilling.SubscriptionBillingApi.RetryPayment:input_type -> subscriptionbilling.RetryPaymentRequest
+	69,  // 177: subscriptionbilling.SubscriptionBillingApi.ListPaymentRetryQueue:input_type -> subscriptionbilling.ListPaymentRetryQueueRequest
+	73,  // 178: subscriptionbilling.SubscriptionBillingApi.ProcessPaymentRetryQueue:input_type -> subscriptionbilling.ProcessPaymentRetryQueueRequest
+	75,  // 179: subscriptionbilling.SubscriptionBillingApi.CancelPaymentRetry:input_type -> subscriptionbilling.CancelPaymentRetryRequest
+	76,  // 180: subscriptionbilling.SubscriptionBillingApi.ListPaymentReviewCases:input_type -> subscriptionbilling.ListPaymentReviewCasesRequest
+	77,  // 181: subscriptionbilling.SubscriptionBillingApi.ResolvePaymentReviewCase:input_type -> subscriptionbilling.ResolvePaymentReviewCaseRequest
+	78,  // 182: subscriptionbilling.SubscriptionBillingApi.RecordPaymentReviewRefund:input_type -> subscriptionbilling.RecordPaymentReviewRefundRequest
+	141, // 183: subscriptionbilling.SubscriptionBillingApi.ListPausedPaymentReconciliations:input_type -> subscriptionbilling.ListPausedPaymentReconciliationsRequest
+	142, // 184: subscriptionbilling.SubscriptionBillingApi.RecheckPaymentReconciliation:input_type -> subscriptionbilling.RecheckPaymentReconciliationRequest
+	81,  // 185: subscriptionbilling.SubscriptionBillingApi.PreviewSubscriptionReconciliation:input_type -> subscriptionbilling.SubscriptionReconciliationPreviewRequest
+	82,  // 186: subscriptionbilling.SubscriptionBillingApi.ApplySubscriptionReconciliation:input_type -> subscriptionbilling.ApplySubscriptionReconciliationRequest
+	85,  // 187: subscriptionbilling.SubscriptionBillingApi.PreviewRenewalPaymentReconciliation:input_type -> subscriptionbilling.RenewalPaymentReconciliationPreviewRequest
+	86,  // 188: subscriptionbilling.SubscriptionBillingApi.ApplyRenewalPaymentReconciliation:input_type -> subscriptionbilling.ApplyRenewalPaymentReconciliationRequest
+	111, // 189: subscriptionbilling.SubscriptionBillingApi.ListLedgerAccounts:input_type -> subscriptionbilling.ListLedgerAccountsRequest
+	114, // 190: subscriptionbilling.SubscriptionBillingApi.ListLedgerTransactions:input_type -> subscriptionbilling.ListLedgerTransactionsRequest
+	89,  // 191: subscriptionbilling.SubscriptionBillingApi.CreateCheckout:input_type -> subscriptionbilling.CreateCheckoutRequest
+	139, // 192: subscriptionbilling.SubscriptionBillingApi.ResolveCheckoutLaunch:input_type -> subscriptionbilling.ResolveCheckoutLaunchRequest
+	90,  // 193: subscriptionbilling.SubscriptionBillingApi.GetPaymentStatusByReference:input_type -> subscriptionbilling.PaymentReferenceRequest
+	90,  // 194: subscriptionbilling.SubscriptionBillingApi.VerifyPaymentReference:input_type -> subscriptionbilling.PaymentReferenceRequest
+	91,  // 195: subscriptionbilling.SubscriptionBillingApi.ReceivePaystackWebhook:input_type -> subscriptionbilling.ReceivePaystackWebhookRequest
+	92,  // 196: subscriptionbilling.SubscriptionBillingApi.ReceiveFlutterwaveWebhook:input_type -> subscriptionbilling.ReceiveFlutterwaveWebhookRequest
+	93,  // 197: subscriptionbilling.SubscriptionBillingApi.ReceiveBachsWebhook:input_type -> subscriptionbilling.ReceiveBachsWebhookRequest
+	119, // 198: subscriptionbilling.SubscriptionBillingApi.ConfigureAppleProductMapping:input_type -> subscriptionbilling.ConfigureAppleProductMappingRequest
+	123, // 199: subscriptionbilling.SubscriptionBillingApi.ListAppleProductMappings:input_type -> subscriptionbilling.ListAppleProductMappingsRequest
+	125, // 200: subscriptionbilling.SubscriptionBillingApi.GetApplePurchaseContext:input_type -> subscriptionbilling.ApplePurchaseContextRequest
+	127, // 201: subscriptionbilling.SubscriptionBillingApi.CreateApplePurchaseReservation:input_type -> subscriptionbilling.CreateApplePurchaseReservationRequest
+	129, // 202: subscriptionbilling.SubscriptionBillingApi.SynchronizeAppleTransaction:input_type -> subscriptionbilling.SynchronizeAppleTransactionRequest
+	120, // 203: subscriptionbilling.SubscriptionBillingApi.ResolveAppleTransactionOwner:input_type -> subscriptionbilling.ResolveAppleTransactionOwnerRequest
+	132, // 204: subscriptionbilling.SubscriptionBillingApi.ListAppleTransactions:input_type -> subscriptionbilling.ListAppleTransactionsRequest
+	134, // 205: subscriptionbilling.SubscriptionBillingApi.ReceiveAppleNotification:input_type -> subscriptionbilling.ReceiveAppleNotificationRequest
+	136, // 206: subscriptionbilling.SubscriptionBillingApi.ListAppleNotifications:input_type -> subscriptionbilling.ListAppleNotificationsRequest
+	146, // 207: subscriptionbilling.SubscriptionBillingApi.ConfigureGooglePlayProductMapping:input_type -> subscriptionbilling.ConfigureGooglePlayProductMappingRequest
+	148, // 208: subscriptionbilling.SubscriptionBillingApi.ListGooglePlayProductMappings:input_type -> subscriptionbilling.ListGooglePlayProductMappingsRequest
+	150, // 209: subscriptionbilling.SubscriptionBillingApi.GetGooglePlayPurchaseContext:input_type -> subscriptionbilling.GooglePlayPurchaseContextRequest
+	152, // 210: subscriptionbilling.SubscriptionBillingApi.CreateGooglePlayPurchaseReservation:input_type -> subscriptionbilling.CreateGooglePlayPurchaseReservationRequest
+	154, // 211: subscriptionbilling.SubscriptionBillingApi.SynchronizeGooglePlayPurchase:input_type -> subscriptionbilling.SynchronizeGooglePlayPurchaseRequest
+	156, // 212: subscriptionbilling.SubscriptionBillingApi.ReceiveGooglePlayNotification:input_type -> subscriptionbilling.ReceiveGooglePlayNotificationRequest
+	157, // 213: subscriptionbilling.SubscriptionBillingApi.ListGooglePlayActivity:input_type -> subscriptionbilling.ListGooglePlayActivityRequest
+	160, // 214: subscriptionbilling.SubscriptionBillingApi.ListStoreActivity:input_type -> subscriptionbilling.ListStoreActivityRequest
+	163, // 215: subscriptionbilling.SubscriptionBillingApi.LookupGooglePlayOrder:input_type -> subscriptionbilling.LookupGooglePlayOrderRequest
+	94,  // 216: subscriptionbilling.SubscriptionBillingApi.CreateProduct:output_type -> subscriptionbilling.EntityResponse
+	17,  // 217: subscriptionbilling.SubscriptionBillingApi.UpdateProduct:output_type -> subscriptionbilling.ProductResponse
+	17,  // 218: subscriptionbilling.SubscriptionBillingApi.ActivateProduct:output_type -> subscriptionbilling.ProductResponse
+	17,  // 219: subscriptionbilling.SubscriptionBillingApi.DeactivateProduct:output_type -> subscriptionbilling.ProductResponse
+	94,  // 220: subscriptionbilling.SubscriptionBillingApi.CreatePlan:output_type -> subscriptionbilling.EntityResponse
+	94,  // 221: subscriptionbilling.SubscriptionBillingApi.CreatePrice:output_type -> subscriptionbilling.EntityResponse
+	24,  // 222: subscriptionbilling.SubscriptionBillingApi.SetDefaultPrice:output_type -> subscriptionbilling.PriceResponse
+	24,  // 223: subscriptionbilling.SubscriptionBillingApi.DeactivatePrice:output_type -> subscriptionbilling.PriceResponse
+	94,  // 224: subscriptionbilling.SubscriptionBillingApi.CreateOffer:output_type -> subscriptionbilling.EntityResponse
+	32,  // 225: subscriptionbilling.SubscriptionBillingApi.UpdateOffer:output_type -> subscriptionbilling.OfferResponse
+	94,  // 226: subscriptionbilling.SubscriptionBillingApi.ConfigureOfferPhase:output_type -> subscriptionbilling.EntityResponse
+	94,  // 227: subscriptionbilling.SubscriptionBillingApi.ConfigureCatalogPresentation:output_type -> subscriptionbilling.EntityResponse
+	94,  // 228: subscriptionbilling.SubscriptionBillingApi.EnableOffer:output_type -> subscriptionbilling.EntityResponse
+	94,  // 229: subscriptionbilling.SubscriptionBillingApi.DisableOffer:output_type -> subscriptionbilling.EntityResponse
+	94,  // 230: subscriptionbilling.SubscriptionBillingApi.AttachEntitlementToPlan:output_type -> subscriptionbilling.EntityResponse
+	26,  // 231: subscriptionbilling.SubscriptionBillingApi.UpsertPlanEntitlement:output_type -> subscriptionbilling.PlanEntitlementResponse
+	94,  // 232: subscriptionbilling.SubscriptionBillingApi.ConfigureOfferPolicy:output_type -> subscriptionbilling.EntityResponse
+	94,  // 233: subscriptionbilling.SubscriptionBillingApi.ConfigureBillingPolicy:output_type -> subscriptionbilling.EntityResponse
+	2,   // 234: subscriptionbilling.SubscriptionBillingApi.GetBillingSummary:output_type -> subscriptionbilling.BillingSummaryResponse
+	4,   // 235: subscriptionbilling.SubscriptionBillingApi.GetSubscriptionStats:output_type -> subscriptionbilling.SubscriptionStatsResponse
+	11,  // 236: subscriptionbilling.SubscriptionBillingApi.GetChurnStats:output_type -> subscriptionbilling.ChurnStatsResponse
+	15,  // 237: subscriptionbilling.SubscriptionBillingApi.GetPaymentStats:output_type -> subscriptionbilling.PaymentStatsResponse
+	18,  // 238: subscriptionbilling.SubscriptionBillingApi.ListProducts:output_type -> subscriptionbilling.ListProductsResponse
+	21,  // 239: subscriptionbilling.SubscriptionBillingApi.ListPlans:output_type -> subscriptionbilling.ListPlansResponse
+	28,  // 240: subscriptionbilling.SubscriptionBillingApi.GetPlan:output_type -> subscriptionbilling.PlanDetailResponse
+	25,  // 241: subscriptionbilling.SubscriptionBillingApi.ListPlanPrices:output_type -> subscriptionbilling.ListPricesResponse
+	33,  // 242: subscriptionbilling.SubscriptionBillingApi.ListOffers:output_type -> subscriptionbilling.ListOffersResponse
+	36,  // 243: subscriptionbilling.SubscriptionBillingApi.ListBillingPolicies:output_type -> subscriptionbilling.ListBillingPoliciesResponse
+	20,  // 244: subscriptionbilling.SubscriptionBillingApi.UpdatePlan:output_type -> subscriptionbilling.PlanResponse
+	20,  // 245: subscriptionbilling.SubscriptionBillingApi.PublishPlan:output_type -> subscriptionbilling.PlanResponse
+	20,  // 246: subscriptionbilling.SubscriptionBillingApi.ArchivePlan:output_type -> subscriptionbilling.PlanResponse
+	101, // 247: subscriptionbilling.SubscriptionBillingApi.ListSubscriptions:output_type -> subscriptionbilling.ListSubscriptionsResponse
+	97,  // 248: subscriptionbilling.SubscriptionBillingApi.StartSubscription:output_type -> subscriptionbilling.SubscriptionResponse
+	97,  // 249: subscriptionbilling.SubscriptionBillingApi.CancelSubscription:output_type -> subscriptionbilling.SubscriptionResponse
+	97,  // 250: subscriptionbilling.SubscriptionBillingApi.ScheduleSubscriptionCancellation:output_type -> subscriptionbilling.SubscriptionResponse
+	97,  // 251: subscriptionbilling.SubscriptionBillingApi.ResumeSubscription:output_type -> subscriptionbilling.SubscriptionResponse
+	100, // 252: subscriptionbilling.SubscriptionBillingApi.ChangePlan:output_type -> subscriptionbilling.PlanChangeResponse
+	96,  // 253: subscriptionbilling.SubscriptionBillingApi.GetSubscriptionStatus:output_type -> subscriptionbilling.SubscriptionStatusResponse
+	97,  // 254: subscriptionbilling.SubscriptionBillingApi.GetCurrentSubscription:output_type -> subscriptionbilling.SubscriptionResponse
+	167, // 255: subscriptionbilling.SubscriptionBillingApi.GetCurrentSubscriptionsBatch:output_type -> subscriptionbilling.GetCurrentSubscriptionsBatchResponse
+	98,  // 256: subscriptionbilling.SubscriptionBillingApi.CreateComplimentaryAccess:output_type -> subscriptionbilling.ComplimentaryAccessResponse
+	99,  // 257: subscriptionbilling.SubscriptionBillingApi.ListComplimentaryAccess:output_type -> subscriptionbilling.ListComplimentaryAccessResponse
+	98,  // 258: subscriptionbilling.SubscriptionBillingApi.GetCurrentComplimentaryAccess:output_type -> subscriptionbilling.ComplimentaryAccessResponse
+	98,  // 259: subscriptionbilling.SubscriptionBillingApi.ExtendComplimentaryAccess:output_type -> subscriptionbilling.ComplimentaryAccessResponse
+	98,  // 260: subscriptionbilling.SubscriptionBillingApi.RevokeComplimentaryAccess:output_type -> subscriptionbilling.ComplimentaryAccessResponse
+	102, // 261: subscriptionbilling.SubscriptionBillingApi.CheckEntitlement:output_type -> subscriptionbilling.CheckEntitlementResponse
+	103, // 262: subscriptionbilling.SubscriptionBillingApi.GetEntitlementSnapshot:output_type -> subscriptionbilling.EntitlementSnapshotResponse
+	103, // 263: subscriptionbilling.SubscriptionBillingApi.RefreshEntitlementSnapshot:output_type -> subscriptionbilling.EntitlementSnapshotResponse
+	94,  // 264: subscriptionbilling.SubscriptionBillingApi.RecordUsage:output_type -> subscriptionbilling.EntityResponse
+	104, // 265: subscriptionbilling.SubscriptionBillingApi.CreateInvoice:output_type -> subscriptionbilling.InvoiceResponse
+	104, // 266: subscriptionbilling.SubscriptionBillingApi.GetInvoice:output_type -> subscriptionbilling.InvoiceResponse
+	105, // 267: subscriptionbilling.SubscriptionBillingApi.ListAllInvoices:output_type -> subscriptionbilling.ListInvoicesResponse
+	105, // 268: subscriptionbilling.SubscriptionBillingApi.ListInvoices:output_type -> subscriptionbilling.ListInvoicesResponse
+	104, // 269: subscriptionbilling.SubscriptionBillingApi.MarkManualInvoicePaid:output_type -> subscriptionbilling.InvoiceResponse
+	104, // 270: subscriptionbilling.SubscriptionBillingApi.VoidAbandonedCheckout:output_type -> subscriptionbilling.InvoiceResponse
+	109, // 271: subscriptionbilling.SubscriptionBillingApi.PayInvoice:output_type -> subscriptionbilling.PaymentResponse
+	107, // 272: subscriptionbilling.SubscriptionBillingApi.CreateInvoiceCheckout:output_type -> subscriptionbilling.PaymentIntentResponse
+	107, // 273: subscriptionbilling.SubscriptionBillingApi.CreateCardVerificationCheckout:output_type -> subscriptionbilling.PaymentIntentResponse
+	107, // 274: subscriptionbilling.SubscriptionBillingApi.CreateUpcomingCheckout:output_type -> subscriptionbilling.PaymentIntentResponse
+	109, // 275: subscriptionbilling.SubscriptionBillingApi.GetPayment:output_type -> subscriptionbilling.PaymentResponse
+	110, // 276: subscriptionbilling.SubscriptionBillingApi.ListPayments:output_type -> subscriptionbilling.ListPaymentsResponse
+	94,  // 277: subscriptionbilling.SubscriptionBillingApi.RefundPayment:output_type -> subscriptionbilling.EntityResponse
+	109, // 278: subscriptionbilling.SubscriptionBillingApi.RetryPayment:output_type -> subscriptionbilling.PaymentResponse
+	71,  // 279: subscriptionbilling.SubscriptionBillingApi.ListPaymentRetryQueue:output_type -> subscriptionbilling.ListPaymentRetryQueueResponse
+	74,  // 280: subscriptionbilling.SubscriptionBillingApi.ProcessPaymentRetryQueue:output_type -> subscriptionbilling.PaymentRetryBatchResponse
+	94,  // 281: subscriptionbilling.SubscriptionBillingApi.CancelPaymentRetry:output_type -> subscriptionbilling.EntityResponse
+	80,  // 282: subscriptionbilling.SubscriptionBillingApi.ListPaymentReviewCases:output_type -> subscriptionbilling.ListPaymentReviewCasesResponse
+	79,  // 283: subscriptionbilling.SubscriptionBillingApi.ResolvePaymentReviewCase:output_type -> subscriptionbilling.PaymentReviewCaseResponse
+	79,  // 284: subscriptionbilling.SubscriptionBillingApi.RecordPaymentReviewRefund:output_type -> subscriptionbilling.PaymentReviewCaseResponse
+	144, // 285: subscriptionbilling.SubscriptionBillingApi.ListPausedPaymentReconciliations:output_type -> subscriptionbilling.ListPausedPaymentReconciliationsResponse
+	145, // 286: subscriptionbilling.SubscriptionBillingApi.RecheckPaymentReconciliation:output_type -> subscriptionbilling.RecheckPaymentReconciliationResponse
+	84,  // 287: subscriptionbilling.SubscriptionBillingApi.PreviewSubscriptionReconciliation:output_type -> subscriptionbilling.SubscriptionReconciliationReportResponse
+	84,  // 288: subscriptionbilling.SubscriptionBillingApi.ApplySubscriptionReconciliation:output_type -> subscriptionbilling.SubscriptionReconciliationReportResponse
+	88,  // 289: subscriptionbilling.SubscriptionBillingApi.PreviewRenewalPaymentReconciliation:output_type -> subscriptionbilling.RenewalPaymentReconciliationReportResponse
+	88,  // 290: subscriptionbilling.SubscriptionBillingApi.ApplyRenewalPaymentReconciliation:output_type -> subscriptionbilling.RenewalPaymentReconciliationReportResponse
+	113, // 291: subscriptionbilling.SubscriptionBillingApi.ListLedgerAccounts:output_type -> subscriptionbilling.ListLedgerAccountsResponse
+	117, // 292: subscriptionbilling.SubscriptionBillingApi.ListLedgerTransactions:output_type -> subscriptionbilling.ListLedgerTransactionsResponse
+	108, // 293: subscriptionbilling.SubscriptionBillingApi.CreateCheckout:output_type -> subscriptionbilling.CheckoutResponse
+	140, // 294: subscriptionbilling.SubscriptionBillingApi.ResolveCheckoutLaunch:output_type -> subscriptionbilling.ResolveCheckoutLaunchResponse
+	109, // 295: subscriptionbilling.SubscriptionBillingApi.GetPaymentStatusByReference:output_type -> subscriptionbilling.PaymentResponse
+	109, // 296: subscriptionbilling.SubscriptionBillingApi.VerifyPaymentReference:output_type -> subscriptionbilling.PaymentResponse
+	95,  // 297: subscriptionbilling.SubscriptionBillingApi.ReceivePaystackWebhook:output_type -> subscriptionbilling.StatusResponse
+	95,  // 298: subscriptionbilling.SubscriptionBillingApi.ReceiveFlutterwaveWebhook:output_type -> subscriptionbilling.StatusResponse
+	95,  // 299: subscriptionbilling.SubscriptionBillingApi.ReceiveBachsWebhook:output_type -> subscriptionbilling.StatusResponse
+	122, // 300: subscriptionbilling.SubscriptionBillingApi.ConfigureAppleProductMapping:output_type -> subscriptionbilling.AppleProductMappingResponse
+	124, // 301: subscriptionbilling.SubscriptionBillingApi.ListAppleProductMappings:output_type -> subscriptionbilling.ListAppleProductMappingsResponse
+	126, // 302: subscriptionbilling.SubscriptionBillingApi.GetApplePurchaseContext:output_type -> subscriptionbilling.ApplePurchaseContextResponse
+	128, // 303: subscriptionbilling.SubscriptionBillingApi.CreateApplePurchaseReservation:output_type -> subscriptionbilling.ApplePurchaseReservationResponse
+	131, // 304: subscriptionbilling.SubscriptionBillingApi.SynchronizeAppleTransaction:output_type -> subscriptionbilling.AppleTransactionSyncResponse
+	121, // 305: subscriptionbilling.SubscriptionBillingApi.ResolveAppleTransactionOwner:output_type -> subscriptionbilling.ResolveAppleTransactionOwnerResponse
+	133, // 306: subscriptionbilling.SubscriptionBillingApi.ListAppleTransactions:output_type -> subscriptionbilling.ListAppleTransactionsResponse
+	135, // 307: subscriptionbilling.SubscriptionBillingApi.ReceiveAppleNotification:output_type -> subscriptionbilling.AppleNotificationReceiptResponse
+	138, // 308: subscriptionbilling.SubscriptionBillingApi.ListAppleNotifications:output_type -> subscriptionbilling.ListAppleNotificationsResponse
+	147, // 309: subscriptionbilling.SubscriptionBillingApi.ConfigureGooglePlayProductMapping:output_type -> subscriptionbilling.GooglePlayProductMappingResponse
+	149, // 310: subscriptionbilling.SubscriptionBillingApi.ListGooglePlayProductMappings:output_type -> subscriptionbilling.ListGooglePlayProductMappingsResponse
+	151, // 311: subscriptionbilling.SubscriptionBillingApi.GetGooglePlayPurchaseContext:output_type -> subscriptionbilling.GooglePlayPurchaseContextResponse
+	153, // 312: subscriptionbilling.SubscriptionBillingApi.CreateGooglePlayPurchaseReservation:output_type -> subscriptionbilling.GooglePlayPurchaseReservationResponse
+	155, // 313: subscriptionbilling.SubscriptionBillingApi.SynchronizeGooglePlayPurchase:output_type -> subscriptionbilling.GooglePlayPurchaseSyncResponse
+	95,  // 314: subscriptionbilling.SubscriptionBillingApi.ReceiveGooglePlayNotification:output_type -> subscriptionbilling.StatusResponse
+	158, // 315: subscriptionbilling.SubscriptionBillingApi.ListGooglePlayActivity:output_type -> subscriptionbilling.ListGooglePlayActivityResponse
+	161, // 316: subscriptionbilling.SubscriptionBillingApi.ListStoreActivity:output_type -> subscriptionbilling.ListStoreActivityResponse
+	164, // 317: subscriptionbilling.SubscriptionBillingApi.LookupGooglePlayOrder:output_type -> subscriptionbilling.GooglePlayOrderLookupResponse
+	216, // [216:318] is the sub-list for method output_type
+	114, // [114:216] is the sub-list for method input_type
+	114, // [114:114] is the sub-list for extension type_name
+	114, // [114:114] is the sub-list for extension extendee
+	0,   // [0:114] is the sub-list for field type_name
 }
 
 func init() { file_subscriptionbilling_billing_proto_init() }
@@ -15286,7 +15470,7 @@ func file_subscriptionbilling_billing_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_subscriptionbilling_billing_proto_rawDesc), len(file_subscriptionbilling_billing_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   165,
+			NumMessages:   168,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

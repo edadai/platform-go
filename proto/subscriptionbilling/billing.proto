@@ -48,6 +48,8 @@ service SubscriptionBillingApi {
   rpc ChangePlan (ChangePlanRequest) returns (PlanChangeResponse);
   rpc GetSubscriptionStatus (EntityIdRequest) returns (SubscriptionStatusResponse);
   rpc GetCurrentSubscription (CustomerRequest) returns (SubscriptionResponse);
+  // One result per distinct requested customer, including those without current access.
+  rpc GetCurrentSubscriptionsBatch (GetCurrentSubscriptionsBatchRequest) returns (GetCurrentSubscriptionsBatchResponse);
   rpc CreateComplimentaryAccess (CreateComplimentaryAccessRequest) returns (ComplimentaryAccessResponse);
   rpc ListComplimentaryAccess (ListComplimentaryAccessRequest) returns (ListComplimentaryAccessResponse);
   rpc GetCurrentComplimentaryAccess (CustomerRequest) returns (ComplimentaryAccessResponse);
@@ -1372,4 +1374,22 @@ message GooglePlayOrderLookupResponse {
   string access = 15;
   string latest_order_id = 16;
   string warning = 17;
+}
+
+message GetCurrentSubscriptionsBatchRequest {
+  repeated string customer_ids = 1;
+}
+
+message CurrentSubscriptionStatus {
+  string customer_id = 1;
+  // Mirrors GetCurrentSubscription. Empty means no current subscription.
+  string status = 2;
+  // One of paid, pending, unpaid, unknown. Empty is not a negative result.
+  string checkout_state = 3;
+  string latest_checkout_at_utc = 4;
+  string last_paid_at_utc = 5;
+}
+
+message GetCurrentSubscriptionsBatchResponse {
+  repeated CurrentSubscriptionStatus subscriptions = 1;
 }
