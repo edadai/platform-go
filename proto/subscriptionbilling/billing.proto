@@ -112,6 +112,15 @@ service SubscriptionBillingApi {
   rpc ListAppleTransactions (ListAppleTransactionsRequest) returns (ListAppleTransactionsResponse);
   rpc ReceiveAppleNotification (ReceiveAppleNotificationRequest) returns (AppleNotificationReceiptResponse);
   rpc ListAppleNotifications (ListAppleNotificationsRequest) returns (ListAppleNotificationsResponse);
+  rpc ConfigureGooglePlayProductMapping (ConfigureGooglePlayProductMappingRequest) returns (GooglePlayProductMappingResponse);
+  rpc ListGooglePlayProductMappings (ListGooglePlayProductMappingsRequest) returns (ListGooglePlayProductMappingsResponse);
+  rpc GetGooglePlayPurchaseContext (GooglePlayPurchaseContextRequest) returns (GooglePlayPurchaseContextResponse);
+  rpc CreateGooglePlayPurchaseReservation (CreateGooglePlayPurchaseReservationRequest) returns (GooglePlayPurchaseReservationResponse);
+  rpc SynchronizeGooglePlayPurchase (SynchronizeGooglePlayPurchaseRequest) returns (GooglePlayPurchaseSyncResponse);
+  rpc ReceiveGooglePlayNotification (ReceiveGooglePlayNotificationRequest) returns (StatusResponse);
+  rpc ListGooglePlayActivity (ListGooglePlayActivityRequest) returns (ListGooglePlayActivityResponse);
+  rpc ListStoreActivity (ListStoreActivityRequest) returns (ListStoreActivityResponse);
+  rpc LookupGooglePlayOrder (LookupGooglePlayOrderRequest) returns (GooglePlayOrderLookupResponse);
 }
 
 message ListPlansRequest {
@@ -128,6 +137,7 @@ message ListPlansRequest {
   // Internal eligibility lookup: public visibility rules, without currency/gateway filtering.
   // Never forwarded from public HTTP query parameters.
   bool eligibility_only = 11;
+  bool google_play_storefront = 12;
 }
 message BillingSummaryRequest {}
 message BillingSummaryResponse {
@@ -326,6 +336,7 @@ message ListPlansResponse {
   FxSuggestion fx_suggestion = 4;
   repeated GatewayCurrencyRoute gateway_routes = 5;
   repeated string ios_external_storefronts = 6;
+  repeated string android_external_storefronts = 7;
 }
 
 message GatewayCurrencyRoute {
@@ -1204,6 +1215,165 @@ message ListPausedPaymentReconciliationsResponse {
 
 message RecheckPaymentReconciliationResponse {
   PaymentReconciliation payment = 1;
+}
+
+message ConfigureGooglePlayProductMappingRequest {
+  string id = 1;
+  string price_id = 2;
+  string package_name = 3;
+  string product_id = 4;
+  string base_plan_id = 5;
+  bool is_enabled = 6;
+  RequestContext context = 7;
+}
+message GooglePlayProductMappingResponse {
+  string id = 1;
+  string plan_id = 2;
+  string price_id = 3;
+  string package_name = 4;
+  string product_id = 5;
+  string base_plan_id = 6;
+  bool is_enabled = 7;
+  string plan_code = 8;
+  string plan_name = 9;
+  string price_code = 10;
+  double price_amount = 11;
+  string price_currency = 12;
+  string price_interval_unit = 13;
+  int32 price_interval_count = 14;
+  bool price_is_active = 15;
+}
+message ListGooglePlayProductMappingsRequest { bool enabled_only = 1; }
+message ListGooglePlayProductMappingsResponse { repeated GooglePlayProductMappingResponse products = 1; }
+message GooglePlayPurchaseContextRequest {
+  string customer_id = 1;
+  RequestContext context = 2;
+  // Edadai product IDs from the authenticated customer's personalization.
+  repeated string eligible_product_ids = 3;
+}
+message GooglePlayPurchaseContextResponse {
+  string obfuscated_account_id = 1;
+  bool eligible = 2;
+  string ineligibility_reason = 3;
+  repeated GooglePlayProductMappingResponse products = 4;
+}
+message CreateGooglePlayPurchaseReservationRequest {
+  string customer_id = 1;
+  string mapping_id = 2;
+  RequestContext context = 3;
+  repeated string eligible_product_ids = 4;
+}
+message GooglePlayPurchaseReservationResponse {
+  string id = 1;
+  string expires_at_utc = 2;
+}
+message SynchronizeGooglePlayPurchaseRequest {
+  string customer_id = 1;
+  string purchase_token = 2;
+  string reservation_id = 3;
+  RequestContext context = 4;
+}
+message GooglePlayPurchaseSyncResponse {
+  string state = 1;
+  bool pending = 2;
+  string message = 3;
+}
+message ReceiveGooglePlayNotificationRequest {
+  string message_id = 1;
+  // The decoded DeveloperNotification JSON from an authenticated Pub/Sub push.
+  string payload_json = 2;
+  RequestContext context = 3;
+}
+message ListGooglePlayActivityRequest { int32 limit = 1; }
+message ListGooglePlayActivityResponse { repeated GooglePlayActivityResponse activities = 1; }
+// Admin-safe activity only. Never expose purchase tokens or raw notification payloads.
+message GooglePlayActivityResponse {
+  string id = 1;
+  string customer_id = 2;
+  string product_id = 3;
+  string base_plan_id = 4;
+  string state = 5;
+  string environment = 6;
+  string order_id = 7;
+  bool acknowledged = 8;
+  string subscription_id = 9;
+  string failure_code = 10;
+  string created_at_utc = 11;
+  string updated_at_utc = 12;
+  string expiry_time_utc = 13;
+  string last_notification_at_utc = 14;
+  int32 failure_count = 15;
+}
+
+// Read-only support views. Store is google_play or apple. Section is orders or notifications.
+message ListStoreActivityRequest {
+  string store = 1;
+  string section = 2;
+  string query = 3;
+  string customer_id = 4;
+  string status = 5;
+  string environment = 6;
+  string notification_type = 7;
+  string from_utc = 8;
+  string to_utc = 9;
+  int32 limit = 10;
+  int32 offset = 11;
+}
+
+message ListStoreActivityResponse {
+  repeated StoreActivityItem items = 1;
+  int32 total = 2;
+}
+
+message StoreActivityItem {
+  string id = 1;
+  string customer_id = 2;
+  string subscription_id = 3;
+  string product_id = 4;
+  string base_plan_id = 5;
+  string order_id = 6;
+  string original_transaction_id = 7;
+  string environment = 8;
+  string status = 9;
+  string access = 10;
+  string acknowledgement = 11;
+  string message_id = 12;
+  string notification_type = 13;
+  string subtype = 14;
+  int32 retry_count = 15;
+  string last_error = 16;
+  string recorded_at_utc = 17;
+  string processed_at_utc = 18;
+  string expires_at_utc = 19;
+  string next_check_at_utc = 20;
+  string auto_renew = 21;
+  string purchased_at_utc = 22;
+  string last_success_at_utc = 23;
+}
+
+message LookupGooglePlayOrderRequest {
+  string order_id = 1;
+}
+
+// The requested order and the current subscription may relate to different periods.
+message GooglePlayOrderLookupResponse {
+  string order_id = 1;
+  string order_state = 2;
+  string amount = 3;
+  string currency = 4;
+  string ordered_at_utc = 5;
+  string subscription_state = 6;
+  string customer_id = 7;
+  string subscription_id = 8;
+  string product_id = 9;
+  string base_plan_id = 10;
+  string environment = 11;
+  string acknowledgement = 12;
+  string auto_renew = 13;
+  string expires_at_utc = 14;
+  string access = 15;
+  string latest_order_id = 16;
+  string warning = 17;
 }
 
 message GetCurrentSubscriptionsBatchRequest {
